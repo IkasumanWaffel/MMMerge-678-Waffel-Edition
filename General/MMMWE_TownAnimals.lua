@@ -3,7 +3,7 @@
 
 	(28.11.26) Horses (658-660, rendered from a 3D model: Tools/horse_model.py, horse_sprites.py)
 	stand tied at the town's stables: STABLE_HORSES next to each stable door (a model facet whose
-	event opens a house of the Stables type, evt.house), in a row along the wall, standing still
+	event opens a house of the Stables type, evt.house), in a row along the wall, facing out from it, standing still
 	(MoveType 5, tethered to the spot), on the townsfolk's side like the other animals.
 	MM7 has cats, chickens, dogs and rats that were never placed (monsters 463-474, A/B/C
 	each); Waffel Edition put some in Harmondale, Erathia and the Tularean Forest by hand.
@@ -40,7 +40,7 @@ for i = 463, 474 do DOMESTIC[i] = true end
 for i = HORSE, HORSE + 2 do DOMESTIC[i] = true end
 
 local STABLE_HORSES = {2, 3}                -- horses at each stable door: at least, at most
-local STABLE_GAP, STABLE_SPACING = 330, 150 -- out from the door, and between the horses
+local STABLE_GAP, STABLE_SPACING = 330, 220 -- out from the door, and between the horses
 local MIN_PEASANTS = 3
 local COUNT = {4, 12}                       -- at least, at most; else townsfolk / 2
 local SPREAD = {120, 420}                   -- distance from the townsfolk
@@ -230,7 +230,7 @@ local function placeHorses(folk)
 		end
 		local tx, ty = -ny, nx                                   -- along the wall
 		local k = random(STABLE_HORSES[1], STABLE_HORSES[2])
-		local dir = floor(math.atan2(ty, tx) / (2 * math.pi) * 2048) % 2048
+		local dir = floor(math.atan2(ny, nx) / (2 * math.pi) * 2048) % 2048   -- facing out, away from the wall
 		for i = 1, k do
 			local off = (i - (k + 1) / 2) * STABLE_SPACING
 			local x, y = floor(x0 + nx * STABLE_GAP + tx * off), floor(y0 + ny * STABLE_GAP + ty * off)
@@ -244,7 +244,7 @@ local function placeHorses(folk)
 				if f then befriend(m, f) else m.Hostile = false end
 				m.MoveType = 5                                   -- stands where it is tied
 				m.GuardX, m.GuardY, m.GuardZ, m.GuardRadius = x, y, z, 0
-				m.Direction = (dir + (random(0, 1) == 0 and 0 or 1024)) % 2048
+				m.Direction = dir
 				n = n + 1
 			end
 		end
@@ -349,7 +349,7 @@ end
 -- the stable horses, once per refill of a town (their own flag, so towns visited before get them too)
 local function horses()
 	local name = (Map.Name or ""):lower()
-	if not TOWNS[name] or mapvars.MMMWE_StableHorses then return end
+	if not TOWNS[name] or mapvars.MMMWE_StableHorses2 then return end
 	if Game.MonstersTxt.count <= HORSE + 2 then return end
 	local folk = {}
 	for i = 0, Map.Monsters.count - 1 do
@@ -361,7 +361,7 @@ local function horses()
 		if m.HP > 0 and m.AIState ~= const.AIState.Removed and isPeasant(m.Id) then folk[#folk + 1] = m end
 	end
 	local n, doors = placeHorses(folk)
-	if n > 0 then mapvars.MMMWE_StableHorses = true end        -- no stable found: looked for again next time
+	if n > 0 then mapvars.MMMWE_StableHorses2 = true end        -- no stable found: looked for again next time
 	if MF.LogInfo then MF.LogInfo("town animals: %d horses at %d stable doors of %s", n, doors, name) end
 end
 
