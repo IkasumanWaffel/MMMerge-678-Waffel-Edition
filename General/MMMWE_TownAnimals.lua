@@ -3,8 +3,8 @@
 
 	(28.11.26) Horses (658-660, rendered from a 3D model: Tools/horse_model.py, horse_sprites.py)
 	stand tied at the town's stables: STABLE_HORSES next to each stable door (a model facet whose
-	event opens a house of the Stables type, evt.house), in a row along the wall, facing out from it, standing still
-	(MoveType 5, tethered to the spot), on the townsfolk's side like the other animals.
+	event opens a house of the Stables type, evt.house), in a row along the wall, facing out from it, and wander a little
+	around that post (MoveType short; past STABLE_LEASH they turn and walk back), on the townsfolk's side like the other animals.
 	MM7 has cats, chickens, dogs and rats that were never placed (monsters 463-474, A/B/C
 	each); Waffel Edition put some in Harmondale, Erathia and the Tularean Forest by hand.
 	This script brings them to the other outdoor towns, chosen by each town's people and
@@ -41,6 +41,7 @@ for i = HORSE, HORSE + 2 do DOMESTIC[i] = true end
 
 local STABLE_HORSES = {2, 3}                -- horses at each stable door: at least, at most
 local STABLE_GAP, STABLE_SPACING = 330, 220 -- out from the door, and between the horses
+local STABLE_LEASH = 350                    -- a stable horse past this from its post walks back to it
 local MIN_PEASANTS = 3
 local COUNT = {4, 12}                       -- at least, at most; else townsfolk / 2
 local SPREAD = {120, 420}                   -- distance from the townsfolk
@@ -242,7 +243,7 @@ local function placeHorses(folk)
 				pcall(m.LoadFramesAndSounds, m)
 				local f = nearest(folk, x, y)
 				if f then befriend(m, f) else m.Hostile = false end
-				m.MoveType = 5                                   -- stands where it is tied
+				m.MoveType = 0                                   -- short wandering around its post
 				m.GuardX, m.GuardY, m.GuardZ, m.GuardRadius = x, y, z, 0
 				m.Direction = dir
 				n = n + 1
@@ -349,7 +350,14 @@ end
 -- the stable horses, once per refill of a town (their own flag, so towns visited before get them too)
 local function horses()
 	local name = (Map.Name or ""):lower()
-	if not TOWNS[name] or mapvars.MMMWE_StableHorses2 then return end
+	if not TOWNS[name] then return end
+	if mapvars.MMMWE_StableHorses2 then                         -- tied still by an earlier version: let them wander
+		for i = 0, Map.Monsters.count - 1 do
+			local m = Map.Monsters[i]
+			if m.Id >= HORSE and m.Id <= HORSE + 2 and m.MoveType == 5 then m.MoveType = 0 end
+		end
+		return
+	end
 	if Game.MonstersTxt.count <= HORSE + 2 then return end
 	local folk = {}
 	for i = 0, Map.Monsters.count - 1 do
@@ -371,6 +379,33 @@ function events.AfterLoadMap()
 		if not ok then warn("%s", tostring(err)) end
 	end
 end
+
+-- the stable horses' leash: one past STABLE_LEASH from its post (GuardX/Y) and not busy turns
+-- back towards it and walks (AIState Active: the game's own wandering walk, along Direction)
+local nextLeash = 0
+local LEASH_STATES = {[const.AIState.Stand] = true, [const.AIState.Active] = true,
+	[const.AIState.Fidget] = true, [const.AIState.Pursue] = true}
+function events.Tick()
+	if not mapvars.MMMWE_StableHorses2 then return end
+	if Game.Time < nextLeash and nextLeash - Game.Time <= const.RTSecond then return end
+	nextLeash = Game.Time + const.RTSecond / 2
+	for i = 0, Map.Monsters.count - 1 do
+		local m = Map.Monsters[i]
+		if m.Id >= HORSE and m.Id <= HORSE + 2 and m.HP > 0 and not m.Hostile and LEASH_STATES[m.AIState] then
+			local dx, dy = m.GuardX - m.X, m.GuardY - m.Y
+			if dx * dx + dy * dy > STABLE_LEASH * STABLE_LEASH then
+				m.Direction = floor(math.atan2(dy, dx) / (2 * math.pi) * 2048) % 2048
+				if m.AIState ~= const.AIState.Active then
+					m.AIState = const.AIState.Active
+					m.CurrentActionLength = const.RTSecond * 2
+					m.CurrentActionStep = 0
+				end
+			end
+		end
+	end
+end
+
+function events.LeaveMap() nextLeash = 0 end
 
 -- an animal of the town speaks for itself instead of repeating the townsfolk's street talk
 function events.SpeakWithMonster(t)
