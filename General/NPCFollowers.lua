@@ -628,6 +628,11 @@ local function NPCWillSpeak(npc)
 		return true
 	end
 
+	-- MMMWE (28.11.26): begged, threatened or bribed into talking this visit (MMMWE_Diplomacy.lua)
+	if NPCExtra.BTBVisit then
+		return true
+	end
+
 	local rep_set = MT.Reputation.Maps[MV.Map] or MT.Reputation.Continents[MV.Continent]
 	--local ContSet = Game.ContinentSettings[TownPortalControls.MapOfContinent(Map.MapStatsIndex)]
 	if not rep_set.RepNPC then

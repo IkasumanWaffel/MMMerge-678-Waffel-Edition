@@ -5,6 +5,7 @@
 	  41 Dual-Wield   in the Weapons list
 	  42 Robe         in the Armor list
 	  43 Enchanting   in the Magic list (11.11.26; its effects: MMMWE_ExtraSkillsEnchanting.lua)
+	  44 Diplomacy    in the Misc list (28.11.26; MM6's skill back, its effects: MMMWE_Diplomacy.lua)
 	The character record holds only 39 skills, so the values of the new ones live in a block
 	of their own (8 per character, by roster index), kept in the save game
 	(vars.MMMWE_ExtraSkills). Values are coded as the old ones (level + mastery bits,
@@ -41,63 +42,72 @@ local EXTRA = {
 		DualWield = 41,
 		Robe      = 42,
 		Enchanting = 43,
+		Diplomacy = 44,
 	},
 	-- the Skills screen list each new skill goes to
 	Lists = {
 		[41] = "WeaponSkills",
 		[42] = "ArmorSkills",
 		[43] = "MagicSkills",
+		[44] = "MiscSkills",
 	},
 	Names = {
 		[41] = Tx"Dual-Wield",
 		[42] = Tx"Robe",
 		[43] = Tx"Enchanting",
+		[44] = Tx"Diplomacy",
 	},
 	Descriptions = {
 		[41] = Tx"Fighting with a weapon in each hand. Any weapon in the off hand needs this skill (the Blaster skill still rules a second blaster pistol). With a weapon in each hand the skill adds to Attack: -10 plus 1 per point of skill. Below Master the off hand hits weaker and the attacks are slower; a Master wields two weapons as one would a single weapon; a Grand Master can hold a two-handed weapon in each hand.",
 		[42] = Tx"The art of fighting and casting in robes and plain clothes instead of armor. Works while no body armor is worn, or a robe; robes can only be worn with this skill. Robes give little armor of their own but carry spell points and the casters' stats. Worn with no other armor (a hat, a crown, a cloak or a shield are fine), a robe makes Stone Skin half again as strong.",
 		[43] = Tx"The craft of binding spells into wands, a caster's sidearm for when the spell points run out. Wands cast their spells at the Enchanting skill and rank of the one who uses them (the game's own wands: skill 8, Novice). A gem right-clicked on a wand refills it; a gem right-clicked on a blank wand sets it in, and a spell scroll right-clicked on a blank wand with a gem makes a wand of that spell: the dearer the gem, the more charges. Wands of spells cast on characters (healing, cures, flight and the like) are used by clicking a portrait with the wand.",
+		[44] = Tx"The art of getting along with people, even those who would rather not deal with you. With it, townsfolk who turn the party away can be begged, threatened or bribed into talking (the speaker's Diplomacy, Personality - Might for threats - and the townsman's nature decide), fines shrink, the reputation lost to crimes is smaller, and a good name lasts longer while a bad one fades sooner. The reputation effects use the best diplomat among the conscious characters. Counselors and Negotiators in the party add 4 points and Barristers 8 to those who know the skill."
 	},
 	Normal = {
 		[41] = Tx"Weapons of any kind in the off hand. Off-hand damage halved, recovery +20%",
 		[42] = Tx"+1 AC per skill point (Master: 1.5, Grand Master: 2)",
 		[43] = Tx"Wands cast at the Enchanting skill (at least 8), Novice rank",
+		[44] = Tx"Beg, Threat and Bribe: +2% chance per skill point; fines 2% lower per skill point (at most half)",
 	},
 	Expert = {
 		[41] = Tx"Off-hand damage 75%, recovery +10%",
 		[42] = Tx"Spell recovery 1% faster per skill point",
 		[43] = Tx"Wands cast at Expert rank; a gem refills a wand, which loses a fifth of its most charges",
+		[44] = Tx"Beg, Threat and Bribe: +3% per point; reputation lost to crimes and failed pleas 2% less per skill point (at most half)",
 	},
 	Master = {
 		[41] = Tx"No penalties",
 		[42] = Tx"Spells cost 10% less SP",
 		[43] = Tx"Wands cast at Master rank; wands are made from blank wands, gems and spell scrolls; refilling loses a tenth",
+		[44] = Tx"Beg, Threat and Bribe: +4% per point; good reputation fades 5% slower and bad reputation 5% faster per skill point. The warlocks of Thunderfist will hear a Master diplomat",
 	},
 	GM = {
 		[41] = Tx"A two-handed weapon may be held in each hand; two of them: off-hand damage 75%, recovery +20%",
 		[42] = Tx"+1 to all magic resistances per skill point",
 		[43] = Tx"Wands cast at Grand Master rank; a use costs no charge one time in four; refilling loses nothing",
+		[44] = Tx"Beg, Threat and Bribe: +5% per point; good reputation no longer fades, and a failed plea costs no reputation",
 	},
 	-- class caps by class kind (Class Extra.txt "Kind"): the second promotion's; the base
 	-- class gets at most Expert and the first promotion at most Master (StepCap)
 	KindCaps = {
-		--            Dual-Wield  Robe  Enchanting (the casters; hybrids to Expert or Master)
-		[1]  = {[41] = 3, [42] = 3, [43] = 3},   -- Archer (Dark Elf)
-		[2]  = {[41] = 2, [42] = 4, [43] = 4},   -- Cleric
-		[3]  = {[41] = 4, [42] = 2, [43] = 0},   -- Deerslayer
-		[4]  = {[41] = 3, [42] = 0, [43] = 0},   -- Dragon
-		[5]  = {[41] = 1, [42] = 4, [43] = 4},   -- Druid
-		[6]  = {[41] = 4, [42] = 0, [43] = 0},   -- Knight
-		[7]  = {[41] = 4, [42] = 0, [43] = 0},   -- Minotaur
-		[8]  = {[41] = 2, [42] = 3, [43] = 0},   -- Monk
-		[9]  = {[41] = 3, [42] = 2, [43] = 2},   -- Paladin
-		[10] = {[41] = 4, [42] = 2, [43] = 2},   -- Ranger
-		[11] = {[41] = 4, [42] = 0, [43] = 0},   -- Thief
-		[12] = {[41] = 4, [42] = 0, [43] = 0},   -- Barbarian
-		[13] = {[41] = 3, [42] = 3, [43] = 3},   -- Vampire
-		[14] = {[41] = 1, [42] = 4, [43] = 4},   -- Sorcerer, Necromancer
-		[15] = {[41] = 3, [42] = 3, [43] = 0},   -- Technician
-		[16] = {[41] = 2, [42] = 2, [43] = 0},   -- Peasant
+		--            Dual-Wield  Robe  Enchanting (the casters; hybrids to Expert or Master)  Diplomacy (everyone
+		--            Expert; the talkers - clerics, paladins, thieves - Grand Master)
+		[1]  = {[41] = 3, [42] = 3, [43] = 3, [44] = 2},   -- Archer (Dark Elf)
+		[2]  = {[41] = 2, [42] = 4, [43] = 4, [44] = 4},   -- Cleric
+		[3]  = {[41] = 4, [42] = 2, [43] = 0, [44] = 2},   -- Deerslayer
+		[4]  = {[41] = 3, [42] = 0, [43] = 0, [44] = 2},   -- Dragon
+		[5]  = {[41] = 1, [42] = 4, [43] = 4, [44] = 3},   -- Druid
+		[6]  = {[41] = 4, [42] = 0, [43] = 0, [44] = 3},   -- Knight
+		[7]  = {[41] = 4, [42] = 0, [43] = 0, [44] = 2},   -- Minotaur
+		[8]  = {[41] = 2, [42] = 3, [43] = 0, [44] = 3},   -- Monk
+		[9]  = {[41] = 3, [42] = 2, [43] = 2, [44] = 4},   -- Paladin
+		[10] = {[41] = 4, [42] = 2, [43] = 2, [44] = 3},   -- Ranger
+		[11] = {[41] = 4, [42] = 0, [43] = 0, [44] = 4},   -- Thief
+		[12] = {[41] = 4, [42] = 0, [43] = 0, [44] = 2},   -- Barbarian
+		[13] = {[41] = 3, [42] = 3, [43] = 3, [44] = 3},   -- Vampire
+		[14] = {[41] = 1, [42] = 4, [43] = 4, [44] = 3},   -- Sorcerer, Necromancer
+		[15] = {[41] = 3, [42] = 3, [43] = 0, [44] = 2},   -- Technician
+		[16] = {[41] = 2, [42] = 2, [43] = 0, [44] = 3},   -- Peasant
 	},
 	StepCap = {[0] = 2, 3, 4},
 	-- custom classes (MMMWE_CustomClasses.lua) until their editor has the new skills
@@ -331,6 +341,7 @@ EXTRA.LearnAt = {
 		[12] = true, [13] = true, [14] = true, [15] = true, [23] = true},   -- Robe: magic guilds, temples
 	[43] = {[5] = true, [6] = true, [7] = true, [8] = true, [9] = true, [10] = true, [11] = true,
 		[12] = true, [13] = true, [14] = true, [15] = true},   -- Enchanting: magic guilds
+	[44] = {[21] = true},                            -- Diplomacy: taverns (28.11.26)
 }
 local GAME_LEARN = {   -- the game's own learn topics of the houses HousesTweaks.lua leaves alone
 	[12] = {0x37, 0x40}, [13] = {0x38, 0x40}, [14] = {0x30, 0x31, 0x33, 0x32, 0x4A},

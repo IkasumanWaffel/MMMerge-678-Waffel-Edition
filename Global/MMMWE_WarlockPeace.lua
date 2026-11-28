@@ -12,6 +12,8 @@
 	    Haldar's remains brought home (Award 151),
 	    a Warlock promotion, true or honorary (QBit 1012, Awards 1617/1618),
 	    Morcarack slain (MMMWE_BossQuests.lua).
+	    (28.11.26) or a Master diplomat speaks for the party (MMMWE_Diplomacy.lua); one who comes
+	    after a refusal can still talk them round at the same cave entrances.
 	  Otherwise they refuse, and the jars have to be taken by force, as before.
 	  The price: gold, or a favour (clearing the Eyes - Beholders - out of Thunderfist).
 	  The deal gives the Case of Soul Jars (1404), takes it out of the chest in Thunderfist,
@@ -62,6 +64,11 @@ local function anyAward(...)
 	return false
 end
 
+-- (28.11.26) a Master diplomat in the party
+local function diplomat()
+	return MF.DiplomacyMastery and MF.DiplomacyMastery() >= 3
+end
+
 -- what the party did for the warlocks
 local function goodDeeds()
 	local list = {}
@@ -73,6 +80,9 @@ local function goodDeeds()
 	end
 	if vars.Quests and vars.Quests["MMMWE_Boss_Morcarack"] == "Done" then
 		list[#list + 1] = Tx"You slew Morcarack, who burned our ship to the waterline."
+	end
+	if diplomat() then
+		list[#list + 1] = Tx"And your speaker knows how to talk to the masters."
 	end
 	return list
 end
@@ -136,6 +146,7 @@ local function envoyWaits()
 	local s = state()
 	if not questOpen() then return false end
 	if s == "Offered" then return hasItem(WP.Offer) end
+	if s == "Refused" then return diplomat() end
 	return s == "Terms" or s == "Favour" and eyesCleared()
 end
 
@@ -160,6 +171,8 @@ Greeting{
 			return Tx"\"Back again. Have you brought the price?\""
 		elseif s == "Favour" then
 			return Tx"\"The Eyes no longer stir in the deep halls. We felt it. The masters are pleased.\""
+		elseif s == "Refused" then
+			return Tx"\"You again. The masters gave their answer.\" The envoy turns to go, but waits a moment, as if curious what you might say."
 		end
 		return Tx"\"The masters have nothing more to say to you.\""
 	end,
@@ -184,6 +197,20 @@ Quest{
 			table.concat(deeds, " "), WP.Price))
 	end,
 	Texts = {Topic = Tx"The sealed offer"},
+}
+
+-- (28.11.26) after a refusal: a Master diplomat talks the envoy round
+Quest{
+	Name = "MMMWE_WarlockPeace_Diplomacy",
+	NPC = WP.Envoy,
+	Slot = 0,
+	Quest = false,
+	CanShow = function() return state() == "Refused" and diplomat() end,
+	Execute = function(t)
+		setState("Terms")
+		Message(string.format(Tx"[Your diplomat speaks at length: of the Pit's need, of the warlocks' pride, of what a fight in Thunderfist would cost both sides. The envoy listens, and at last nods] You speak better than Maximus writes. Very well, the masters will hear the offer again. A case of soul jars for %d gold. Or for a favour: the Eyes have crept into the deep halls of Thunderfist and spoil our work there. Clear them out, and the jars are yours. While you do it, no warlock will raise a hand against you.", WP.Price))
+	end,
+	Texts = {Topic = Tx"Speak for peace"},
 }
 
 Quest{

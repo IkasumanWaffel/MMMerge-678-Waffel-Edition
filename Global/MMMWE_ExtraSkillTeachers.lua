@@ -1,4 +1,4 @@
--- MMMWE: teachers of the new skills Dual-Wield, Robe and Enchanting (General\MMMWE_ExtraSkills.lua)
+-- MMMWE: teachers of the new skills Dual-Wield, Robe, Enchanting and Diplomacy (General\MMMWE_ExtraSkills.lua)
 --
 -- As the Dodging and Unarmed teachers of MMMWE_DodgingUnarmedTeachers.lua: house NPCs who
 -- had nothing to teach before (no topics, or only hints) take the topics, chosen by their
@@ -16,6 +16,11 @@
 --               Jadame: Ravenshore, Alvar, Shadowspire; Antagarich: Harmondale, the
 --               Tularean Forest, the Bracada Desert; Enroth: New Sorpigal, Free Haven,
 --               Castle Ironfist
+--   Diplomacy (28.11.26, learned in taverns; MM6's teachers kept their homes):
+--               Jadame: Ravenshore, Alvar, Regna; Antagarich: Erathia, Tatalia, the
+--               Tularean Forest; Enroth: Castle Ironfist and Free Haven (Expert: Walter
+--               Hargreaves and Sylvester Moor), the Frozen Highlands (Master: Jacques Kohl),
+--               Free Haven (Grand Master)
 --
 -- Prices and the skill levels needed are those of Sword (Dual-Wield) and Leather (Robe):
 -- Expert at 5, Master at 10, Grand Master at 15. The class must allow the rank
@@ -30,16 +35,19 @@ end
 
 local DW, ROBE = EXTRA.Skills.DualWield, EXTRA.Skills.Robe
 local ENCH = EXTRA.Skills.Enchanting
+local DIPLO = EXTRA.Skills.Diplomacy
 
 local PRICES = {
 	[DW]   = {[2] = 5000, [3] = 10000, [4] = 15000},
 	[ROBE] = {[2] = 4000, [3] = 8000,  [4] = 12000},
 	[ENCH] = {[2] = 4000, [3] = 8000,  [4] = 12000},
+	[DIPLO] = {[2] = 3000, [3] = 7000, [4] = 12000},   -- Expert: MM6's price (NPCText 5356)
 }
 local LEARN_WHERE = {
 	[DW]   = Tx"Training halls and the mercenary guilds teach it.",
 	[ROBE] = Tx"Temples and the guilds of magic teach it.",
 	[ENCH] = Tx"The guilds of magic teach it.",
+	[DIPLO] = Tx"Taverns teach it.",
 }
 local LEVEL = {[2] = 5, [3] = 10, [4] = 15}
 local MASTERY_NAME = {Tx"Novice", Tx"Expert", Tx"Master", Tx"Grand Master"}
@@ -78,6 +86,17 @@ local TEACHERS = {
 	{NPC = 866,  Skill = ENCH, Rank = 2, Slot = 2, Where = Tx"Isao Magistrus in New Sorpigal"},
 	{NPC = 861,  Skill = ENCH, Rank = 3, Slot = 1, Where = Tx"Zoltan Phelps in the town of Free Haven"},
 	{NPC = 841,  Skill = ENCH, Rank = 4, Slot = 2, Where = Tx"Leon Lazaru in Castle Ironfist"},
+	-- (28.11.26) Diplomacy
+	{NPC = 217,  Skill = DIPLO, Rank = 2, Slot = 1, Where = Tx"Elsie Apple in the city of Ravenshore"},
+	{NPC = 233,  Skill = DIPLO, Rank = 3, Slot = 1, Where = Tx"Dekian Farswell in Alvar"},
+	{NPC = 324,  Skill = DIPLO, Rank = 4, Slot = 1, Where = Tx"Fenella Ferne in Regna"},
+	{NPC = 781,  Skill = DIPLO, Rank = 2, Slot = 2, Where = Tx"Peni Pretty in Steadwick, Erathia"},
+	{NPC = 741,  Skill = DIPLO, Rank = 3, Slot = 2, Where = Tx"Kelly Garnet in Tatalia"},
+	{NPC = 770,  Skill = DIPLO, Rank = 4, Slot = 2, Where = Tx"Karzon Skyefyre in the Tularean Forest"},
+	{NPC = 852,  Skill = DIPLO, Rank = 2, Slot = 2, Where = Tx"Walter Hargreaves in Castle Ironfist"},
+	{NPC = 856,  Skill = DIPLO, Rank = 2, Slot = 2, Where = Tx"Sylvester Moor in the town of Free Haven"},
+	{NPC = 819,  Skill = DIPLO, Rank = 3, Slot = 1, Where = Tx"Jacques Kohl in the Frozen Highlands"},
+	{NPC = 1152, Skill = DIPLO, Rank = 4, Slot = 0, Where = Tx"Lyle Roma in the town of Free Haven"},
 }
 MF.ExtraSkillTeachers = TEACHERS
 
