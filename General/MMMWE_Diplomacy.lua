@@ -289,6 +289,12 @@ end
 
 function events.GameInitialized2()
 	wrapReputationAdd()
+end
+
+-- evt.Global is made anew on entering a game (Core\evt.lua): the topics are set then, as
+-- NPCFollowers.lua sets its own
+function events.LoadMapScripts(WasInGame)
+	if WasInGame or not evt.Global then return end
 	for kind, topic in pairs(BTB.Topics) do
 		Game.GlobalEvtLines:RemoveEvent(topic)
 		evt.Global[topic] = function() plea(kind) end
