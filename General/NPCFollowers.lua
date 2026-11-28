@@ -624,6 +624,12 @@ local function NPCWillSpeak(npc)
 		return
 	end
 
+	-- MMMWE (28.11.26): turned down a plea this visit; the reputation the plea cost must not win
+	-- him over on the spot (MMMWE_Diplomacy.lua)
+	if NPCExtra.BTBRefused then
+		return false, "Rep"
+	end
+
 	if NPCExtra.ThreatSuccess then
 		return true
 	end

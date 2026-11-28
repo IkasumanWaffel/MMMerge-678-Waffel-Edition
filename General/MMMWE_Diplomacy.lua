@@ -269,6 +269,8 @@ local function plea(kind)
 		Message(text(npc, pers, kind .. "Success", Tx"All right, all right. What do you want?"))
 	else
 		extra.BTBTried[kind] = today()
+		extra.BTBRefused = true   -- he stays shut this visit, whatever the cost in reputation does to his mood
+		if NPCFollowers and NPCFollowers.SetBTBTopics then pcall(NPCFollowers.SetBTBTopics, npc) end
 		local _, m = MF.DiplomacyOf(pl)
 		local pen = penalty(kind .. "FailPen")
 		if pen ~= 0 and m < 4 then evt.Add("Reputation", pen) end
@@ -280,7 +282,7 @@ MF.DiplomacyPlea = plea
 function events.ExitNPC(npc)
 	npc = npc or GetCurrentNPC()
 	local extra = npc and mapvars.MapNPCNews and mapvars.MapNPCNews[npc]
-	if extra then extra.BTBVisit = nil end
+	if extra then extra.BTBVisit, extra.BTBRefused = nil, nil end
 end
 
 ---------------------------------------------------------------------------
