@@ -169,24 +169,38 @@ end
 -- the doors of the map's stables: {x, y, z, nx, ny} (the facet's middle and its outward normal)
 local function stableDoors()
 	local stable = const.HouseType and const.HouseType.Stables
-	if not stable or not evt.house then return {} end
+	if not stable or not evt.house or Game.Version ~= 8 then return {} end
 	local events = {}
-	for ev, hid in pairs(evt.house) do
-		local h = type(hid) == "number" and hid > 0 and Game.Houses[hid]
+	local function check(ev, hid)
+		local h = type(hid) == "number" and hid > 0 and hid < Game.Houses.count and Game.Houses[hid]
 		if h and h.Type == stable then events[ev] = true end
 	end
+	-- the map's own events: EnterHouse commands (0x02) in the loaded .evt (MM8: buffer 0x5C9830,
+	-- size at 0x5C7024; a command is len u1, event u2, line u1, cmd u1, then its parameters)
+	local buf, size = 0x5C9830, mem.u4[0x5C7024]
+	for _, l in Game.MapEvtLines do
+		local o = l.Offset
+		if o >= 0 and o + 9 <= size and mem.u1[buf + o + 4] == 2 then
+			check(l.Event, mem.u4[buf + o + 5])
+		end
+	end
+	-- doors made in the map's Lua script (evt.HouseDoor)
+	for ev, hid in pairs(evt.house) do check(ev, hid) end
 	if not next(events) then return {} end
 	local doors = {}
 	for _, m in Map.Models do
+		local best = {}                                          -- one door per event and building: its widest wall facet
 		for _, f in m.Facets do
 			if events[f.Event] then
 				local nx, ny = f.NormalX / 65536, f.NormalY / 65536
 				local l = math.sqrt(nx * nx + ny * ny)
-				if l > 0.3 then
-					doors[#doors + 1] = {(f.MinX + f.MaxX) / 2, (f.MinY + f.MaxY) / 2, f.MinZ, nx / l, ny / l}
+				local w = (f.MaxX - f.MinX) + (f.MaxY - f.MinY)
+				if l > 0.3 and (not best[f.Event] or w > best[f.Event][6]) then
+					best[f.Event] = {(f.MinX + f.MaxX) / 2, (f.MinY + f.MaxY) / 2, f.MinZ, nx / l, ny / l, w}
 				end
 			end
 		end
+		for _, d in pairs(best) do doors[#doors + 1] = d end
 	end
 	return doors
 end
@@ -208,8 +222,8 @@ end
 
 -- horses tied in a row in front of each stable door
 local function placeHorses(folk)
-	local n = 0
-	for _, d in ipairs(stableDoors()) do
+	local n, doors = 0, stableDoors()
+	for _, d in ipairs(doors) do
 		local x0, y0, z0, nx, ny = unpack(d)
 		if insideModel(x0 + nx * STABLE_GAP, y0 + ny * STABLE_GAP) then
 			nx, ny = -nx, -ny                                    -- the facet faced into the building
@@ -235,7 +249,7 @@ local function placeHorses(folk)
 			end
 		end
 	end
-	return n
+	return n, #doors
 end
 
 local function pick(pool)
@@ -335,9 +349,8 @@ end
 -- the stable horses, once per refill of a town (their own flag, so towns visited before get them too)
 local function horses()
 	local name = (Map.Name or ""):lower()
-	if not TOWNS[name] or mapvars.MMMWE_TownHorses then return end
+	if not TOWNS[name] or mapvars.MMMWE_StableHorses then return end
 	if Game.MonstersTxt.count <= HORSE + 2 then return end
-	mapvars.MMMWE_TownHorses = true
 	local folk = {}
 	for i = 0, Map.Monsters.count - 1 do
 		local m = Map.Monsters[i]
@@ -347,8 +360,9 @@ local function horses()
 		end
 		if m.HP > 0 and m.AIState ~= const.AIState.Removed and isPeasant(m.Id) then folk[#folk + 1] = m end
 	end
-	local n = placeHorses(folk)
-	if MF.LogInfo then MF.LogInfo("town animals: %d horses at the stables of %s", n, name) end
+	local n, doors = placeHorses(folk)
+	if n > 0 then mapvars.MMMWE_StableHorses = true end        -- no stable found: looked for again next time
+	if MF.LogInfo then MF.LogInfo("town animals: %d horses at %d stable doors of %s", n, doors, name) end
 end
 
 function events.AfterLoadMap()
