@@ -656,4 +656,7 @@
 655	Troll Runt	Troll	Ogre	Neutral		Endurance	0	-	-	-	-	-	-			225
 656	Troll Brawler	Troll	Ogre	Neutral		Endurance	0	-	-	-	-	-	-			225
 657	Troll Bruiser	Troll	Ogre	Neutral		Endurance	0	-	-	-	-	-	-			225
+658	Horse	Creature		Neutral		Wimpy	0	x	-	-	x	-	-			75
+659	Horse	Creature		Neutral		Wimpy	0	x	-	-	x	-	-			75
+660	Horse	Creature		Neutral		Wimpy	0	x	-	-	x	-	-			75
 																

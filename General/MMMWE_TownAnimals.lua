@@ -1,6 +1,8 @@
 --[[
 	MMMWE_TownAnimals.lua - domestic animals in the towns of all three continents (26.11.26)
 
+	(28.11.26) Horses (658-660, rendered from a 3D model: Tools/horse_model.py, horse_sprites.py) join
+	the towns with stables and farms.
 	MM7 has cats, chickens, dogs and rats that were never placed (monsters 463-474, A/B/C
 	each); Waffel Edition put some in Harmondale, Erathia and the Tularean Forest by hand.
 	This script brings them to the other outdoor towns, chosen by each town's people and
@@ -29,9 +31,11 @@ local MF = Merge.Functions
 local random, floor, min, max = math.random, math.floor, math.min, math.max
 
 local CAT, CHICKEN, DOG, RAT = 463, 466, 469, 472
+local HORSE = 658                           -- 658-660 (28.11.26): chestnut, draught, appaloosa
 local COUATL, BAT, DRAGONFLY = 7, 205, 226
 local DOMESTIC = {}                         -- 463..474
 for i = 463, 474 do DOMESTIC[i] = true end
+for i = HORSE, HORSE + 2 do DOMESTIC[i] = true end
 
 local MIN_PEASANTS = 3
 local COUNT = {4, 12}                       -- at least, at most; else townsfolk / 2
@@ -40,8 +44,8 @@ local EXTRA = {2, 5}                        -- added where the map has animals o
 
 local TOWNS = {
 	-- Antagarich
-	["7out02.odm"] = {{CHICKEN, 2}, {CAT, 1}, {RAT, 1}},                        -- Harmondale (has its own)
-	["7out03.odm"] = {{DOG, 2}, {CAT, 1}, {RAT, 1}},                            -- Erathia (has its own)
+	["7out02.odm"] = {{CHICKEN, 2}, {CAT, 1}, {RAT, 1}, {HORSE, 1}},                        -- Harmondale (has its own)
+	["7out03.odm"] = {{DOG, 2}, {CAT, 1}, {RAT, 1}, {HORSE, 1}},                            -- Erathia (has its own)
 	["7out04.odm"] = {{CAT, 3}, {CHICKEN, 1}},                                  -- Tularean Forest (has its own)
 	["7out01.odm"] = {{CHICKEN, 3}, {DOG, 2}, {CAT, 1}},                        -- Emerald Island
 	["7out05.odm"] = {{CAT, 3}, {RAT, 3}, {BAT, 1}},                            -- Deyja
@@ -50,26 +54,26 @@ local TOWNS = {
 	["out09.odm"]  = {{CHICKEN, 2}, {CAT, 2}, {DOG, 1}},                        -- Evenmorn Island
 	["out10.odm"]  = {{CAT, 4}, {RAT, 2}},                                      -- Mount Nighon
 	["out11.odm"]  = {{DOG, 2}, {CHICKEN, 2}},                                  -- The Barrow Downs
-	["out14.odm"]  = {{CAT, 3}, {CHICKEN, 2}, {DOG, 1}},                        -- AvLee
+	["out14.odm"]  = {{CAT, 3}, {CHICKEN, 2}, {DOG, 1}, {HORSE, 1}},                        -- AvLee
 	-- Jadame
 	["out01.odm"]  = {{CHICKEN, 3}, {COUATL, 2}},                               -- Dagger Wound Island
-	["out02.odm"]  = {{DOG, 3}, {CAT, 2}, {CHICKEN, 2}, {RAT, 1}},              -- Ravenshore
-	["out03.odm"]  = {{DOG, 2}, {CHICKEN, 2}, {CAT, 1}},                        -- Alvar
+	["out02.odm"]  = {{DOG, 3}, {CAT, 2}, {CHICKEN, 2}, {RAT, 1}, {HORSE, 1}},              -- Ravenshore
+	["out03.odm"]  = {{DOG, 2}, {CHICKEN, 2}, {CAT, 1}, {HORSE, 1}},                        -- Alvar
 	["out04.odm"]  = {{DOG, 2}, {RAT, 2}},                                      -- Ironsand Desert
 	["out05.odm"]  = {{DOG, 3}, {CHICKEN, 1}},                                  -- Garrote Gorge
 	["out06.odm"]  = {{CAT, 3}, {RAT, 3}, {BAT, 1}},                            -- Shadowspire
 	["out13.odm"]  = {{RAT, 3}, {CAT, 2}, {DOG, 1}},                            -- Regna
 	-- Enroth
-	["oute3.odm"]  = {{CHICKEN, 3}, {DOG, 2}, {CAT, 2}},                        -- New Sorpigal
-	["outc2.odm"]  = {{CAT, 3}, {DOG, 2}, {RAT, 2}, {CHICKEN, 1}},              -- Free Haven
-	["outd1.odm"]  = {{CAT, 3}, {DOG, 2}, {CHICKEN, 1}},                        -- Silver Cove
+	["oute3.odm"]  = {{CHICKEN, 3}, {DOG, 2}, {CAT, 2}, {HORSE, 1}},                        -- New Sorpigal
+	["outc2.odm"]  = {{CAT, 3}, {DOG, 2}, {RAT, 2}, {CHICKEN, 1}, {HORSE, 1}},              -- Free Haven
+	["outd1.odm"]  = {{CAT, 3}, {DOG, 2}, {CHICKEN, 1}, {HORSE, 1}},                        -- Silver Cove
 	["outd2.odm"]  = {{DOG, 2}, {CHICKEN, 2}, {RAT, 2}},                        -- Bootleg Bay
-	["outd3.odm"]  = {{DOG, 3}, {CAT, 2}, {CHICKEN, 2}},                        -- Castle Ironfist
-	["outb2.odm"]  = {{DOG, 3}, {CHICKEN, 2}, {CAT, 1}},                        -- Blackshire
+	["outd3.odm"]  = {{DOG, 3}, {CAT, 2}, {CHICKEN, 2}, {HORSE, 2}},                        -- Castle Ironfist
+	["outb2.odm"]  = {{DOG, 3}, {CHICKEN, 2}, {CAT, 1}, {HORSE, 1}},                        -- Blackshire
 	["outb1.odm"]  = {{CAT, 3}, {RAT, 3}},                                      -- Kriegspire
 	["oute2.odm"]  = {{CAT, 2}, {CHICKEN, 2}, {DOG, 1}},                        -- Misty Islands
 	["outa1.odm"]  = {{CHICKEN, 2}, {DOG, 2}},                                  -- Sweet Water
-	["outa2.odm"]  = {{CHICKEN, 2}, {DOG, 1}},                                  -- Paradise Valley
+	["outa2.odm"]  = {{CHICKEN, 2}, {DOG, 1}, {HORSE, 1}},                                  -- Paradise Valley
 	["outc1.odm"]  = {{DOG, 3}, {CHICKEN, 1}},                                  -- Frozen Highlands
 	["outc3.odm"]  = {{RAT, 3}, {CAT, 2}, {DRAGONFLY, 1}},                      -- Mire of the Damned
 }
@@ -102,6 +106,13 @@ local LINES = {
 		"Cluck-cluck... The chicken studies you with one eye, then with the other.",
 		"Bawk-bawk-BAWK! The chicken has an opinion and wants the whole town to hear it.",
 		"The chicken pecks at the buckle of your boot. It was shiny; it had to be checked.",
+	},
+	[HORSE] = {
+		"The horse snorts and nudges your shoulder, looking for an apple.",
+		"The horse flicks an ear towards you and goes back to cropping the grass.",
+		"The horse stamps a hoof and shakes its mane. Someone ought to brush it.",
+		"The horse regards you with a large, patient eye, then sighs through its nose.",
+		"Hrrrm! The horse whickers softly and lets you stroke its neck.",
 	},
 	[RAT] = {
 		"Squeak! The rat freezes, twitches its whiskers and darts under a barrel.",

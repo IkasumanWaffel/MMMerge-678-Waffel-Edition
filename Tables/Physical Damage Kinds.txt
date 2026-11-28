@@ -656,3 +656,6 @@
 655	Troll Runt	STroll	10	-5	5	5	-	Blunt
 656	Troll Brawler	STroll	10	-5	5	10	-	Blunt
 657	Troll Bruiser	STroll	10	-5	5	15	-	Blunt
+658	Horse A	zhorse	0	0	0	0	-	Blunt
+659	Horse B	zhorse	0	0	0	0	-	Blunt
+660	Horse C	zhorse	0	0	0	0	-	Blunt

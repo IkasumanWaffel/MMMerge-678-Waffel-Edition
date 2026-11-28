@@ -656,3 +656,6 @@
 654	150	60	200	0	0	0	0	0	1190	1191	1192	1193	STroll A	strlas	strlaw	strlaa	strlaa	strlaf	strlad	strlax	strlaf
 655	165	60	210	0	0	0	0	0	1190	1191	1192	1193	STroll B	strlbs	strlbw	strlba	strlba	strlbf	strlbd	strlbx	strlbf
 656	180	70	220	0	0	0	0	0	1190	1191	1192	1193	STroll C	strlcs	strlcw	strlca	strlca	strlcf	strlcd	strlcx	strlcf
+657	205	80	220	0	0	0	0	0	325	325	325	0	zhorse a	zhrsas	zhrsaw	zhrsaa	zhrsaa	zhrsan	zhrsad	zhrsax	zhrsaf
+658	205	80	220	0	0	0	0	0	325	325	325	0	zhorse b	zhrsbs	zhrsbw	zhrsba	zhrsba	zhrsbn	zhrsbd	zhrsbx	zhrsbf
+659	205	80	220	0	0	0	0	0	325	325	325	0	zhorse c	zhrscs	zhrscw	zhrsca	zhrsca	zhrscn	zhrscd	zhrscx	zhrscf

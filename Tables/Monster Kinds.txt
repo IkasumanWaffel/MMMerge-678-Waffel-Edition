@@ -657,3 +657,6 @@ Monster	Undead	Dragon	Swimmer	Immobile	Peasant	NoArena	Ogre	Elemental
 655 STroll A	-	-	-	-	-	-	x	-
 656 STroll B	-	-	-	-	-	-	x	-
 657 STroll C	-	-	-	-	-	-	x	-
+658 zhorse a	-	-	-	-	x	x	-	-
+659 zhorse b	-	-	-	-	x	x	-	-
+660 zhorse c	-	-	-	-	x	x	-	-

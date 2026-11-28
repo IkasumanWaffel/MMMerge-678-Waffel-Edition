@@ -155,7 +155,7 @@ def transform(points, yaw, tumble, roll=0.0, pitch=PITCH):
     y, z = y * cp - z * sp, y * sp + z * cp
     return np.stack([x, y, z], -1)
 
-def render(mesh, yaw, tumble, scale, roll=0.0, pitch=PITCH, smooth=False, shader=None):
+def render(mesh, yaw, tumble, scale, roll=0.0, pitch=PITCH, smooth=False, shader=None, frame=None):
     # shader(points, part) -> colours: per-pixel colouring from each triangle's tex points (the
     # horse's coat patterns, 28.11.26); triangles without a part keep their own colour
     P = np.array([[t[0], t[1], t[2]] for t in mesh.tris])            # (n, 3, 3)
@@ -186,8 +186,11 @@ def render(mesh, yaw, tumble, scale, roll=0.0, pitch=PITCH, smooth=False, shader
     shade = cols * (0.38 + 0.72 * diff)[:, None] + 255 * spec[:, None] * 0.8
     s = scale * SS
     xy = Q[..., :2] * s
-    xmin, xmax = xy[..., 0].min() - 2, xy[..., 0].max() + 2
-    ymin, ymax = xy[..., 1].min() - 2, xy[..., 1].max() + 2
+    if frame:                       # a fixed picture (monster sprites): x0, x1, y0, y1 in pixels
+        xmin, xmax, ymin, ymax = (f * SS for f in frame)
+    else:
+        xmin, xmax = xy[..., 0].min() - 2, xy[..., 0].max() + 2
+        ymin, ymax = xy[..., 1].min() - 2, xy[..., 1].max() + 2
     W, H = int(math.ceil(xmax - xmin)), int(math.ceil(ymax - ymin))
     W += (-W) % SS; H += (-H) % SS
     img = np.zeros((H, W, 3)); z = np.full((H, W), -1e9); a = np.zeros((H, W))

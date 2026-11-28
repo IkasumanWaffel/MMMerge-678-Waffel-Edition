@@ -218,3 +218,4 @@
 217	0	Cactus
 218	0	Reactor
 219	1359	Troll Runt
+220	0	Horse
