@@ -1,8 +1,10 @@
 --[[
 	MMMWE_TownAnimals.lua - domestic animals in the towns of all three continents (26.11.26)
 
-	(28.11.26) Horses (658-660, rendered from a 3D model: Tools/horse_model.py, horse_sprites.py) join
-	the towns with stables and farms.
+	(28.11.26) Horses (658-660, rendered from a 3D model: Tools/horse_model.py, horse_sprites.py)
+	stand tied at the town's stables: STABLE_HORSES next to each stable door (a model facet whose
+	event opens a house of the Stables type, evt.house), in a row along the wall, standing still
+	(MoveType 5, tethered to the spot), on the townsfolk's side like the other animals.
 	MM7 has cats, chickens, dogs and rats that were never placed (monsters 463-474, A/B/C
 	each); Waffel Edition put some in Harmondale, Erathia and the Tularean Forest by hand.
 	This script brings them to the other outdoor towns, chosen by each town's people and
@@ -37,6 +39,8 @@ local DOMESTIC = {}                         -- 463..474
 for i = 463, 474 do DOMESTIC[i] = true end
 for i = HORSE, HORSE + 2 do DOMESTIC[i] = true end
 
+local STABLE_HORSES = {2, 3}                -- horses at each stable door: at least, at most
+local STABLE_GAP, STABLE_SPACING = 330, 150 -- out from the door, and between the horses
 local MIN_PEASANTS = 3
 local COUNT = {4, 12}                       -- at least, at most; else townsfolk / 2
 local SPREAD = {120, 420}                   -- distance from the townsfolk
@@ -44,8 +48,8 @@ local EXTRA = {2, 5}                        -- added where the map has animals o
 
 local TOWNS = {
 	-- Antagarich
-	["7out02.odm"] = {{CHICKEN, 2}, {CAT, 1}, {RAT, 1}, {HORSE, 1}},                        -- Harmondale (has its own)
-	["7out03.odm"] = {{DOG, 2}, {CAT, 1}, {RAT, 1}, {HORSE, 1}},                            -- Erathia (has its own)
+	["7out02.odm"] = {{CHICKEN, 2}, {CAT, 1}, {RAT, 1}},                        -- Harmondale (has its own)
+	["7out03.odm"] = {{DOG, 2}, {CAT, 1}, {RAT, 1}},                            -- Erathia (has its own)
 	["7out04.odm"] = {{CAT, 3}, {CHICKEN, 1}},                                  -- Tularean Forest (has its own)
 	["7out01.odm"] = {{CHICKEN, 3}, {DOG, 2}, {CAT, 1}},                        -- Emerald Island
 	["7out05.odm"] = {{CAT, 3}, {RAT, 3}, {BAT, 1}},                            -- Deyja
@@ -54,26 +58,26 @@ local TOWNS = {
 	["out09.odm"]  = {{CHICKEN, 2}, {CAT, 2}, {DOG, 1}},                        -- Evenmorn Island
 	["out10.odm"]  = {{CAT, 4}, {RAT, 2}},                                      -- Mount Nighon
 	["out11.odm"]  = {{DOG, 2}, {CHICKEN, 2}},                                  -- The Barrow Downs
-	["out14.odm"]  = {{CAT, 3}, {CHICKEN, 2}, {DOG, 1}, {HORSE, 1}},                        -- AvLee
+	["out14.odm"]  = {{CAT, 3}, {CHICKEN, 2}, {DOG, 1}},                        -- AvLee
 	-- Jadame
 	["out01.odm"]  = {{CHICKEN, 3}, {COUATL, 2}},                               -- Dagger Wound Island
-	["out02.odm"]  = {{DOG, 3}, {CAT, 2}, {CHICKEN, 2}, {RAT, 1}, {HORSE, 1}},              -- Ravenshore
-	["out03.odm"]  = {{DOG, 2}, {CHICKEN, 2}, {CAT, 1}, {HORSE, 1}},                        -- Alvar
+	["out02.odm"]  = {{DOG, 3}, {CAT, 2}, {CHICKEN, 2}, {RAT, 1}},              -- Ravenshore
+	["out03.odm"]  = {{DOG, 2}, {CHICKEN, 2}, {CAT, 1}},                        -- Alvar
 	["out04.odm"]  = {{DOG, 2}, {RAT, 2}},                                      -- Ironsand Desert
 	["out05.odm"]  = {{DOG, 3}, {CHICKEN, 1}},                                  -- Garrote Gorge
 	["out06.odm"]  = {{CAT, 3}, {RAT, 3}, {BAT, 1}},                            -- Shadowspire
 	["out13.odm"]  = {{RAT, 3}, {CAT, 2}, {DOG, 1}},                            -- Regna
 	-- Enroth
-	["oute3.odm"]  = {{CHICKEN, 3}, {DOG, 2}, {CAT, 2}, {HORSE, 1}},                        -- New Sorpigal
-	["outc2.odm"]  = {{CAT, 3}, {DOG, 2}, {RAT, 2}, {CHICKEN, 1}, {HORSE, 1}},              -- Free Haven
-	["outd1.odm"]  = {{CAT, 3}, {DOG, 2}, {CHICKEN, 1}, {HORSE, 1}},                        -- Silver Cove
+	["oute3.odm"]  = {{CHICKEN, 3}, {DOG, 2}, {CAT, 2}},                        -- New Sorpigal
+	["outc2.odm"]  = {{CAT, 3}, {DOG, 2}, {RAT, 2}, {CHICKEN, 1}},              -- Free Haven
+	["outd1.odm"]  = {{CAT, 3}, {DOG, 2}, {CHICKEN, 1}},                        -- Silver Cove
 	["outd2.odm"]  = {{DOG, 2}, {CHICKEN, 2}, {RAT, 2}},                        -- Bootleg Bay
-	["outd3.odm"]  = {{DOG, 3}, {CAT, 2}, {CHICKEN, 2}, {HORSE, 2}},                        -- Castle Ironfist
-	["outb2.odm"]  = {{DOG, 3}, {CHICKEN, 2}, {CAT, 1}, {HORSE, 1}},                        -- Blackshire
+	["outd3.odm"]  = {{DOG, 3}, {CAT, 2}, {CHICKEN, 2}},                        -- Castle Ironfist
+	["outb2.odm"]  = {{DOG, 3}, {CHICKEN, 2}, {CAT, 1}},                        -- Blackshire
 	["outb1.odm"]  = {{CAT, 3}, {RAT, 3}},                                      -- Kriegspire
 	["oute2.odm"]  = {{CAT, 2}, {CHICKEN, 2}, {DOG, 1}},                        -- Misty Islands
 	["outa1.odm"]  = {{CHICKEN, 2}, {DOG, 2}},                                  -- Sweet Water
-	["outa2.odm"]  = {{CHICKEN, 2}, {DOG, 1}, {HORSE, 1}},                                  -- Paradise Valley
+	["outa2.odm"]  = {{CHICKEN, 2}, {DOG, 1}},                                  -- Paradise Valley
 	["outc1.odm"]  = {{DOG, 3}, {CHICKEN, 1}},                                  -- Frozen Highlands
 	["outc3.odm"]  = {{RAT, 3}, {CAT, 2}, {DRAGONFLY, 1}},                      -- Mire of the Damned
 }
@@ -160,6 +164,78 @@ local function befriend(m, f)
 	m.Hostile = false
 	pcall(function() m.ShowAsHostile = false end)
 	pcall(function() m.HostileType = 0 end)
+end
+
+-- the doors of the map's stables: {x, y, z, nx, ny} (the facet's middle and its outward normal)
+local function stableDoors()
+	local stable = const.HouseType and const.HouseType.Stables
+	if not stable or not evt.house then return {} end
+	local events = {}
+	for ev, hid in pairs(evt.house) do
+		local h = type(hid) == "number" and hid > 0 and Game.Houses[hid]
+		if h and h.Type == stable then events[ev] = true end
+	end
+	if not next(events) then return {} end
+	local doors = {}
+	for _, m in Map.Models do
+		for _, f in m.Facets do
+			if events[f.Event] then
+				local nx, ny = f.NormalX / 65536, f.NormalY / 65536
+				local l = math.sqrt(nx * nx + ny * ny)
+				if l > 0.3 then
+					doors[#doors + 1] = {(f.MinX + f.MaxX) / 2, (f.MinY + f.MaxY) / 2, f.MinZ, nx / l, ny / l}
+				end
+			end
+		end
+	end
+	return doors
+end
+
+local function nearest(list, x, y)
+	local best, bd
+	for _, f in ipairs(list) do
+		local d = (f.X - x) ^ 2 + (f.Y - y) ^ 2
+		if not bd or d < bd then best, bd = f, d end
+	end
+	return best
+end
+
+local function insideModel(x, y)
+	for _, m in Map.Models do
+		if x > m.MinX and x < m.MaxX and y > m.MinY and y < m.MaxY then return true end
+	end
+end
+
+-- horses tied in a row in front of each stable door
+local function placeHorses(folk)
+	local n = 0
+	for _, d in ipairs(stableDoors()) do
+		local x0, y0, z0, nx, ny = unpack(d)
+		if insideModel(x0 + nx * STABLE_GAP, y0 + ny * STABLE_GAP) then
+			nx, ny = -nx, -ny                                    -- the facet faced into the building
+		end
+		local tx, ty = -ny, nx                                   -- along the wall
+		local k = random(STABLE_HORSES[1], STABLE_HORSES[2])
+		local dir = floor(math.atan2(ty, tx) / (2 * math.pi) * 2048) % 2048
+		for i = 1, k do
+			local off = (i - (k + 1) / 2) * STABLE_SPACING
+			local x, y = floor(x0 + nx * STABLE_GAP + tx * off), floor(y0 + ny * STABLE_GAP + ty * off)
+			local ok, z = pcall(Map.GetGroundLevel, x, y)
+			z = ok and z or z0
+			local id = HORSE + random(0, 2)
+			local ok2, m = pcall(SummonMonster, id, x, y, z, true)
+			if ok2 and m then
+				pcall(m.LoadFramesAndSounds, m)
+				local f = nearest(folk, x, y)
+				if f then befriend(m, f) else m.Hostile = false end
+				m.MoveType = 5                                   -- stands where it is tied
+				m.GuardX, m.GuardY, m.GuardZ, m.GuardRadius = x, y, z, 0
+				m.Direction = (dir + (random(0, 1) == 0 and 0 or 1024)) % 2048
+				n = n + 1
+			end
+		end
+	end
+	return n
 end
 
 local function pick(pool)
@@ -256,11 +332,30 @@ local function migrate()
 	if MF.LogInfo then MF.LogInfo("town animals: %d set to the townsfolk's side on %s", n, name) end
 end
 
+-- the stable horses, once per refill of a town (their own flag, so towns visited before get them too)
+local function horses()
+	local name = (Map.Name or ""):lower()
+	if not TOWNS[name] or mapvars.MMMWE_TownHorses then return end
+	if Game.MonstersTxt.count <= HORSE + 2 then return end
+	mapvars.MMMWE_TownHorses = true
+	local folk = {}
+	for i = 0, Map.Monsters.count - 1 do
+		local m = Map.Monsters[i]
+		if m.Id >= HORSE and m.Id <= HORSE + 2 then          -- horses an earlier version let loose among the folk
+			m.AIState = const.AIState.Removed
+			m.HP = 0
+		end
+		if m.HP > 0 and m.AIState ~= const.AIState.Removed and isPeasant(m.Id) then folk[#folk + 1] = m end
+	end
+	local n = placeHorses(folk)
+	if MF.LogInfo then MF.LogInfo("town animals: %d horses at the stables of %s", n, name) end
+end
+
 function events.AfterLoadMap()
-	local ok, err = pcall(migrate)
-	if not ok then warn("%s", tostring(err)) end
-	ok, err = pcall(place)
-	if not ok then warn("%s", tostring(err)) end
+	for _, f in ipairs({migrate, place, horses}) do        -- the stable horses last: not counted as the town's own
+		local ok, err = pcall(f)
+		if not ok then warn("%s", tostring(err)) end
+	end
 end
 
 -- an animal of the town speaks for itself instead of repeating the townsfolk's street talk
