@@ -24,6 +24,10 @@
 	Wearing (13.11.26): helms, gauntlets and boots of Leather, Chain or Plate need that skill,
 	like body armor (the Revamp's equip table of 06.11.26 asks only for level 1 of them; hats,
 	crowns, sandals and cestus gauntlets are left as they are).
+	(28.11.26) Belts of Leather, Chain or Plate need their skill too. The plainest leather pieces
+	(FREE_PIECES: Leather Belt, Leather Gloves, Walking / Leather Boots of all three games) need
+	no skill, so robe wearers can have them; they don't spoil the robe's Stone Skin bonus either
+	(MF.RobeOnlyArmor, MMMWE_ExtraSkillsEffects.lua).
 
 	Console: Merge.Functions.ArmorEffectsInfo(player)
 --]]
@@ -145,11 +149,18 @@ end
 -- helms, gauntlets and boots of an armor skill need the skill (ItemsModifiers.lua: Req 1 =
 -- the item itself)
 local PIECE = {[const.ItemType.Helm - 1] = true, [const.ItemType.Gauntlets - 1] = true,
-	[const.ItemType.Boots - 1] = true}
+	[const.ItemType.Boots - 1] = true, [const.ItemType.Belt - 1] = true}
+-- the lowest leather tier, worn by anyone (28.11.26)
+local FREE_PIECES = {
+	[117] = true, [902] = true, [1702] = true,   -- Leather Belt (MM7, MM6, MM8)
+	[127] = true,                                -- Leather Gloves (MM7; MM6 and MM8 start with plate gauntlets)
+	[132] = true, [917] = true, [1717] = true,   -- Walking Boots (MM7), Leather Boots (MM6, MM8)
+}
+MF.FreeArmorPieces = FREE_PIECES
 local ARMOR_SKILL = {[SK.Leather] = true, [SK.Chain] = true, [SK.Plate] = true}
 
 function events.ItemEquipRequirement(t)
-	if t.Req ~= 1 or not t.Result or not t.Player then return end
+	if t.Req ~= 1 or not t.Result or not t.Player or FREE_PIECES[t.ItemId] then return end
 	local txt = Game.ItemsTxt[t.ItemId]
 	if not (txt and PIECE[txt.EquipStat] and ARMOR_SKILL[txt.Skill]) then return end
 	local lvl = SplitSkill(t.Player.Skills[txt.Skill])

@@ -77,7 +77,7 @@ function MF.RobeClothed(pl)
 	return not num or ROBES[num] ~= nil
 end
 
--- a robe and no other armor: no gauntlets, belt or boots, and in the helm slot only a hat or
+-- a robe and no other armor: no gauntlets, belt or boots (but the plainest leather ones), and in the helm slot only a hat or
 -- a crown (ItemSubtypes 32, 33); a cloak and a shield do not count. Stone Skin then gives
 -- RobeStoneskinMul times its physical resistance (15.11.26). Stone Skin's power is armor class
 -- sized so that an unarmored character gets the spell's resistance p:
@@ -96,8 +96,10 @@ end
 function MF.RobeOnlyArmor(pl)
 	local num = itemNum(pl, pl.ItemArmor)
 	if not num or not ROBES[num] then return false end
-	if itemNum(pl, pl.ItemGauntlets) or itemNum(pl, pl.ItemBelt) or itemNum(pl, pl.ItemBoots) then
-		return false
+	local free = MF.FreeArmorPieces or {}            -- the plainest leather pieces count as clothes (28.11.26)
+	for _, slot in ipairs({pl.ItemGauntlets, pl.ItemBelt, pl.ItemBoots}) do
+		local n = itemNum(pl, slot)
+		if n and not free[n] then return false end
 	end
 	local helm = itemNum(pl, pl.ItemHelm)
 	return not helm or isHeadwear(helm)
