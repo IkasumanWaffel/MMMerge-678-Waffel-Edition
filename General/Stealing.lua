@@ -85,17 +85,10 @@ local function SetStealingHooks()
 	end
 
 	-- Show Stealing in character skills screen
-	mem.asmpatch(0x419AE2, [[
-	cmp dword ptr [0x4F3964], 0x24
-	je @end
-	mov dword ptr [0x4F3964], 0x24
-	sub dword ptr [ebp-0x28], 4
-	jmp absolute 0x419867
-	@end:
-	mov dword ptr [0x4F3964], 0x1A
-	cmp dword ptr [ebp-0x2C], 0
-	jnz absolute 0x419BDA
-	]])
+	-- MMMWE (29.11.26): Stealing (0x24) is in the Misc list itself now (MMMWE_ExtraSkills.lua).
+	-- The old trick drew the list's last line a second time after putting Stealing into the
+	-- game's own list at 0x4F3964; since the lists were moved (RemovePartyLimits.lua) it wrote
+	-- into the unused old list and drew the new last line twice (Diplomacy showed up twice).
 
 	-- Click in the shop/guild
 	mem.autohook2(0x4b45a0, function(d)			-- magic shop

@@ -516,6 +516,9 @@ local function addToLists(again)
 		byList[list] = byList[list] or {}
 		table.insert(byList[list], id)
 	end
+	-- Stealing, which Stealing.lua used to draw with a trick at the end of the Misc list
+	byList.MiscSkills = byList.MiscSkills or {}
+	table.insert(byList.MiscSkills, 36)   -- MM8 skill id of Stealing
 	for list, add in pairs(byList) do
 		table.sort(add)
 		normalizeList(list, again and {} or add)
