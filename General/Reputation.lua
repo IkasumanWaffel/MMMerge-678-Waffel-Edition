@@ -796,11 +796,15 @@ end)
 
 ---------------------------------------
 -- (29.11.26) the quick reference's Reputation line, written anew once the game has formatted it:
--- "Reputation: -25 Neutral, Light" - the value this map sees on the finer scale, the rank, and
--- the Alignment's side (Light, Dark or Neutral; the room before Fame is short). Green for good
+-- "Reputation: Neutral (-25), Light (-20)" - the rank with the value this map sees on the finer
+-- scale, and the Alignment's side (Light, Dark or Neutral) with its value. Green for good
 -- repute, red from the game's bad (above 5), white between, as the game colours it. (Merge's
 -- own line had the colour slot filled with the reputation value: the digit seen before the rank.)
 local QUICKREF_GOOD, QUICKREF_BAD = 2016, 63488   -- RGB565 (0, 255, 0), (255, 0, 0)
+-- Fame moves right to make room: the game's "\r261%s: %d" becomes "\r450%s: %d"
+local FameFmt = mem.StaticAlloc(16)
+mem.copy(FameFmt, "\r450%s: %d\0", 11)
+mem.u4[0x41ABDC] = FameFmt
 local function rep_round(v) return v >= 0 and floor(v + 0.5) or -floor(-v + 0.5) end
 local function align_side_word()
 	local r = alignment_rank()
@@ -812,7 +816,8 @@ autohook(0x41ABA9, function(d)
 		local game = reputation_read()
 		local okr, rank = pcall(MF.GetReputationRankStr, game)
 		if not okr or not rank then rank = "" end
-		local text = string.format("%d %s, %s", rep_round(seen10()), rank, align_side_word())
+		local text = string.format("%s (%d), %s (%d)", rank, rep_round(seen10()), align_side_word(),
+			rep_round(rep_store().Alignment))
 		local s
 		if game < 0 then
 			s = string.format("%s: \f%05d%s\f00000", label, QUICKREF_GOOD, text)
