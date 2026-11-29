@@ -31,11 +31,11 @@ global.evt	887	Artifact	Standing	-30
 global.evt	898	Temple of the Dark	Alignment	-50	a Light path quest
 global.evt	900	Strike the Devils	Standing	-50	both paths
 global.evt	910	Strike the Devils	Standing	-50	both paths
-global.evt	912	Soul Jars (QBit 624)	Alignment	-50	Light path quest (QBits 624–627); check
+global.evt	912	Soul Jars, for Maximus (QBit 624)	Alignment	+50	Dark path: the Necromancers' task from Maximus; confirmed
 global.evt	914	Clanker's Laboratory (QBit 625)	Alignment	+50	Dark path quest (QBit 625); confirmed
 global.evt	902	Vampires (QBit 628)	Alignment	-50	Light path quest (QBit 628); confirmed
-global.evt	904	Soul Jars (QBit 629)	Alignment	+50	Dark path quest (QBits 628–631): today it gives good repute; check
-global.evt	916	Robert the Wise (QBit 630)	Alignment	+50	Dark path quest (QBits 628–631): today it gives good repute; check
+global.evt	904	Soul Jars, for Sir Caneghem (QBit 629)	Alignment	-50	Light path: the Wizards' task from Sir Caneghem; confirmed
+global.evt	916	Robert the Wise (QBit 630)	Alignment	+50	Dark path: Tolberti's task, killing Robert the Wise; confirmed
 global.evt	906	Tolberti (QBit 631)	Alignment	-50	Light path quest (QBit 631); confirmed
 global.evt	930	Quest	Standing	-20	
 global.evt	932	Quest	Standing	-20	
