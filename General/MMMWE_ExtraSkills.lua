@@ -61,31 +61,31 @@ local EXTRA = {
 		[41] = Tx"Fighting with a weapon in each hand. Any weapon in the off hand needs this skill (the Blaster skill still rules a second blaster pistol). With a weapon in each hand the skill adds to Attack: -10 plus 1 per point of skill. Below Master the off hand hits weaker and the attacks are slower; a Master wields two weapons as one would a single weapon; a Grand Master can hold a two-handed weapon in each hand.",
 		[42] = Tx"The art of fighting and casting in robes and plain clothes instead of armor. Works while no body armor is worn, or a robe; robes can only be worn with this skill. Robes give little armor of their own but carry spell points and the casters' stats. Worn with no other armor (a hat, a crown, a cloak or a shield are fine), a robe makes Stone Skin half again as strong.",
 		[43] = Tx"The craft of binding spells into wands, a caster's sidearm for when the spell points run out. Wands cast their spells at the Enchanting skill and rank of the one who uses them (the game's own wands: skill 8, Novice). A gem right-clicked on a wand refills it; a gem right-clicked on a blank wand sets it in, and a spell scroll right-clicked on a blank wand with a gem makes a wand of that spell: the dearer the gem, the more charges. Wands of spells cast on characters (healing, cures, flight and the like) are used by clicking a portrait with the wand.",
-		[44] = Tx"The art of getting along with people, even those who would rather not deal with you. With it, townsfolk who turn the party away can be begged, threatened or bribed into talking (the speaker's Diplomacy, Personality - Might for threats - and the townsman's nature decide), fines shrink, the reputation lost to crimes is smaller, and a good name lasts longer while a bad one fades sooner. The reputation effects use the best diplomat among the conscious characters. Counselors and Negotiators in the party add 4 points and Barristers 8 to those who know the skill."
+		[44] = Tx"The art of getting along with people, even those who would rather not deal with you. With it, townsfolk who turn the party away can be begged, threatened or bribed into talking (the speaker's Diplomacy, Personality - Might for threats - and the townsman's nature decide), fines shrink, crimes cost less Standing, a good name lasts longer while a bad one fades sooner, and the other side - Light or Dark - holds the party's Alignment against it less. The town herald takes amends and public apologies from a diplomat. The reputation effects use the best diplomat among the conscious characters. Counselors and Negotiators in the party add 4 points and Barristers 8 to those who know the skill."
 	},
 	Normal = {
 		[41] = Tx"Weapons of any kind in the off hand. Off-hand damage halved, recovery +20%",
 		[42] = Tx"+1 AC per skill point (Master: 1.5, Grand Master: 2)",
 		[43] = Tx"Wands cast at the Enchanting skill (at least 8), Novice rank",
-		[44] = Tx"Beg, Threat and Bribe: +2% chance per skill point; fines 2% lower per skill point (at most half)",
+		[44] = Tx"Beg, Threat and Bribe: +2% chance per skill point; fines 2% lower per skill point (at most half); Make amends at the town herald, 5% cheaper per skill point",
 	},
 	Expert = {
 		[41] = Tx"Off-hand damage 75%, recovery +10%",
 		[42] = Tx"Spell recovery 1% faster per skill point",
 		[43] = Tx"Wands cast at Expert rank; a gem refills a wand, which loses a fifth of its most charges",
-		[44] = Tx"Beg, Threat and Bribe: +3% per point; reputation lost to crimes and failed pleas 2% less per skill point (at most half)",
+		[44] = Tx"Beg, Threat and Bribe: +3% per point; Standing lost to crimes and failed pleas 2% less per skill point (at most half); the other side's maps hold the Alignment a quarter less against the party",
 	},
 	Master = {
 		[41] = Tx"No penalties",
 		[42] = Tx"Spells cost 10% less SP",
 		[43] = Tx"Wands cast at Master rank; wands are made from blank wands, gems and spell scrolls; refilling loses a tenth",
-		[44] = Tx"Beg, Threat and Bribe: +4% per point; good reputation fades 5% slower and bad reputation 5% faster per skill point. The warlocks of Thunderfist will hear a Master diplomat",
+		[44] = Tx"Beg, Threat and Bribe: +4% per point; good Standing fades 5% slower and bad 5% faster per skill point; the other side's maps hold the Alignment half as much, and its hirelings, temples and guilds deal with the party (temples and guilds at double the price). The warlocks of Thunderfist will hear a Master diplomat",
 	},
 	GM = {
 		[41] = Tx"A two-handed weapon may be held in each hand; two of them: off-hand damage 75%, recovery +20%",
 		[42] = Tx"+1 to all magic resistances per skill point",
 		[43] = Tx"Wands cast at Grand Master rank; a use costs no charge one time in four; refilling loses nothing",
-		[44] = Tx"Beg, Threat and Bribe: +5% per point; good reputation no longer fades, and a failed plea costs no reputation",
+		[44] = Tx"Beg, Threat and Bribe: +5% per point; good Standing no longer fades, a failed plea costs nothing, the other side's maps hold no Alignment against the party, and once a month a public apology at the town herald buys back Standing",
 	},
 	-- class caps by class kind (Class Extra.txt "Kind"): the second promotion's; the base
 	-- class gets at most Expert and the first promotion at most Master (StepCap)
