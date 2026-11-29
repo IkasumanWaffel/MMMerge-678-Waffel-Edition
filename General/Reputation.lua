@@ -804,7 +804,7 @@ local QUICKREF_GOOD, QUICKREF_BAD = 2016, 63488   -- RGB565 (0, 255, 0), (255, 0
 -- Fame moves right to make room: the game's "\r261%s: %d" becomes "\r450%s: %d"
 local FameFmt = mem.StaticAlloc(16)
 mem.copy(FameFmt, "\r450%s: %d\0", 11)
-mem.u4[0x41ABDC] = FameFmt
+asmpatch(0x41ABDB, "push " .. FameFmt)
 local function rep_round(v) return v >= 0 and floor(v + 0.5) or -floor(-v + 0.5) end
 local function align_side_word()
 	local r = alignment_rank()
