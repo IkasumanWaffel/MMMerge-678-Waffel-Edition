@@ -801,10 +801,10 @@ end)
 -- repute, red from the game's bad (above 5), white between, as the game colours it. (Merge's
 -- own line had the colour slot filled with the reputation value: the digit seen before the rank.)
 local QUICKREF_GOOD, QUICKREF_BAD = 2016, 63488   -- RGB565 (0, 255, 0), (255, 0, 0)
--- Fame moves right to make room: the game's "\r261%s: %d" becomes "\r120%s: %d" (\r counts from
+-- Fame moves right to make room: the game's "\r261%s: %d" becomes "\r165%s: %d" (\r counts from
 -- the right edge)
 local FameFmt = mem.StaticAlloc(16)
-mem.copy(FameFmt, "\r120%s: %d\0", 11)
+mem.copy(FameFmt, "\r165%s: %d\0", 11)
 asmpatch(0x41ABDB, "push " .. FameFmt)
 local function rep_round(v) return v >= 0 and floor(v + 0.5) or -floor(-v + 0.5) end
 local function align_side_word()
