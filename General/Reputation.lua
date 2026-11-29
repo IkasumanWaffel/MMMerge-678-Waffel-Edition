@@ -795,24 +795,31 @@ hook(NewCode, function(d)
 end)
 
 ---------------------------------------
--- (29.11.26) the quick reference's Reputation line: the rank and the Alignment's word, with their
--- values (below); the screen reads the reputation just before it asks for the rank's name
-local partyScreenRank = false
-local DisplayReputation = asmproc([[
-call absolute 0x47603F
-nop
-nop
-nop
-nop
-nop
-retn]])
-hook(DisplayReputation + 5, function(d)
-	partyScreenRank = true
+-- (29.11.26) the quick reference's Reputation line, written anew once the game has formatted it
+-- (its label and colour kept): the rank with the value this map sees on the finer scale, and the
+-- Alignment's word with its value: "Reputation: Respectable (-120), leaning Dark (150)"
+local quickRefLogged = false
+local function rep_round(v) return v >= 0 and floor(v + 0.5) or -floor(-v + 0.5) end
+autohook(0x41ABA9, function(d)
+	local ok, err = pcall(function()
+		local old = mem.string(d.esi)
+		if not quickRefLogged then
+			quickRefLogged = true
+			Log(Merge.Log.Info, "%s: quick reference line was %q", LogId, old)
+		end
+		local head = old:match("^(.-\f%d%d%d%d%d)")
+		if not head then return end
+		local okr, rank = pcall(MF.GetReputationRankStr)
+		if not okr or not rank then rank = "" end
+		local a = rep_round(rep_store().Alignment)
+		local s = string.format("%s%s (%d), %s", head, rank, rep_round(seen10()), MF.RepAlignmentWord())
+		if a ~= 0 then s = s .. string.format(" (%d)", a) end
+		s = (s .. "\f00000"):sub(1, 250)
+		mem.copy(d.esi, s, #s)
+		mem.u1[d.esi + #s] = 0
+	end)
+	if not ok then Log(Merge.Log.Warning, "%s: quick reference: %s", LogId, tostring(err)) end
 end)
-asmpatch(0x41AB72, "call absolute " .. DisplayReputation)
-local RankBuf = mem.StaticAlloc(128)
--- the line's colour goes through "\f%05d": keep it to five digits, or the rest shows as text
-mem.asmhook(0x41AB96, "and edi, 0xFFFF")
 
 ---------------------------------------
 -- Temple Donation events
@@ -1405,22 +1412,6 @@ local function get_reputation_rank_str(t)
 end
 
 events.GetReputationRankStr = get_reputation_rank_str
-
--- (29.11.26) the quick reference: the rank with the value on the finer scale, and the
--- Alignment's word with its own: "Respectable (-120), leaning Dark (150)"
-local function round(v) return v >= 0 and floor(v + 0.5) or -floor(-v + 0.5) end
-function events.GetReputationRankStr(t)
-	if not partyScreenRank then return end
-	partyScreenRank = false
-	if not t.Ptr or t.Ptr == 0 then return end
-	local a = round(rep_store().Alignment)
-	local s = string.format("%s (%d), %s", mem.string(t.Ptr), round(seen10()), MF.RepAlignmentWord())
-	if a ~= 0 then s = s .. string.format(" (%d)", a) end
-	s = s:sub(1, 126)
-	mem.copy(RankBuf, s, #s)
-	mem.u1[RankBuf + #s] = 0
-	t.Ptr = RankBuf
-end
 
 MF.GetReputationRankStr = function(rep)
 	rep = rep or reputation_read()
