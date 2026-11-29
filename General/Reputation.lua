@@ -795,26 +795,33 @@ hook(NewCode, function(d)
 end)
 
 ---------------------------------------
--- (29.11.26) the quick reference's Reputation line, written anew once the game has formatted it
--- (its label and colour kept): the rank with the value this map sees on the finer scale, and the
--- Alignment's word with its value: "Reputation: Respectable (-120), leaning Dark (150)"
-local quickRefLogged = false
+-- (29.11.26) the quick reference's Reputation line, written anew once the game has formatted it:
+-- "Reputation: -25 Neutral, Light" - the value this map sees on the finer scale, the rank, and
+-- the Alignment's side (Light, Dark or Neutral; the room before Fame is short). Green for good
+-- repute, red from the game's bad (above 5), white between, as the game colours it. (Merge's
+-- own line had the colour slot filled with the reputation value: the digit seen before the rank.)
+local QUICKREF_GOOD, QUICKREF_BAD = 2016, 63488   -- RGB565 (0, 255, 0), (255, 0, 0)
 local function rep_round(v) return v >= 0 and floor(v + 0.5) or -floor(-v + 0.5) end
+local function align_side_word()
+	local r = alignment_rank()
+	return Tx(r < 0 and "Light" or r > 0 and "Dark" or "Neutral")
+end
 autohook(0x41ABA9, function(d)
 	local ok, err = pcall(function()
-		local old = mem.string(d.esi)
-		if not quickRefLogged then
-			quickRefLogged = true
-			Log(Merge.Log.Info, "%s: quick reference line was %q", LogId, old)
-		end
-		local head = old:match("^(.-\f%d%d%d%d%d)")
-		if not head then return end
-		local okr, rank = pcall(MF.GetReputationRankStr)
+		local label = mem.string(mem.u4[0x601718])
+		local game = reputation_read()
+		local okr, rank = pcall(MF.GetReputationRankStr, game)
 		if not okr or not rank then rank = "" end
-		local a = rep_round(rep_store().Alignment)
-		local s = string.format("%s%s (%d), %s", head, rank, rep_round(seen10()), MF.RepAlignmentWord())
-		if a ~= 0 then s = s .. string.format(" (%d)", a) end
-		s = (s .. "\f00000"):sub(1, 250)
+		local text = string.format("%d %s, %s", rep_round(seen10()), rank, align_side_word())
+		local s
+		if game < 0 then
+			s = string.format("%s: \f%05d%s\f00000", label, QUICKREF_GOOD, text)
+		elseif game > 5 then
+			s = string.format("%s: \f%05d%s\f00000", label, QUICKREF_BAD, text)
+		else
+			s = string.format("%s: %s", label, text)
+		end
+		s = s:sub(1, 250)
 		mem.copy(d.esi, s, #s)
 		mem.u1[d.esi + #s] = 0
 	end)
