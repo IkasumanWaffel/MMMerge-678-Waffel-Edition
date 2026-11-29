@@ -24,9 +24,9 @@ local MF = Merge.Functions
 local floor, max, min = math.floor, math.max, math.min
 
 local S = {
-	PerPoint = 0.0125,   -- +1.25% per point of the Speed bonus (+40: +50%)
+	PerPoint = 0.01,   -- +1% per point of the Speed bonus (+40: +40%)
 	WeakBonus = 0.5,     -- a Weak character's Speed bonus counts half
-	Armor = {Leather = 0.03, Chain = 0.08, Plate = 0.15},   -- a full set's weight
+	Armor = {Leather = 0.1 , Chain = 0.15, Plate = 0.3},   -- a full set's weight
 	ArmorRelief = {[1] = 0, [2] = 0.25, [3] = 0.5, [4] = 1}, -- by the rank in that armor
 	Haste = {[1] = 1.15, [2] = 1.20, [3] = 1.25, [4] = 1.30}, -- by the spell's mastery
 	Min = 0.60, Max = 1.50,
