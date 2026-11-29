@@ -8,6 +8,8 @@
 	  speed = the game's own walk speed x (100% + average bonus x S.PerPoint), between S.Min and
 	  S.Max: +1% per point, up to +40% (140%) at an average bonus of +40; a negative average slows
 	  the party, down to 80%.
+	(30.11.26) Each Weak character (of those still standing) slows the party by S.WeakPerChar
+	(10%): two Weak characters walk at 80% of the speed above.
 	Running and flying go by the same value, so they scale alike.
 	(25.11.26) Slowing: MF.PartySlow(mult, seconds) (the monster ability Slow,
 	MMMWE_MonsterAbilities.lua) multiplies the speed by mult for that many seconds of game time
@@ -21,6 +23,7 @@ local floor, max, min = math.floor, math.max, math.min
 
 local S = {
 	PerPoint = 0.01,
+	WeakPerChar = 0.10,  -- (30.11.26) each Weak character slows the party by 10%
 	Min = 0.80, Max = 1.40,
 	Every = 32,          -- ticks between updates
 }
@@ -57,8 +60,26 @@ local function slowMul()
 	return 1
 end
 
+-- (30.11.26) the Weak among the characters still standing
+local function weakCount()
+	local n = 0
+	local C = const.Condition
+	for i = 0, Party.count - 1 do
+		local c = Party[i].Conditions
+		if c[C.Dead] == 0 and c[C.Stoned] == 0 and c[C.Eradicated] == 0 and c[C.Weak] ~= 0 then
+			n = n + 1
+		end
+	end
+	return n
+end
+MF.PartyWeakCount = weakCount
+
+local function weakMul()
+	return max(0, 1 - weakCount() * S.WeakPerChar)
+end
+
 local function mult()
-	return max(S.Min, min(S.Max, 1 + averageBonus() * S.PerPoint)) * slowMul()
+	return max(S.Min, min(S.Max, 1 + averageBonus() * S.PerPoint)) * weakMul() * slowMul()
 end
 MF.PartySpeedMult = mult
 
