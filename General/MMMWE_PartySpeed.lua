@@ -27,8 +27,13 @@ local S = {
 MF.PartySpeedSettings = S
 
 local WALK = 0xB20EAC
-local Base               -- the game's own walk speed
-local Last
+-- (29.11.26) the game's own walk speed: read once at start-up, where the game sets it from its
+-- settings (0x46461A, 384 by default). The value lives in Party.bin, so a save keeps whatever this
+-- script wrote: taking the base from there again after a load multiplied it once more with every
+-- save and load (a save of 107% walked at several times the speed). Now the saved value is ignored
+-- and the save gets the plain one (BeforeSaveGame).
+local DEFAULT_WALK = 384
+local Base
 
 local function averageBonus()
 	local sum, n = 0, 0
@@ -63,13 +68,9 @@ function MF.PartySpeedInfo()
 end
 
 local function update()
-	local cur = mem.i4[WALK]
-	-- the game's value: taken once, and again if anything else sets a new one
-	if not Base or (Last and cur ~= Last) then Base = cur end
-	if not Base or Base <= 0 then return end
+	if not Base or Base <= 0 then Base = DEFAULT_WALK end
 	local v = floor(Base * mult() + 0.5)
-	if v ~= cur then mem.i4[WALK] = v end
-	Last = v
+	if v ~= mem.i4[WALK] then mem.i4[WALK] = v end
 end
 
 function MF.PartySlow(mul, seconds)
@@ -90,3 +91,14 @@ function events.Tick()
 end
 
 function events.AfterLoadMap() pcall(update) end
+
+-- before any save is loaded: the game's own value
+function events.GameInitialized2()
+	local v = mem.i4[WALK]
+	Base = (v > 0 and v < 4 * DEFAULT_WALK) and v or DEFAULT_WALK
+end
+
+-- the save keeps the plain speed; the next tick sets the party's own again
+function events.BeforeSaveGame()
+	if Base and Base > 0 then mem.i4[WALK] = Base end
+end
