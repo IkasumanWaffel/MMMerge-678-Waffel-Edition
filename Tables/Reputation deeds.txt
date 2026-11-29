@@ -47,7 +47,7 @@ global.evt	947	Griffins of Erathia and Bracada	Seth Drakkson	Alignment	+20	Dark 
 global.evt	949	Quest	Darron Temper	Standing	-20	
 global.evt	1064	Seasons' Stole	Gary Zimm	Alignment	-20	Light side quest, Light party only; Dark twin is Seth Drakkson's (947); confirmed
 global.evt	1213	Quest	Thom Lumbra	Standing	-50	
-global.evt	1215	Three Paintings	Ferdinand Visconti	Standing	-50	stolen from Castle Gryphonheart, but a good deed for Tatalia: Standing stays good; confirmed
+global.evt	1215	Three Paintings	Ferdinand Visconti	Standing	+20	a theft from Castle Gryphonheart: bad Standing; confirmed
 global.evt	1217	Quest	Gina Barnes	Standing	-50	
 global.evt	943	Quest (QBits 695, 702)	Niles Stantley	Standing	+20	the one MM7 quest that costs repute; check which
 global.evt	1317	Goblinwatch	Janice	Standing	-10	
