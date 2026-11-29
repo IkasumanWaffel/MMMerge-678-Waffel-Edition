@@ -75,6 +75,9 @@ local function share(pl, skill)
 	return w, n
 end
 
+-- (30.11.26) for MMMWE_PartySpeed.lua: the share of the set made of that armor skill
+MF.ArmorSetShare = share
+
 local function bodySkill(pl)
 	local slot = pl.ItemArmor
 	if slot <= 0 or pl.Items[slot].Broken then return nil end
