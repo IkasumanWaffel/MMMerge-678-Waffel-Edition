@@ -38,7 +38,7 @@ global.evt	904	Soul Jars, for Sir Caneghem (QBit 629)	Sir Caneghem	Alignment	-50
 global.evt	916	Robert the Wise (QBit 630)	Tolberti	Alignment	+50	Dark path: Tolberti's task, killing Robert the Wise; confirmed
 global.evt	906	Tolberti (QBit 631)	Robert the Wise	Alignment	-50	Light path quest (QBit 631); confirmed
 global.evt	930	Quest	Tarin Withern	Standing	-20	
-global.evt	932	Quest	Mazim Dusk	Standing	-20	
+global.evt	932	Haldar's Remains	Mazim Dusk	Alignment	+20	Dark deed: the warlock wants Haldar raised as a lich; confirmed
 global.evt	934	Quest	Davrik Peladium	Standing	-20	
 global.evt	936	Thrush's Letter	Norbert Thrush	Standing	-20	
 global.evt	940	Quest	Johann Kerrid	Standing	-20	
