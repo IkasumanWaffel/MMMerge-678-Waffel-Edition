@@ -32,7 +32,7 @@ global.evt	898	Temple of the Dark	Alignment	-50	a Light path quest
 global.evt	900	Strike the Devils	Standing	-50	both paths
 global.evt	910	Strike the Devils	Standing	-50	both paths
 global.evt	912	Soul Jars (QBit 624)	Alignment	-50	Light path quest (QBits 624–627); check
-global.evt	914	Clanker's Laboratory (QBit 625)	Alignment	-50	Light path quest (QBits 624–627); check
+global.evt	914	Clanker's Laboratory (QBit 625)	Alignment	+50	Dark path quest (QBit 625); confirmed
 global.evt	902	Vampires (QBit 628)	Alignment	+50	Dark path quest (QBits 628–631): today it gives good repute; check
 global.evt	904	Soul Jars (QBit 629)	Alignment	+50	Dark path quest (QBits 628–631): today it gives good repute; check
 global.evt	916	Robert the Wise (QBit 630)	Alignment	+50	Dark path quest (QBits 628–631): today it gives good repute; check
