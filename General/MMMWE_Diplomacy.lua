@@ -119,6 +119,9 @@ function MF.DiplomacyFinePct()
 	return min(D.FineMax, D.FinePerPoint * l)
 end
 
+-- (29.11.26) MMMWE_Crime.lua shows another continent's bounty: no discount on the switch
+function MF.DiplomacyFineBaseline() lastFine = Party.Fine end
+
 local function checkFine()
 	local f = Party.Fine
 	if lastFine and f > lastFine then

@@ -143,6 +143,11 @@ local LINES = {
 }
 MF.TownAnimalLines = LINES
 
+-- (29.11.26) a town's animal on the townsfolk's side (MMMWE_Crime.lua: warnings and crimes)
+function MF.IsTownAnimal(m)
+	return m and (DOMESTIC[m.Id] or SINGLE[m.Id] and m.Ally ~= 0) and true or false
+end
+
 local function warn(fmt, ...)
 	if MF.LogWarning then MF.LogWarning("town animals: " .. fmt, ...) end
 end
