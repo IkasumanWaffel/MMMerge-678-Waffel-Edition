@@ -7,6 +7,7 @@ local abs, ceil, floor, max, min = math.abs, math.ceil, math.floor, math.max, ma
 local asmpatch, asmproc, autohook, autohook2 = mem.asmpatch, mem.asmproc, mem.autohook, mem.autohook2
 local hook, nop2, u4 = mem.hook, mem.nop2, mem.u4
 local strlen, strsplit = string.len, string.split
+local function Tx(s) return MF.Text and MF.Text(s) or s end
 
 local ContSet
 local rep_set
@@ -377,18 +378,40 @@ local function reputation_set(value, source, scope, target)
 end
 
 ---------------------------------------
--- (15.11.26, Waffel Edition) one scale on all continents, the one of Antagarich (ranks at
--- 5, 10, 15, 20, 25 either way): Enroth and Jadame keep one value for the continent (as in
--- MM6 and MM8), Antagarich one for each map (MM7); Data/Tables/Reputation.txt.
--- On the dark side's maps (DARK_MAPS) bad repute counts as good and good as bad: the party's
--- stored value stays the same, the value the game sees there is turned around.
+-- (29.11.26, Waffel Edition) two tracks (the reputation overhaul):
+--   Standing: law and order, one value for each continent (crimes raise it, good works lower it,
+--     it fades towards +-StandFloor);
+--   Alignment: Light (-) or Dark (+), one value for the whole world (path choices, promotions and
+--     sided quests; it doesn't fade);
+--   the town's memory: what the party's crimes in that town cost, fading by MemoryWeekly a week.
+-- Both kept on a ten times finer scale (-500..500, ranks every 50); the game reads
+--   (Standing + memory - half the Alignment x the map's side) / 10,
+-- written where it keeps its reputation, so prices, guards, ranks and the bank work as before.
+-- Higher is worse (or Dark), as in the game. The map sides: Data/Tables/Reputation sides.txt.
+-- Reputation changes from the maps' and global events (evt.Add "Reputation" and the like,
+-- ExtEvt.lua) go to Standing (x10), unless the event is listed in
+-- Data/Tables/Reputation deeds.txt: then its own track and amount replace them.
+-- State: vars.MMMWE_Rep = {Standing = {[cont]}, Alignment, Memory = {[map]}, Debt = {[cont]}, Once}
+local REP = {
+	Scale = 10, Lim = 500, MemoryLim = 500,
+	StandFloor = 50,            -- fading stops at +-50
+	MemoryWeekly = 10,          -- the town's memory fades by 10 a week
+	SideShare = 0.5,            -- half the Alignment x the map's side
+	AlignmentCut = {[2] = 0.25, [3] = 0.5, [4] = 1},  -- Diplomacy: the other side's maps hold it less
+	DonateStanding = -5, DonateStandingLim = -50,     -- a temple donation, down to -50
+	DonateAlignment = 5, DonateAlignmentLim = 50,     -- a Light / Dark temple's, to -+50
+	DoorsShut = 200,            -- the other side's temples and guilds close (rank 4)
+}
+MF.ReputationTracks = REP
+
+-- kept for other scripts: the dark side's maps (Side 1 below)
 local DARK_MAPS = {
-	["out06.odm"] = true, ["d19.blv"] = true,                          -- Jadame: Shadowspire, Necromancers' Guild
-	["7out05.odm"] = true, ["7d26.blv"] = true, ["t04.blv"] = true,    -- Antagarich: Deyja, The Pit, Hall of the Pit,
-	["t02.blv"] = true, ["d03.blv"] = true, ["d04.blv"] = true,        --   Temple of the Dark, Castle Gloaming, Temple of Baa
-	["out10.odm"] = true,                                             --   Mount Nighon, the warlocks' land (16.11.26)
-	["6t1.blv"] = true, ["6t6.blv"] = true, ["6t7.blv"] = true,        -- Enroth: the Temples of Baa,
-	["cd3.blv"] = true,                                                --   Castle Kriegspire
+	["out06.odm"] = true, ["d19.blv"] = true,
+	["7out05.odm"] = true, ["7d26.blv"] = true, ["t04.blv"] = true,
+	["t02.blv"] = true, ["d03.blv"] = true, ["d04.blv"] = true,
+	["out10.odm"] = true,
+	["6t1.blv"] = true, ["6t6.blv"] = true, ["6t7.blv"] = true,
+	["cd3.blv"] = true,
 }
 MF.ReputationDarkMaps = DARK_MAPS
 local function dark_map()
@@ -396,33 +419,118 @@ local function dark_map()
 end
 MF.ReputationDarkMap = dark_map
 
--- the daily fading (15.11.26): bad repute fades by 1 point every BadDays days down to
--- BadFloor, good repute by 1 point every GoodDays days up to GoodFloor; in between it stays
-local DECAY = {BadDays = 28, BadFloor = 5, GoodDays = 56, GoodFloor = -5}   -- (16.11.26: twice as slow)
+-- the daily fading of Standing (in the game's units: 1 point every BadDays / GoodDays days, to
+-- BadFloor / GoodFloor); MMMWE_Diplomacy.lua changes the days for the party's diplomat
+local DECAY = {BadDays = 28, BadFloor = 5, GoodDays = 56, GoodFloor = -5}
 local reputation_decay   -- below (the daily fading)
 MF.ReputationDecay = DECAY
 
+---------------------------------------
+-- the map sides and the deeds (Data/Tables)
+local SIDES, DEEDS = {}, {}
+for k in pairs(DARK_MAPS) do SIDES[k] = 1 end
+
+local function load_tables()
+	local f = io.open("Data/Tables/Reputation sides.txt", "r")
+	if f then
+		for line in f:lines() do
+			local name, side = line:match("^([^#\t][^\t]*)\t([%-%d%.]+)")
+			if name and tonumber(side) then SIDES[name:lower()] = tonumber(side) end
+		end
+		f:close()
+	else
+		Log(Merge.Log.Warning, "%s: no Reputation sides.txt, only the dark maps take a side", LogId)
+	end
+	f = io.open("Data/Tables/Reputation deeds.txt", "r")
+	if f then
+		local n = 0
+		for line in f:lines() do
+			local w = strsplit(line:gsub("\r$", ""), "\9")
+			if w[1] == "global.evt" and tonumber(w[2]) and (w[5] == "Standing" or w[5] == "Alignment") then
+				local amount = tonumber((w[6] or ""):match("^[+]?(%-?%d+)"))
+				if amount then
+					DEEDS[tonumber(w[2])] = {Track = w[5], Amount = amount, Deed = w[3]}
+					n = n + 1
+				end
+			end
+		end
+		f:close()
+		Log(Merge.Log.Info, "%s: %d deeds from Reputation deeds.txt", LogId, n)
+	else
+		Log(Merge.Log.Warning, "%s: no Reputation deeds.txt, events' reputation goes to Standing", LogId)
+	end
+end
+MF.ReputationSides, MF.ReputationDeeds = SIDES, DEEDS
+
+local function map_side(name)
+	return SIDES[string.lower(name or Map.Name or "")] or 0
+end
+MF.ReputationMapSide = map_side
+
+local function map_name(index)
+	local ok, name = pcall(function() return Game.MapStats[index].FileName end)
+	return ok and name or nil
+end
+
+---------------------------------------
+-- the state
+local function rep_store()
+	local R = vars.MMMWE_Rep
+	if not R then
+		R = {Standing = {}, Alignment = 0, Memory = {}, Debt = {}, Once = {}}
+		vars.MMMWE_Rep = R
+	end
+	R.Standing, R.Memory, R.Debt, R.Once = R.Standing or {}, R.Memory or {}, R.Debt or {}, R.Once or {}
+	R.Alignment = R.Alignment or 0
+	return R
+end
+MF.ReputationStore = rep_store
+
+local function clamp(v, lim) return max(-lim, min(lim, v)) end
+
+function MF.RepStanding(cont) return rep_store().Standing[cont or MV.Continent] or 0 end
+function MF.RepAlignment() return rep_store().Alignment end
+function MF.RepMemory(map) return rep_store().Memory[map or MV.Map] or 0 end
+
+-- -5..5: the Alignment's rank (- Light, + Dark), one every 50
+local function alignment_rank(a)
+	a = a or rep_store().Alignment
+	local r = min(5, floor(abs(a) / 50))
+	return a < 0 and -r or r
+end
+MF.RepAlignmentRank = alignment_rank
+
+local ALIGN_WORDS = {[-2] = "Light", [-1] = "leaning Light", [0] = "Neutral", [1] = "leaning Dark", [2] = "Dark"}
+function MF.RepAlignmentWord(a)
+	a = a or rep_store().Alignment
+	local r = alignment_rank(a)
+	local k = r <= -4 and -2 or r <= -1 and -1 or r >= 4 and 2 or r >= 1 and 1 or 0
+	return Tx(ALIGN_WORDS[k])
+end
+
+-- the diplomat's share taken off the other side's hold (Expert and up)
+local function alignment_cut()
+	local m = MF.DiplomacyMastery and MF.DiplomacyMastery() or 0
+	return REP.AlignmentCut[min(m, 4)] or 0
+end
+
+-- what the map sees, x10
+local function seen10(mapIndex, cont, name)
+	local R = rep_store()
+	mapIndex, cont = mapIndex or MV.Map, cont or MV.Continent
+	local term = -REP.SideShare * R.Alignment * map_side(name)
+	if term > 0 then term = term * (1 - alignment_cut()) end
+	return (R.Standing[cont] or 0) + (R.Memory[mapIndex] or 0) + term
+end
+MF.ReputationSeen10 = seen10
+
 local function reputation_recalc(save)
 	local src = MT.Reputation.Maps[MV.Map] or MT.Reputation.Continents[MV.Continent]
-	if not src.UseRep then return end
-	local sign = dark_map() and -1 or 1
-	local m1 = src.RepMap or 0
-	local m2 = src.RepCont or 0
-	local m3 = src.RepWorld or 0
-	-- saved games made before map reputation existed have no Maps table
-	vars.GlobalReputation.Maps = vars.GlobalReputation.Maps or {}
-	local r1 = vars.GlobalReputation.Maps[MV.Map]
-	local r2 = vars.GlobalReputation.Continents[MV.Continent]
-	local r3 = vars.GlobalReputation.Worlds[MV.World]
+	if not src or not src.UseRep then return end
 	local old = reputation_read()
-	if not r1 and m1 > 0.5 and src.MapGain > 0.5 then
-		r1 = old * sign
-		vars.GlobalReputation.Maps[MV.Map] = r1
-	end
-	-- set to 0 if nil?
-	local res = m1 * (r1 or 0) + m2 * (r2 or 0) + m3 * (r3 or 0)
-	local lb, lu = src.LimBot, src.LimUp
-	res = ceil(max(min(res, lu), lb)) * sign
+	local v = seen10() / REP.Scale
+	v = v >= 0 and floor(v + 0.5) or -floor(-v + 0.5)
+	local res = max(min(v, src.LimUp or 50), src.LimBot or -50)
 	if save then
 		reputation_write(res)
 	end
@@ -430,65 +538,109 @@ local function reputation_recalc(save)
 end
 MF.ReputationRecalc = reputation_recalc
 
+local function changed(new, old)
+	if new and old and new ~= old then
+		events.call("ReputationChanged", {CurrentValue = new, PreviousValue = old})
+	end
+	return new, old
+end
+
+---------------------------------------
+-- a deed: track "Standing" or "Alignment", amount x10 (+ worse / Dark, - better / Light)
+-- opt: Cont (Standing's continent), Crime (also the town's memory and the crime debt), Map (the
+-- town for that), NoSoften (no Diplomacy cut on bad Standing), Once (a key: only the first time)
+local function rep_deed(track, amount, opt)
+	opt = opt or {}
+	amount = tonumber(amount) or 0
+	if amount == 0 then return end
+	local R = rep_store()
+	if opt.Once then
+		if R.Once[opt.Once] then return end
+		R.Once[opt.Once] = true
+	end
+	local t = {Track = track, Amount = amount, Opt = opt}
+	events.call("ReputationDeed", t)
+	track, amount = t.Track, t.Amount
+	if track == "Alignment" then
+		R.Alignment = clamp(R.Alignment + amount, REP.Lim)
+	else
+		if amount > 0 and not opt.NoSoften and MF.DiplomacyPenaltyPct then
+			amount = amount * (1 - MF.DiplomacyPenaltyPct() / 100)
+		end
+		local c = opt.Cont or MV.Continent
+		R.Standing[c] = clamp((R.Standing[c] or 0) + amount, REP.Lim)
+		if opt.Crime and amount > 0 then
+			local m = opt.Map or MV.Map
+			R.Memory[m] = min(REP.MemoryLim, (R.Memory[m] or 0) + amount)
+			R.Debt[c] = (R.Debt[c] or 0) + amount
+		end
+	end
+	Log(Merge.Log.Info, "%s: deed %s %+.1f -> Standing %.1f, Alignment %.1f", LogId, track, amount,
+		R.Standing[opt.Cont or MV.Continent] or 0, R.Alignment)
+	if MV.Map then return changed(reputation_recalc(true)) end
+end
+MF.RepDeed = rep_deed
+
+-- console: Merge.Functions.RepInfo()
+function MF.RepInfo()
+	local R = rep_store()
+	return string.format("Standing %.0f / %.0f / %.0f, Alignment %.0f (%s), memory here %.0f, side %.1f, seen %.0f (game %d)",
+		R.Standing[1] or 0, R.Standing[2] or 0, R.Standing[3] or 0, R.Alignment, MF.RepAlignmentWord(),
+		R.Memory[MV.Map] or 0, map_side(), seen10(), reputation_read())
+end
+
+-- a fine paid or a sentence served: half of what the crimes cost comes back, the town forgets
+function MF.RepCrimePaid(cont, mapIndex)
+	local R = rep_store()
+	cont = cont or MV.Continent
+	local d = R.Debt[cont] or 0
+	if d > 0 then R.Standing[cont] = clamp((R.Standing[cont] or 0) - d / 2, REP.Lim) end
+	R.Debt[cont] = 0
+	R.Memory[mapIndex or MV.Map] = nil
+	return changed(reputation_recalc(true))
+end
+
+-- the event running now (ExtEvt.lua's reputation hooks ask): its command's event number,
+-- 0x7FFF for Lua's own evt calls; global or map
+local GEI = offsets and offsets.GlobalEventInfo or 0x5DB750
+local CurEvtCmd = mem.StaticAlloc(4)
+mem.u4[CurEvtCmd] = 0
+mem.asmhook(0x443895, "mov dword ptr [" .. CurEvtCmd .. "], esi")
+local function current_event()
+	local p = mem.u4[CurEvtCmd]
+	if p == 0 then return end
+	local ok, id = pcall(function() return mem.u2[p + 1] end)
+	if not ok then return end
+	return id, mem.u4[GEI] ~= 0
+end
+MF.ReputationCurrentEvent = current_event
+
+local lastDeedEvt, lastDeedTime
 -- Source: 1 - bounty hunt; 2 - evt; 3 - script
--- Scope: 0 - local; 1 - map; 2 - continent; 3 - world
+-- Scope: 0 - local; 1 - map (the town's memory); 2 - continent; 3 - world (as 0)
+-- value: the game's units (x10 here), + worse, - better
 local function reputation_add(value, source, scope, target, norecalc)
 	Log(Merge.Log.Info, "%s: ReputationAdd [%d:%d] %f, source %d", LogId, scope or -1, target or -1, value, source or -1)
-	if not scope or scope == 0 then
-		local src = MT.Reputation.Maps[MV.Map] or MT.Reputation.Continents[MV.Continent]
-		local src2 = MT.Reputation.Continents[MV.Continent]
-		local src3 = MT.Reputation.Worlds[MV.World]
-		local m1, m2, m3
-		local lb1, lb2, lb3 = src.MapLimBot, src2.ContLimBot, src3.WorldLimBot
-		local lu1, lu2, lu3 = src.MapLimUp, src2.ContLimUp, src3.WorldLimUp
-		if source == 1 then
-			-- Bounty Hunt
-			m1 = src.BHMapGain or 0
-			m2 = src.BHContGain or 0
-			m3 = src.BHWorldGain or 0
-		else
-			m1 = src.MapGain or 0
-			m2 = src.ContGain or 0
-			m3 = src.WorldGain or 0
+	if source == 2 then
+		local id, global = current_event()
+		local deed = id and global and DEEDS[id]
+		if deed then
+			-- one deed for the event, however many reputation commands it runs at once
+			if lastDeedEvt == id and lastDeedTime == Game.Time then return end
+			lastDeedEvt, lastDeedTime = id, Game.Time
+			return rep_deed(deed.Track, deed.Amount, {Source = 2})
 		end
-		local r1 = vars.GlobalReputation.Maps[MV.Map] or 0
-		local r2 = vars.GlobalReputation.Continents[MV.Continent] or 0
-		local r3 = vars.GlobalReputation.Worlds[MV.World] or 0
-		r1 = max(min(r1 + m1 * value, lu1), lb1)
-		r2 = max(min(r2 + m2 * value, lu2), lb2)
-		r3 = max(min(r3 + m3 * value, lu3), lb3)
-		vars.GlobalReputation.Maps[MV.Map] = r1
-		vars.GlobalReputation.Continents[MV.Continent] = r2
-		vars.GlobalReputation.Worlds[MV.World] = r3
-		if not norecalc then
-			return reputation_recalc(true)
-		end
-	elseif scope == 1 then
-		local src = MT.Reputation.Maps[target] or MT.Reputation.Continents[MF.GetContinent(target)]
-		local r1 = vars.GlobalReputation.Maps[target] or 0
-		r1 = max(min(r1 + value, src.MapLimUp), src.MapLimBot)
-		vars.GlobalReputation.Maps[target] = r1
-		if target == MV.Map and not norecalc then
-			return reputation_recalc(true)
-		end
-	elseif scope == 2 then
-		local src = MT.Reputation.Continents[target]
-		local r1 = vars.GlobalReputation.Continents[target] or 0
-		r1 = max(min(r1 + value, src.ContLimUp), src.ContLimBot)
-		vars.GlobalReputation.Continents[target] = r1
-		if target == MV.Continent and not norecalc then
-			return reputation_recalc(true)
-		end
-	elseif scope == 3 then
-		local src = MT.Reputation.Worlds[target]
-		local r1 = vars.GlobalReputation.Worlds[target] or 0
-		r1 = max(min(r1 + value, src.WorldLimUp), src.WorldLimBot)
-		vars.GlobalReputation.Worlds[target] = r1
-		if target == MV.World and not norecalc then
-			return reputation_recalc(true)
-		end
-	else
 	end
+	value = value * REP.Scale
+	if scope == 1 then
+		local R = rep_store()
+		if not target then return end
+		R.Memory[target] = max(0, min(REP.MemoryLim, (R.Memory[target] or 0) + value))
+		if target == MV.Map and not norecalc then return changed(reputation_recalc(true)) end
+		return
+	end
+	local cont = scope == 2 and target or MV.Continent
+	return rep_deed("Standing", value, {Cont = cont, Source = source, NoSoften = source == 3})
 end
 MF.ReputationAdd = reputation_add
 
@@ -643,9 +795,9 @@ hook(NewCode, function(d)
 end)
 
 ---------------------------------------
--- (16.11.26) the party screen's Reputation line on a dark map: the game uses the turned-around value
--- there (the evil repute counts as good), the line shows the party's own one, so an evil temple's
--- donations read as notorious (red) while they count as good in the dark lands
+-- (29.11.26) the party screen's Reputation line: the rank, and the Alignment's word beside it
+-- ("Respectable, Dark"); the screen reads the reputation just before it asks for the rank's name
+local partyScreenRank = false
 local DisplayReputation = asmproc([[
 call absolute 0x47603F
 nop
@@ -655,9 +807,10 @@ nop
 nop
 retn]])
 hook(DisplayReputation + 5, function(d)
-	if dark_map() then d.eax = -d.eax end
+	partyScreenRank = true
 end)
 asmpatch(0x41AB72, "call absolute " .. DisplayReputation)
+local RankBuf = mem.StaticAlloc(128)
 
 ---------------------------------------
 -- Temple Donation events
@@ -669,121 +822,33 @@ autohook(0x4B5B3D, function(d)
 	d.ecx = t.Cost
 end)
 
+-- (29.11.26) a donation: Standing -5 down to -50; a Dark temple's (C bit 1) also moves Alignment
+-- 5 towards Dark, a temple on a Light map's 5 towards Light, to 50 either way
+local function temple_side(house)
+	if bit.band(house.C, 1) > 0 then return 1 end
+	if map_side() < 0 then return -1 end
+	return 0
+end
+MF.ReputationTempleSide = temple_side
+
 local function donation_reputation(HouseId)
 	local house = Game.Houses[HouseId]
-	local src = MT.Reputation.Maps[MV.Map] or MT.Reputation.Continents[MV.Continent]
-	local src2 = MT.Reputation.Continents[MV.Continent]
-	local src3 = MT.Reputation.Worlds[MV.World]
-	local r1 = vars.GlobalReputation.Maps[MV.Map] or 0
-	local r2 = vars.GlobalReputation.Continents[MV.Continent] or 0
-	local r3 = vars.GlobalReputation.Worlds[MV.World] or 0
-	local m1, m2, m3 = src.DonateMapGain, src.DonateContGain, src.DonateWorldGain
-	if bit.band(house.C, 1) > 0 then
-		local bot1, bot2, bot3 = src.DonateMapNegLim, src2.DonateContNegLim, src3.DonateWorldNegLim
-		local up1, up2, up3 = src.DonateMapNegLim2, src2.DonateContNegLim2, src3.DonateWorldLim
-		local r, m, bot0, up0, value
-		if src.DonateNegLim then
-			-- TODO
-		elseif bot1 then
-			r = r1
-			m = m1
-			bot0 = bot1
-			up0 = up1
-		elseif bot2 then
-			r = r2
-			m = m2
-			bot0 = bot2
-			up0 = up2
-		else
-		end
-		if r < bot0 then
-			if r + src.DonateNegMod * m <= bot0 then
-				value = src.DonateNegMod
-			else
-				value = (bot0 - r) / m
-			end
-			if not bot1 or r1 + value * m1 < bot1 then
-				vars.GlobalReputation.Maps[MV.Map] = r1 + value * m1
-			elseif r1 < bot1 then
-				vars.GlobalReputation.Maps[MV.Map] = bot1
-			end
-			if not bot2 or r2 + value * m2 < bot2 then
-				vars.GlobalReputation.Continents[MV.Continent] = r2 + value * m2
-			elseif r2 < bot2 then
-				vars.GlobalReputation.Continents[MV.Continent] = bot2
-			end
-			if not bot3 or r3 + value * m3 < bot3 then
-				vars.GlobalReputation.Worlds[MV.World] = r3 + value * m3
-			elseif r3 < bot3 then
-				vars.GlobalReputation.Worlds[MV.World] = bot3
-			end
-			return reputation_recalc(true)
-		elseif r > up0 then
-			if r - src.DonateNegMod * m >= up0 then
-				value = -src.DonateNegMod
-			else
-				value = (r - up0) / m
-			end
-			if not up1 or r1 + value * m1 > up1 then
-				vars.GlobalReputation.Maps[MV.Map] = r1 + value * m1
-			elseif r1 > up1 then
-				vars.GlobalReputation.Maps[MV.Map] = up1
-			end
-			if not up2 or r2 + value * m2 > up2 then
-				vars.GlobalReputation.Continents[MV.Continent] = r2 + value * m2
-			elseif r2 > up2 then
-				vars.GlobalReputation.Continents[MV.Continent] = up2
-			end
-			if not up3 or r3 + value * m3 > up3 then
-				vars.GlobalReputation.Worlds[MV.World] = r3 + value * m3
-			elseif r3 > up3 then
-				vars.GlobalReputation.Worlds[MV.World] = up3
-			end
-			return reputation_recalc(true)
-		end
-	else
-		local lim1, lim2, lim3 = src.DonateMapLim, src2.DonateContLim, src3.DonateWorldLim
-		local r, lim, m, value
-		if src.DonateLim then
-			-- TODO
-		elseif lim1 then
-			r = r1
-			m = m1
-			lim = lim1
-		elseif lim2 then
-			r = r2
-			m = m2
-			lim =lim2
-		else
-		end
-		if not lim then
-			lim = -5
-		end
-		if r <= lim then
-			return
-		end
-		if r + src.DonateMod * m >= lim then
-			value = src.DonateMod
-		else
-			value = (lim - r) / m
-		end
-		if not lim1 or r1 + value * m1 > lim1 then
-			vars.GlobalReputation.Maps[MV.Map] = r1 + value * m1
-		elseif r1 > lim1 then
-			vars.GlobalReputation.Maps[MV.Map] = lim1
-		end
-		if not lim2 or r2 + value * m2 > lim2 then
-			vars.GlobalReputation.Continents[MV.Continent] = r2 + value * m2
-		elseif r2 > lim2 then
-			vars.GlobalReputation.Continents[MV.Continent] = lim2
-		end
-		if not lim3 or r3 + value * m3 > lim3 then
-			vars.GlobalReputation.Worlds[MV.World] = r3 + value * m3
-		elseif r3 > lim3 then
-			vars.GlobalReputation.Worlds[MV.World] = lim3
-		end
-		return reputation_recalc(true)
+	local R = rep_store()
+	local old = reputation_read()
+	local c = MV.Continent
+	local st = R.Standing[c] or 0
+	if st > REP.DonateStandingLim then
+		R.Standing[c] = max(REP.DonateStandingLim, st + REP.DonateStanding)
 	end
+	local side = temple_side(house)
+	local a, lim = R.Alignment, REP.DonateAlignmentLim
+	if side > 0 and a < lim then
+		R.Alignment = min(lim, a + REP.DonateAlignment)
+	elseif side < 0 and a > -lim then
+		R.Alignment = max(-lim, a - REP.DonateAlignment)
+	end
+	local new = reputation_recalc(true)
+	return new, old
 end
 
 --   Donation Reputation change
@@ -967,27 +1032,18 @@ function events.MonsterKilled(mon, monIndex, defaultHandler, killer)
 
 		evt.ForPlayer(0)
 
-		local rep_changed = false
-		-- Subtract Reputation if peasant killed (peasants can not be bounty hunt targets or arena participants).
+		-- (29.11.26) a crime: Standing +30 for a townsman, +50 for a guard, and the town remembers
+		local pen = 0
 		if MonExtra.Creed == PEASANT and rep_set.PenKillPeas
 				and mon.NameId ~= 123 then -- Q
-			evt.Add("Reputation", rep_set.PenKillPeas)
-			rep_changed = true
+			pen = 30
 		end
 		if (mon.Group == 38 or mon.Group == 55) and rep_set.PenKillGuard then
-			evt.Add("Reputation", rep_set.PenKillGuard)
-			rep_changed = true
+			pen = 50
 		end
+		local rep_changed = pen > 0
 		if rep_changed then
-			--if not evt.Cmp{"Reputation", 100} then -- Don't drop reputation below 100.
-			--	evt.Add{"Reputation", 1} -- Add and Sub kind of reverted for reputation.
-
-			--	if ContRep < 20 then
-			--		vars.GlobalReputation.Continents[CurCont] = ContRep + 1
-			--		evt.Add{"Reputation", 1} -- Let party get murderer reputation across continent
-			--	end
-			--end
-
+			MF.RepDeed("Standing", pen, {Crime = true})
 			local PartyRep = GetPartyReputation()
 
 			if rep_set.RepGuards and PartyRep >= rep_set.RepGuards then
@@ -1069,8 +1125,68 @@ local function convert_old_reputation()
 	vars.ReputationDecayDay = floor(Game.Time / const.Day)
 end
 
+-- (29.11.26) the two tracks, once for a save made before them:
+--   Alignment from what the party did: MM7's path (QBits 611 Light / 612 Dark) +-50, the path
+--     quests (Reputation deeds.txt: QBits 623-625 and 630 Dark, 627-629 and 631 Light) +-50 each,
+--     the second promotions of MM7's paths (their QBits) +-100 each;
+--   Standing: each continent's value x10, Antagarich's from the average of its maps' values
+--     (each town keeps what it holds above that as its memory), with the share of those path
+--     quests and promotions taken back out (they gave good repute, the Dark promotions bad).
+local CONV = {
+	Path = {[611] = -50, [612] = 50},
+	PathQuests = {[623] = 50, [624] = 50, [625] = 50, [630] = 50,
+		[627] = -50, [628] = -50, [629] = -50, [631] = -50},
+	PathQuestRep = -5,   -- what each gave before, in the game's units
+	LightPromos = {795, 1005, 1011, 789, 792, 798, 1002, 870},
+	DarkPromos = {796, 1006, 1012, 790, 793, 799, 1003, 787, 1009, 874},
+	PromoRep = 10,
+}
+local function convert_to_tracks()
+	if vars.MMMWE_Rep then return end
+	local R = rep_store()
+	local GR = vars.GlobalReputation or {}
+	local QB = Party.QBits
+	local a, back = 0, 0   -- back: what the converted deeds gave Antagarich's Standing (x10)
+	for q, v in pairs(CONV.Path) do if QB[q] then a = a + v end end
+	for q, v in pairs(CONV.PathQuests) do
+		if QB[q] then a, back = a + v, back + CONV.PathQuestRep * REP.Scale end
+	end
+	for _, q in ipairs(CONV.LightPromos) do
+		if QB[q] then a, back = a - 100, back - CONV.PromoRep * REP.Scale end
+	end
+	for _, q in ipairs(CONV.DarkPromos) do
+		if QB[q] then a, back = a + 100, back + CONV.PromoRep * REP.Scale end
+	end
+	R.Alignment = clamp(a, REP.Lim)
+	for c = 1, 3 do
+		R.Standing[c] = clamp(((GR.Continents or {})[c] or 0) * REP.Scale, REP.Lim)
+	end
+	-- Antagarich: one value for the continent, the towns' extra as their memory
+	local sum, n, maps = 0, 0, {}
+	for k, v in pairs(GR.Maps or {}) do
+		if MF.GetContinent and MF.GetContinent(k) == 2 and type(v) == "number" then
+			sum, n = sum + v, n + 1
+			maps[k] = v
+		end
+	end
+	if n > 0 then
+		local avg = sum / n
+		R.Standing[2] = avg * REP.Scale
+		for k, v in pairs(maps) do
+			if v > avg then R.Memory[k] = min(REP.MemoryLim, (v - avg) * REP.Scale) end
+		end
+	end
+	R.Standing[2] = clamp((R.Standing[2] or 0) - back, REP.Lim)
+	GR.Maps = {}
+	R.FadeDay = floor(Game.Time / const.Day)
+	Log(Merge.Log.Info, "%s: converted to two tracks: Alignment %d, Standing %.0f / %.0f / %.0f",
+		LogId, R.Alignment, R.Standing[1], R.Standing[2], R.Standing[3])
+end
+MF.ReputationConvertToTracks = convert_to_tracks
+
 function events.LoadMap()
 	convert_old_reputation()
+	convert_to_tracks()
 	reputation_decay()
 	reputation_recalc(true)
 end
@@ -1105,8 +1221,51 @@ function events.AfterLoadMap()
 end
 
 local ht = const.HouseType
+
+-- (29.11.26) the other side's doors: at Alignment REP.DoorsShut (rank 4) or beyond, the temples
+-- and guilds of the other side refuse the party; a Master diplomat is let in, at double the
+-- price (healing, donations, the guild's goods)
+local doubleHouse
+local function house_side(house)
+	if house.Type == ht.Temple then return temple_side(house) end
+	if house.Type == ht["Light Guild"] then return -1 end
+	if house.Type == ht["Dark Guild"] then return 1 end
+	return 0
+end
+MF.ReputationHouseSide = house_side
+
+local function doors_shut(HouseId)
+	local house = Game.Houses[HouseId]
+	if not house then return false end
+	local side = house_side(house)
+	if side == 0 then return false end
+	local a = rep_store().Alignment
+	return a * side <= -REP.DoorsShut
+end
+MF.ReputationDoorsShut = doors_shut
+
+function events.OnEnterShop(t)
+	doubleHouse = nil
+	if not doors_shut(t.HouseId) then return end
+	if (MF.DiplomacyMastery and MF.DiplomacyMastery() or 0) >= 3 then
+		doubleHouse = t.HouseId
+		Game.ShowStatusText(Tx"Your diplomat talks you in, at double the price.")
+	else
+		t.Banned = 1
+		Game.ShowStatusText(Tx"They serve the other side here, and they won't serve you.")
+	end
+end
+
+function events.CalcEconomyPrice(t)
+	if doubleHouse and (t.Kind == "Heal" or t.Kind == "DarkHeal" or t.Kind == "Buy" or t.Kind == "BaseBuy")
+			and MF.GetCurrentHouse and MF.GetCurrentHouse() == doubleHouse then
+		t.Result = t.Result * 2
+	end
+end
+
 -- Close shops for party with bad reputation
 function events.OnEnterShop(t)
+	if t.Banned and t.Banned ~= 0 then return end
 	if rep_set.RepShops then
 		local house = Game.Houses[t.HouseId]
 		if table.find({ht.Boats, ht.Stables, ht.Temple}, house.Type) then
@@ -1126,7 +1285,7 @@ function events.ReputationTradeEffect(t)
 end
 
 function events.ReputationChanged(t)
-	if rep_set.RepGuards then
+	if rep_set and rep_set.RepGuards then
 		State = t.CurrentValue >= rep_set.RepGuards
 		ChangeGuardsState(State)
 	end
@@ -1148,6 +1307,10 @@ function events.DonationCost(t)
 			t.Cost = max(amount, floor(amount * cur_rep * rep_set.DonateCMult))
 		end
 	end
+end
+
+function events.DonationCost(t)
+	if doubleHouse and t.HouseId == doubleHouse then t.Cost = t.Cost * 2 end
 end
 
 --[[
@@ -1240,6 +1403,18 @@ local function get_reputation_rank_str(t)
 end
 
 events.GetReputationRankStr = get_reputation_rank_str
+
+-- (29.11.26) the party screen: "Respectable, Dark"
+function events.GetReputationRankStr(t)
+	if not partyScreenRank then return end
+	partyScreenRank = false
+	if not t.Ptr or t.Ptr == 0 then return end
+	local s = mem.string(t.Ptr) .. ", " .. MF.RepAlignmentWord()
+	s = s:sub(1, 126)
+	mem.copy(RankBuf, s, #s)
+	mem.u1[RankBuf + #s] = 0
+	t.Ptr = RankBuf
+end
 
 MF.GetReputationRankStr = function(rep)
 	rep = rep or reputation_read()
@@ -1340,42 +1515,31 @@ local function calc_dec_reputation(rep, dec_mult, dec_flat, dec_min, lim_bot, li
 end
 MF.CalcDecRep = calc_dec_reputation
 
--- (15.11.26) the daily fading of DECAY, for every day passed however it passed (walking,
--- resting, travelling); the old per-table decay (MF.CalcDecRep) is no longer used here
--- (16.11.26) on a dark map's own value (Antagarich keeps one per map) the evil repute is the good
--- one there: it fades at the good repute's rate and the other way round
-local function decay_value(rep, days, dark)
-	if not rep then return rep end
-	local badDays, goodDays = DECAY.BadDays, DECAY.GoodDays
-	if dark then badDays, goodDays = goodDays, badDays end
-	if rep > DECAY.BadFloor then
-		rep = max(DECAY.BadFloor, rep - days / badDays)
-	elseif rep < DECAY.GoodFloor then
-		rep = min(DECAY.GoodFloor, rep + days / goodDays)
-	end
-	return rep
-end
-
-local function darkMapIndex(k)
-	local ok, name = pcall(function() return Game.MapStats[k].FileName end)
-	return ok and name and DARK_MAPS[string.lower(name)] or false
-end
-
+-- (29.11.26) the daily fading: Standing above +StandFloor fades by 10 every DECAY.BadDays days,
+-- below -StandFloor by 10 every DECAY.GoodDays days (MMMWE_Diplomacy.lua sets the days for the
+-- party's diplomat); the towns' memories by MemoryWeekly a week; Alignment stays
 reputation_decay = function()
-	if not vars or not vars.GlobalReputation then return end
+	if not vars then return end
+	local R = rep_store()
 	local today = floor(Game.Time / const.Day)
-	local last = vars.ReputationDecayDay
-	vars.ReputationDecayDay = today
+	local last = R.FadeDay
+	R.FadeDay = today
 	if not last or today <= last then return end
 	local days = today - last
-	local GR = vars.GlobalReputation
-	for k, rep in pairs(GR.Maps or {}) do
-		GR.Maps[k] = decay_value(rep, days, darkMapIndex(k))
+	local fl, step = REP.StandFloor, REP.Scale
+	for c, v in pairs(R.Standing) do
+		if v > fl then
+			R.Standing[c] = max(fl, v - step * days / DECAY.BadDays)
+		elseif v < -fl then
+			R.Standing[c] = min(-fl, v + step * days / DECAY.GoodDays)
+		end
 	end
-	for k, rep in pairs(GR.Continents or {}) do
-		GR.Continents[k] = decay_value(rep, days)
+	local mem_fade = REP.MemoryWeekly * days / 7
+	for k, v in pairs(R.Memory) do
+		v = v - mem_fade
+		R.Memory[k] = v > 0 and v or nil
 	end
-	reputation_recalc(true)
+	changed(reputation_recalc(true))
 end
 
 function events.NewDay(t)
@@ -1384,6 +1548,7 @@ end
 
 function events.GameInitialized2()
 	ProcessReputationTxt()
+	load_tables()
 end
 
 Log(Merge.Log.Info, "Init finished: %s", LogId)

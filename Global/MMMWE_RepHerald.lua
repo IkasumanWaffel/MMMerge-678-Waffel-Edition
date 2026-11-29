@@ -1,0 +1,154 @@
+--[[
+	MMMWE_RepHerald.lua - the town herald: Diplomacy's ways of buying back Standing (29.11.26)
+
+	A herald (NPC 717, an unused "contest winner" row, renamed) sits in the map's town hall, or in
+	its temple where there is no town hall (as the bank clerk does in banks, MMMWE_BankLoans.lua).
+	Reputation.lua keeps the two tracks: Standing for each continent, the Alignment for the world,
+	and each town's memory of the party's crimes there.
+
+	  Make amends (the party's diplomat at Novice or better): pay to clear this town's memory of
+	    the party's crimes: H.AmendsGold gold a point of memory, H.AmendsCut% cheaper a level of
+	    Diplomacy (at most H.AmendsMaxCut%).
+	  A public apology (Envoy, Grand Master): once a month on each continent, H.EnvoyStanding
+	    Standing back on the continent for H.EnvoyGold gold.
+
+	State: vars.MMMWE_Rep.Envoy = {[continent] = the day of the last apology}
+--]]
+
+local MF = Merge.Functions
+local Tx = MF.Text
+local floor, max, min = math.floor, math.max, math.min
+
+local H = {
+	Herald = 717, HeraldPic = 963,
+	AmendsGold = 25, AmendsCut = 5, AmendsMaxCut = 75,
+	EnvoyStanding = 50, EnvoyGold = 5000, EnvoyDays = 28,
+}
+MF.RepHeraldSettings = H
+
+local function cont() return Merge.Vars and Merge.Vars.Continent or 1 end
+local function today() return floor(Game.Time / const.Day) end
+
+local function memory() return MF.RepMemory and MF.RepMemory(Map.MapStatsIndex) or 0 end
+
+local function amendsCost()
+	local l, m = 0, 0
+	if MF.DiplomacyBest then l, m = MF.DiplomacyBest() end
+	local cut = min(H.AmendsMaxCut, H.AmendsCut * l) / 100
+	return max(1, floor(memory() * H.AmendsGold * (1 - cut))), m
+end
+
+local function envoyReady()
+	local R = MF.ReputationStore and MF.ReputationStore()
+	if not R then return false end
+	R.Envoy = R.Envoy or {}
+	local last = R.Envoy[cont()]
+	return not last or today() - last >= H.EnvoyDays, R
+end
+
+---------------------------------------------------------------------------
+-- the herald
+---------------------------------------------------------------------------
+
+local function prepareHerald()
+	local npc = Game.NPC[H.Herald]
+	local name = Tx"Town Herald"
+	if npc.Name ~= name then npc.Name = name end
+	npc.Pic = H.HeraldPic
+	for i = 0, 5 do npc.Events[i] = 0 end
+end
+
+local function isTownHall(house)
+	local t = Game.Houses[house].Type
+	return t == const.HouseType["Town Hall"] or const.HouseTypeInv[t] == "Town Hall"
+end
+
+local function mapHouse()
+	local hall, temple
+	for i, v in Game.HousesExtra do
+		if v.Map == Map.MapStatsIndex then
+			if isTownHall(i) then hall = hall or i
+			elseif Game.Houses[i].Type == const.HouseType.Temple then temple = temple or i end
+		end
+	end
+	return hall or temple
+end
+
+local function placeHerald(house)
+	if not house then return end
+	prepareHerald()
+	if Game.NPC[H.Herald].House ~= house then evt.MoveNPC{H.Herald, house} end
+end
+
+function events.LoadMap()
+	local ok, err = pcall(function() placeHerald(mapHouse()) end)
+	if not ok and MF.LogWarning then MF.LogWarning("MMMWE town herald: " .. tostring(err)) end
+end
+
+Greeting{
+	Name = "MMMWE_RepHerald_Greet",
+	NPC = H.Herald,
+	GetGreeting = function()
+		local s = Tx"\"Hear ye! What this town says of you, it says to me first.\""
+		local m = memory()
+		if m > 0 then
+			s = s .. "\n\n" .. string.format(Tx"The town still talks of your crimes here (%d).", floor(m + 0.5))
+		end
+		if MF.RepStanding and MF.RepAlignmentWord then
+			s = s .. "\n\n" .. string.format(Tx"Standing on this continent: %d. Alignment: %s (%d).",
+				floor(MF.RepStanding() + 0.5), MF.RepAlignmentWord(), floor(MF.RepAlignment() + 0.5))
+		end
+		return s
+	end,
+}
+
+Quest{
+	Name = "MMMWE_RepHerald_Amends",
+	NPC = H.Herald,
+	Slot = 0,
+	Quest = false,
+	CanShow = function()
+		local _, m = amendsCost()
+		return memory() > 0 and m >= 1
+	end,
+	GetTopic = function() return string.format(Tx"Make amends (%d gold)", (amendsCost())) end,
+	Execute = function(t)
+		local cost = amendsCost()
+		if Party.Gold < cost then
+			Message(string.format(Tx"\"Amends cost %d gold, friend, and you don't have it.\"", cost))
+			return
+		end
+		Party.Gold = Party.Gold - cost
+		local R = MF.ReputationStore()
+		R.Memory[Map.MapStatsIndex] = nil
+		if MF.ReputationRecalc then MF.ReputationRecalc(true) end
+		local _, _, who = MF.DiplomacyBest()
+		Message(string.format(Tx"[%s pays the injured, says the right words in the right ears.] \"Consider it forgotten. This town, at least, will.\"", who and who.Name or Tx"Your diplomat"))
+	end,
+}
+
+Quest{
+	Name = "MMMWE_RepHerald_Envoy",
+	NPC = H.Herald,
+	Slot = 1,
+	Quest = false,
+	CanShow = function()
+		local _, m = 0, 0
+		if MF.DiplomacyBest then _, m = MF.DiplomacyBest() end
+		return m >= 4 and (MF.RepStanding and MF.RepStanding() > -500) and envoyReady()
+	end,
+	GetTopic = function() return string.format(Tx"A public apology (%d gold)", H.EnvoyGold) end,
+	Execute = function(t)
+		local ready, R = envoyReady()
+		if not ready then return end
+		if Party.Gold < H.EnvoyGold then
+			Message(string.format(Tx"\"Proclamations cost %d gold to cry in every square, and you don't have it.\"", H.EnvoyGold))
+			return
+		end
+		Party.Gold = Party.Gold - H.EnvoyGold
+		R.Envoy[cont()] = today()
+		MF.RepDeed("Standing", -H.EnvoyStanding, {Source = 3})
+		local _, _, who = MF.DiplomacyBest()
+		Message(string.format(Tx"[The herald cries %s's apology and the party's gifts in every town of the land.] \"They'll be talking of your good grace for a month, mark me.\"", who and who.Name or Tx"your diplomat"))
+	end,
+}

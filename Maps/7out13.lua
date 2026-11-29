@@ -26,7 +26,7 @@ evt.map[82] = function() evt.EnterHouse{1607} end
 function events.AfterLoadMap()
 	if Map.Vars[1] < 1 and Party.QBits[535] == true then
 		evt.ForPlayer(0)
-		evt.Subtract("Reputation", 10)	-- (15.11.26) stored by Reputation.lua; a direct write was lost at the next recount
+		Merge.Functions.RepDeed("Standing", -50)	-- (29.11.26) Reputation deeds.txt
 		Map.Vars[1] = 1 
 	end
 end

@@ -46,7 +46,7 @@ local B = {
 	DepositRep = 0.25, DepositMerchant = 0.005,
 	DepositAmounts = {1000, 5000, 25000},
 	MaxDeposits = 6,
-	DefaultRep = 3, OverdueRep = 1, PenaltyWeekly = 0.02,
+	DefaultRep = 20, OverdueRep = 10, PenaltyWeekly = 0.02,
 	Collectors = {Kinds = {538, 256, 193, 553}, Count = {2, 5}, CountStep = 25, Group = 42,
 		Slack = 5, Near = {1500, 2500}},
 }
@@ -371,9 +371,14 @@ local function seize(L)
 	return took
 end
 
+-- (29.11.26) Standing on the loan's continent (Reputation.lua's two tracks, x10); no Diplomacy
+-- cut, a debt is a debt
 local function worsen(L, value)
-	pcall(MF.ReputationAdd, value, 3, 2, L.Cont)
-	if L.Map then pcall(MF.ReputationAdd, value, 3, 1, L.Map) end
+	if MF.RepDeed then
+		pcall(MF.RepDeed, "Standing", value, {Cont = L.Cont, NoSoften = true})
+	else
+		pcall(MF.ReputationAdd, value / 10, 3, 2, L.Cont)
+	end
 end
 
 local function process()

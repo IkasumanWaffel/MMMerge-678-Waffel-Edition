@@ -684,7 +684,7 @@ Quest{
 	end,
 	CheckDone = function() return Party.QBits[1283] end,
 	Done = function()
-		evt[0].Add("Reputation", -5)
+		MF.RepDeed("Standing", -50)	-- (29.11.26) the two tracks: a good deed
 		Party.QBits[1273] = true
 		evt.All.Add("Awards", 186)	-- "Got Knight's nomination"
 		Game.NPC[792].EventA = 1380
@@ -708,7 +708,7 @@ Quest{
 	Exp = 40000,
 	CanShow = function() return Party.QBits[1273] end,
 	Done = function()
-		evt[0].Add("Reputation", -10)
+		MF.RepDeed("Standing", -100)	-- (29.11.26) the two tracks: a good deed
 		Party.QBits[1211] = false
 		Party.QBits[1274] = true
 		evt.All.Add("Awards", 187)	-- "Defeated the Warlord"
@@ -742,7 +742,7 @@ Quest{
 	end,
 	CheckDone = function() return Party.QBits[1260] end,
 	Done = function()
-		evt[0].Add("Reputation", -5)
+		MF.RepDeed("Standing", -50)	-- (29.11.26) the two tracks: a good deed
 		Party.QBits[1271] = true
 		evt.All.Add("Awards", 184)	-- "Drank from the Fountain of Magic"
 	end,
@@ -795,7 +795,7 @@ Quest{
 	Exp = 30000,
 	CanShow = function() return Party.QBits[1271] end,
 	Done = function()
-		evt[0].Add("Reputation", -10)
+		MF.RepDeed("Standing", -100)	-- (29.11.26) the two tracks: a good deed
 		Party.QBits[1210] = false
 		Party.QBits[1272] = true
 		evt.All.Add("Awards", 185)	-- "Retrieved the Crystal of Terrax"
@@ -823,7 +823,7 @@ Quest{
 	KeepQuestItem = true,
 	Exp = 15000,
 	Done = function()
-		evt[0].Add("Reputation", -5)
+		MF.RepDeed("Standing", -50)	-- (29.11.26) the two tracks: a good deed
 		Party.QBits[1279] = true
 		evt.All.Add("Awards", 192)	-- "Retrieved the key to the Dragon Towers"
 	end,
@@ -869,7 +869,7 @@ Quest{
 		Message(Game.NPCText[1805] .. HintLine)
 	end,
 	Done = function()
-		evt[0].Add("Reputation", -10)
+		MF.RepDeed("Standing", -100)	-- (29.11.26) the two tracks: a good deed
 		Party.QBits[1213] = false
 		evt.ForPlayer("All").Subtract("Inventory", 2106)
 		Party.QBits[1280] = true
@@ -950,7 +950,7 @@ Quest{
 	Exp = 15000,
 	CheckDone = function() return Party.QBits[1130] end,
 	Done = function()
-		evt[0].Add("Reputation", -5)
+		MF.RepDeed("Standing", -50)	-- (29.11.26) the two tracks: a good deed
 		Party.QBits[1275] = true
 		evt.All.Add("Awards", 188)	-- "Repaired Temple Stone in Free Haven"
 	end,
@@ -1014,7 +1014,7 @@ Quest{
 		end
 	end,
 	Done = function()
-		evt[0].Add("Reputation", -10)
+		MF.RepDeed("Standing", -100)	-- (29.11.26) the two tracks: a good deed
 		Party.QBits[1276] = true
 		evt.All.Add("Awards", 189)	-- "Brought Sacred Chalice to Temple Stone"
 	end,
@@ -1081,7 +1081,7 @@ Quest{
 	Done = function()
 		Party.QBits[1277] = true
 		Party.QBits[1197] = true
-		evt[0].Add("Reputation", -5)
+		MF.RepDeed("Standing", -50)	-- (29.11.26) the two tracks: a good deed
 		evt.All.Add("Awards", 190)	-- "Visited the Altar of the Sun"
 		--MF.ShowAwardAnimation()
 	end,
@@ -1141,7 +1141,7 @@ Quest{
 	Done = function()
 		Party.QBits[1278] = true
 		Party.QBits[1198] = true
-		evt[0].Add("Reputation", -10)
+		MF.RepDeed("Standing", -100)	-- (29.11.26) the two tracks: a good deed
 		evt.All.Add("Awards", 191)	-- "Visited the Altar of the Moon"
 		--MF.ShowAwardAnimation()
 	end,
@@ -1176,7 +1176,7 @@ Quest{
 		return NPCFollowers.NPCInGroup(796)
 	end,
 	Done = function()
-		evt[0].Add("Reputation", -5)
+		MF.RepDeed("Standing", -50)	-- (29.11.26) the two tracks: a good deed
 		Party.QBits[1269] = true
 		NPCFollowers.Remove(796)
 		evt.All.Add("Awards", 182)	-- "Rescued a Damsel in Distress"
@@ -1201,7 +1201,7 @@ Quest{
 	QuestItem = 2075,
 	CanShow = function() return Party.QBits[1269] end,
 	Done = function()
-		evt[0].Add("Reputation", -10)
+		MF.RepDeed("Standing", -100)	-- (29.11.26) the two tracks: a good deed
 		Party.QBits[1270] = true
 		evt.All.Add("Awards", 183)	-- "Slayed Longfang Witherhide"
 	end,
@@ -1270,7 +1270,7 @@ Quest{
 	Done = function()
 		Party.QBits[794] = true
 		Party.QBits[728] = false
-		evt[0].Subtract("Reputation", 5)
+		MF.RepDeed("Standing", -50)	-- (29.11.26) the two tracks: the first promotion, before the path
 		evt.All.Add("Awards", 133)	-- "Sabotaged the lift in the Red Dwarf Mines"
 	end,
 	Texts = {
@@ -1314,7 +1314,7 @@ Quest{
 	CanShow = function() return Party.QBits[794] and Party.QBits[611] end,
 	Done = function()
 		Party.QBits[795] = true
-		evt[0].Subtract("Reputation", 10)
+		MF.RepDeed("Alignment", -100)	-- (29.11.26) the two tracks: the Light path's promotion
 		evt.All.Add("Awards", 134)	-- "Retrieved the Perfect Bow and returned it to Lawrence Mark"
 	end,
 	Texts = {
@@ -1357,7 +1357,7 @@ Quest{
 	CanShow = function() return Party.QBits[794] and Party.QBits[612] end,
 	Done = function()
 		Party.QBits[796] = true
-		evt[0].Add("Reputation", 10)	-- (15.11.26) the dark side's favour: bad repute (was Subtract 10)
+		MF.RepDeed("Alignment", 100)	-- (29.11.26) the two tracks: the Dark path's promotion
 		evt.All.Add("Awards", 135)	-- "Retrieved the Perfect Bow and returned it to Steagal Snick"
 	end,
 	Texts = {
@@ -1387,7 +1387,7 @@ Quest{
 		Party.QBits[1004] = true
 		Party.QBits[576] = true
 		Party.QBits[730] = false
-		evt[0].Subtract("Reputation", 5)
+		MF.RepDeed("Standing", -50)	-- (29.11.26) the two tracks: the first promotion, before the path
 		evt.All.Add("Awards", 139)	-- "Found the lost pirate map in the Tidewater Caverns"
 	end,
 	Texts = {
@@ -1458,7 +1458,7 @@ Quest{
 	CheckDone = function() return Party.QBits[574] end,
 	Done = function()
 		Party.QBits[1005] = true
-		evt[0].Subtract("Reputation", 10)
+		MF.RepDeed("Alignment", -100)	-- (29.11.26) the two tracks: the Light path's promotion
 		evt.All.Add("Awards", 140)	-- "Purified the Altar of Evil in the Temple of the Moon"
 	end,
 	Texts = {
@@ -1501,7 +1501,7 @@ Quest{
 	CheckDone = function() return Party.QBits[575] end,
 	Done = function()
 		Party.QBits[1006] = true
-		evt[0].Add("Reputation", 10)	-- (15.11.26) the dark side's favour: bad repute (was Subtract 10)
+		MF.RepDeed("Alignment", 100)	-- (29.11.26) the two tracks: the Dark path's promotion
 		evt.All.Add("Awards", 141)	-- "Defaced the Altar of Good in the Temple of the Sun"
 	end,
 	Texts = {
@@ -1535,7 +1535,7 @@ Quest{
 	end,
 	Done = function()
 		Party.QBits[1010] = true
-		evt[0].Subtract("Reputation", 5)
+		MF.RepDeed("Standing", -50)	-- (29.11.26) the two tracks: the first promotion, before the path
 		evt.All.Add("Awards", 142)	-- "Visited the stonehenge monoliths in Tatalia, the Evenmorn Islands, and Avlee"
 	end,
 	Texts = {
@@ -1579,7 +1579,7 @@ Quest{
 	CheckDone = function() return Party.QBits[577] end,
 	Done = function()
 		Party.QBits[1011] = true
-		evt[0].Subtract("Reputation", 10)
+		MF.RepDeed("Alignment", -100)	-- (29.11.26) the two tracks: the Light path's promotion
 		evt.All.Add("Awards", 143)	-- "Returned the bones of the Dwarf King"
 	end,
 	Texts = {
@@ -1626,7 +1626,7 @@ Quest{
 	Done = function()
 		Party.QBits[1012] = true
 		Party.QBits[739] = false
-		evt[0].Add("Reputation", 10)	-- (15.11.26) the dark side's favour: bad repute (was Subtract 10)
+		MF.RepDeed("Alignment", 100)	-- (29.11.26) the two tracks: the Dark path's promotion
 		MF.NPCFollowerAdd(396)
 		evt.All.Add("Awards", 144)	-- "Retrieved the dragon egg for Tor Anwyn"
 	end,
@@ -1659,7 +1659,7 @@ Quest{
 	end,
 	Done = function()
 		Party.QBits[788] = true
-		evt[0].Subtract("Reputation", 5)
+		MF.RepDeed("Standing", -50)	-- (29.11.26) the two tracks: the first promotion, before the path
 		MF.NPCFollowerRemove(356)
 		evt.MoveNPC(356, 941)
 		evt.All.Add("Awards", 136)	-- "Killed Wromthrax the Heartless"
@@ -1704,7 +1704,7 @@ Quest{
 	end,
 	Done = function()
 		Party.QBits[789] = true
-		evt[0].Subtract("Reputation", 10)
+		MF.RepDeed("Alignment", -100)	-- (29.11.26) the two tracks: the Light path's promotion
 		MF.NPCFollowerRemove(393)
 		evt.MoveNPC(393, 941)
 		evt.All.Add("Awards", 137)	-- "Rescued Alice Hargreaves from William's Tower"
@@ -1753,7 +1753,7 @@ Quest{
 	end,
 	Done = function()
 		Party.QBits[790] = true
-		evt[0].Add("Reputation", 10)
+		MF.RepDeed("Alignment", 100)	-- (29.11.26) the two tracks: the Dark path's promotion
 		MF.NPCFollowerRemove(393)
 		evt.All.Add("Awards", 138)	-- "Captured Alice Hargreaves from Castle Gryphonheart"
 	end,
@@ -1853,7 +1853,7 @@ Quest{
 	CheckDone = function() return Party.QBits[755] end,
 	Done = function()
 		Party.QBits[792] = true
-		evt[0].Subtract("Reputation", 10)
+		MF.RepDeed("Alignment", -100)	-- (29.11.26) the two tracks: the Light path's promotion
 		evt.All.Add("Awards", 128)	-- "Defeated the High Priest of Baa"
 	end,
 	Texts = {
@@ -1908,7 +1908,7 @@ Quest{
 	Done = function()
 		Party.QBits[793] = true
 		Party.QBits[727] = false
-		evt[0].Add("Reputation", 10)	-- (15.11.26) the dark side's favour: bad repute (was Subtract 10)
+		MF.RepDeed("Alignment", 100)	-- (29.11.26) the two tracks: the Dark path's promotion
 		evt.All.Add("Awards", 129)	-- "Deciphered the code in the School of Sorcery"
 	end,
 	Texts = {
@@ -1934,7 +1934,7 @@ Quest{
 	CheckDone = function() return Party.QBits[652] end,
 	Done = function()
 		Party.QBits[797] = true
-		evt[0].Subtract("Reputation", 5)
+		MF.RepDeed("Standing", -50)	-- (29.11.26) the two tracks: the first promotion, before the path
 		evt.All.Add("Awards", 124)	-- "Destroyed all the undead in the Haunted House"
 	end,
 	Texts = {
@@ -1976,7 +1976,7 @@ Quest{
 	CheckDone = function() return Party.QBits[572] end,
 	Done = function()
 		Party.QBits[799] = true
-		evt[0].Add("Reputation", 10)
+		MF.RepDeed("Alignment", 100)	-- (29.11.26) the two tracks: the Dark path's promotion
 		evt.All.Add("Awards", 126)	-- "Robbed the Elven Treasury at Castle Navan"
 	end,
 	Texts = {
@@ -2019,7 +2019,7 @@ Quest{
 	CheckDone = function() return Party.ArenaWinsKnight >= 5 end,
 	Done = function()
 		Party.QBits[798] = true
-		evt[0].Subtract("Reputation", 10)
+		MF.RepDeed("Alignment", -100)	-- (29.11.26) the two tracks: the Light path's promotion
 		evt.All.Add("Awards", 125)	-- "Won five arena challenges for Leda Rowan"
 	end,
 	Texts = {
@@ -2113,7 +2113,7 @@ Quest{
 	CheckDone = function() return evt.Cmp("MontersHunted", 50000) end,
 	Done = function()
 		Party.QBits[1003] = true
-		evt[0].Add("Reputation", 10)	-- (15.11.26) the dark side's favour: bad repute (was Subtract 10)
+		MF.RepDeed("Alignment", 100)	-- (29.11.26) the two tracks: the Dark path's promotion
 		evt.All.Add("Awards", 132)	-- "Collected 10,000 gold worth of bounties from the Bounty Hunts for Ebednezer Sower"
 	end,
 	Texts = {
@@ -2163,7 +2163,7 @@ Quest{
 	end,
 	Done = function()
 		Party.QBits[1002] = true
-		evt[0].Subtract("Reputation", 10)
+		MF.RepDeed("Alignment", -100)	-- (29.11.26) the two tracks: the Light path's promotion
 		evt.All.Add("Awards", 131)	-- "Calmed the trees in the Tularean Forest"
 	end,
 	Texts = {
@@ -2299,7 +2299,7 @@ Quest{
 	Done = function()
 		Party.QBits[787] = true
 		Party.QBits[725] = false
-		evt[0].Add("Reputation", 10)
+		MF.RepDeed("Alignment", 100)	-- (29.11.26) the two tracks: the Dark path's promotion
 		evt.All.Add("Awards", 123)	-- "Killed Lady Eleanor Carmine"
 	end,
 	Texts = {
@@ -2450,7 +2450,7 @@ Quest{
 	end,
 	Done = function()
 		Party.QBits[1009] = true
-		evt[0].Add("Reputation", 10)	-- (15.11.26) the dark side's favour: bad repute (was Subtract 10)
+		MF.RepDeed("Alignment", 100)	-- (29.11.26) the two tracks: the Dark path's promotion
 		evt.All.Add("Awards", 147)	-- "Retrieved the lich jars from the Proving Grounds"
 	end,
 	Texts = {
@@ -2481,7 +2481,7 @@ Quest{
 	KeepQuestItem = true,
 	Done = function()
 		Party.QBits[868] = true
-		evt[0].Subtract("Reputation", 5)
+		MF.RepDeed("Standing", -50)	-- (29.11.26) the two tracks: the first promotion, before the path
 		evt.All.Add("Awards", 260)	-- "Retrieved Jetpack from Clanker's Lab"
 	end,
 	Texts = {
@@ -2619,7 +2619,7 @@ Quest{
 	Exp = 40000,
 	Done = function()
 		Party.QBits[870] = true
-		evt[0].Subtract("Reputation", 10)
+		MF.RepDeed("Alignment", -100)	-- (29.11.26) the two tracks: the Light path's promotion
 		evt.All.Add("Awards", 261)	-- "Retrieved the Dimensional Scanner and Pathfinder Beacon and returned them to Resurectra"
 	end,
 	Texts = {
@@ -2664,7 +2664,7 @@ Quest{
 	CanShow = || Party.QBits[630] and Party.QBits[868],
 	Done = function()
 		Party.QBits[874] = true
-		evt[0].Add("Reputation", 10)	-- (15.11.26) the dark side's favour: bad repute (was Subtract 10)
+		MF.RepDeed("Alignment", 100)	-- (29.11.26) the two tracks: the Dark path's promotion
 		evt.All.Add("Awards", 262)	-- "Retrieved the Dimensional Scanner and Pathfinder Beacon and returned them to Kastore"
 	end,
 	Texts = {

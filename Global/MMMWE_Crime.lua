@@ -49,6 +49,8 @@ local C = {
 	MurderGuard   = 2000,
 	AnimalKill    = 100,
 	ResistShare   = 0.25, ResistMin = 200,
+	-- (29.11.26) Standing (Reputation.lua, x10); murder's is Reputation.lua's own (+30 / +50)
+	AssaultStanding = 5, AnimalStanding = 5, ResistStanding = 20,
 	ArrestRange   = 1200,
 	FightRange    = 2000,
 	AskAgain      = const.Minute * 30,
@@ -162,8 +164,10 @@ local function witnessed(victim, victimIndex, survives)
 	return false
 end
 
-local function crime(amount, text)
+-- (29.11.26) and its Standing (Reputation.lua's two tracks, x10), remembered by the town
+local function crime(amount, text, standing)
 	addBounty(amount)
+	if standing and MF.RepDeed then MF.RepDeed("Standing", standing, {Crime = true}) end
 	Game.ShowStatusText(text)
 end
 
@@ -187,7 +191,7 @@ function events.MonsterAttacked(t, attacker)
 		warned[i] = nil
 		assaulted[i] = true
 		if witnessed(m, i, true) then
-			crime(C.Assault, string.format(Tx"Assault on %s! Bounty: %d gold", Game.MonstersTxt[m.Id].Name, C.Assault))
+			crime(C.Assault, string.format(Tx"Assault on %s! Bounty: %d gold", Game.MonstersTxt[m.Id].Name, C.Assault), C.AssaultStanding)
 		end
 		return
 	end
@@ -226,7 +230,7 @@ function events.MonsterKilled(mon, monIndex, defaultHandler, killer)
 	if not witnessed(mon, monIndex, false) then return end
 	local name = Game.MonstersTxt[mon.Id].Name
 	if k == "Animal" then
-		crime(C.AnimalKill, string.format(Tx"You killed %s! Bounty: %d gold", name, C.AnimalKill))
+		crime(C.AnimalKill, string.format(Tx"You killed %s! Bounty: %d gold", name, C.AnimalKill), C.AnimalStanding)
 	else
 		local v = k == "Guard" and C.MurderGuard or C.Murder
 		crime(v, string.format(Tx"Murder of %s! Bounty: %d gold", name, v))
@@ -296,6 +300,7 @@ Quest{
 		end
 		Party.Gold = Party.Gold - b
 		setBounty(0)
+		if MF.RepCrimePaid then MF.RepCrimePaid(cont()) end
 		calmTown()
 		Message(Tx"\"Good. Your fine is paid. Now go, and keep out of trouble.\"")
 	end,
@@ -312,6 +317,7 @@ Quest{
 		local days = jailDays(bounty())
 		Game.Time = Game.Time + days * const.Day
 		setBounty(0)
+		if MF.RepCrimePaid then MF.RepCrimePaid(cont()) end
 		calmTown()
 		Message(string.format(Tx"[You spend %d days behind bars, on bread and water. Then the door swings open.] \"Your debt to the people is paid. Don't let me see you here again.\"", days))
 	end,
@@ -360,6 +366,7 @@ Quest{
 	Execute = function(t)
 		local b = bounty()
 		addBounty(max(C.ResistMin, b * C.ResistShare))
+		if MF.RepDeed then MF.RepDeed("Standing", C.ResistStanding, {Crime = true}) end
 		resisted = true
 		guardsHostile()
 		Message(Tx"\"Then pay with your blood!\"")

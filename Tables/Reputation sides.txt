@@ -1,0 +1,29 @@
+# Map	Side	Note
+# Side: -1 Light, -0.5 leaning Light, 0.5 leaning Dark, 1 Dark. Maps not listed take no side.
+# The reputation a map sees = Standing + the town's memory - half the Alignment x the map's side.
+7d25.blv	-1	Celeste
+7out06.odm	-1	The Bracada Desert
+7d30.blv	-1	Castle Lambent
+t01.blv	-1	Temple of the Light
+out07.odm	-1	Murmurwoods
+outd1.odm	-1	Silver Cove
+7out03.odm	-0.5	Erathia
+7out13.odm	-0.5	Tatalia
+d24.blv	-0.5	Balthazar Lair
+outd3.odm	-0.5	Castle Ironfist
+7out04.odm	0.5	The Tularean Forest
+out14.odm	0.5	Avlee
+outc3.odm	0.5	Mire of the Damned
+out06.odm	1	Shadowspire
+d19.blv	1	Necromancers' Guild
+7out05.odm	1	Deyja
+7d26.blv	1	The Pit
+t04.blv	1	The Hall of the Pit
+t02.blv	1	Temple of the Dark
+d03.blv	1	Castle Gloaming
+d04.blv	1	The Temple of Baa
+out10.odm	1	Mount Nighon
+6t1.blv	1	Temple of Baa
+6t6.blv	1	Supreme Temple of Baa
+6t7.blv	1	Superior Temple of Baa
+cd3.blv	1	Castle Kriegspire

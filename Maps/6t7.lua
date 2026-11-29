@@ -25,7 +25,7 @@ evt.map[75] = function()
 		else
 			evt.StatusText(18)	-- "Follow Baa!  +50,000 Experience."
 			evt.Add("Experience", 50000)
-			evt.Subtract("ReputationIs", 10)	-- (15.11.26) the Antagarich scale (was 500, MM6's)
+			MF.RepDeed("Alignment", 50)	-- (29.11.26) Reputation deeds.txt: Baa's follower, a Dark deed
 			evt.Set("PlayerBits", 69)
 		end
 	end

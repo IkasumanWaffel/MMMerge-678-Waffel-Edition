@@ -15,12 +15,16 @@
 	    A townsman whose nature doesn't take that approach (NPC BTB.txt) always refuses.
 	    Success: the townsman talks for the rest of this visit; a bribe costs the hireling fee of
 	    his profession. Failure: his "no" line, and the topic can't be tried on him again today.
-	    Reputation (Reputation.txt BegPen .. ThreatFailPen, else BTB.Pen below): a little for
+	    Standing (BTB.Pen below, x10): a little for
 	    stooping to it, more for failing.
 	  Fines (Novice): every new fine (stealing and the like, Party.Fine) is FinePerPoint% lower
 	    per level of the party's diplomat, at most FineMax%.
-	  Softer penalties (Expert): a reputation loss from events (crimes, failed pleas) is
-	    PenaltyPerPoint% smaller per level, at most PenaltyMax%.
+	  Softer penalties (Expert): bad Standing (crimes, failed pleas, events) is
+	    PenaltyPerPoint% smaller per level, at most PenaltyMax% (Reputation.lua's MF.RepDeed).
+	  The Alignment cut (Expert 1/4, Master 1/2, Grand Master all): the other side's maps hold
+	    the party's Alignment against it that much less (Reputation.lua).
+	  Doors (Master): the other side's temples and guilds let the party in, at double the price.
+	  Make amends (Novice) and Envoy (Grand Master): the town herald (Global\MMMWE_RepHerald.lua).
 	  Reputation lasts (Master): good repute fades DecayPerPoint% slower and bad repute that much
 	    faster per level (Reputation.lua's daily fading, MF.ReputationDecay); Grand Master: good
 	    repute doesn't fade at all, and a failed plea costs nothing.
@@ -47,8 +51,8 @@ local D = {
 local BTB = {
 	Base = 20, StatMul = 2, BribeBonus = 30, Min = 5, Max = 95,
 	PerPoint = {[1] = 2, [2] = 3, [3] = 4, [4] = 5},
-	-- reputation for stooping to it / for failing, when Reputation.txt leaves them empty
-	Pen = {BegPen = 0, BribePen = 0, ThreatPen = 1, BegFailPen = 1, BribeFailPen = 1, ThreatFailPen = 2},
+	-- (29.11.26) Standing (x10, Reputation.lua's two tracks) for stooping to it / for failing
+	Pen = {BegPen = 0, BribePen = 0, ThreatPen = 5, BegFailPen = 5, BribeFailPen = 5, ThreatFailPen = 10},
 	Topics = {Beg = 1766, Threat = 1767, Bribe = 1768},
 }
 MF.DiplomacySettings = D
@@ -144,20 +148,7 @@ function MF.DiplomacyPenaltyPct()
 	return min(D.PenaltyMax, D.PenaltyPerPoint * l)
 end
 
-local wrapped = false
-local function wrapReputationAdd()
-	if wrapped or not MF.ReputationAdd then return end
-	wrapped = true
-	local orig = MF.ReputationAdd
-	MF.ReputationAdd = function(value, source, ...)
-		-- a higher value is worse repute; source 2: an event
-		if source == 2 and type(value) == "number" and value > 0 then
-			local pct = MF.DiplomacyPenaltyPct()
-			if pct > 0 then value = value * (1 - pct / 100) end
-		end
-		return orig(value, source, ...)
-	end
-end
+-- (29.11.26) Reputation.lua's MF.RepDeed takes this cut off every bad Standing (not bank debts)
 
 ---------------------------------------------------------------------------
 -- reputation lasts (Master, Grand Master): Reputation.lua's daily fading
@@ -220,10 +211,12 @@ function MF.DiplomacyPleaChance(pl, kind)
 end
 
 local function penalty(key)
-	local rs = MF.ReputationSettings and MF.ReputationSettings()
-	local v = rs and rs[key]
-	if v == nil then v = BTB.Pen[key] end
-	return v or 0
+	return BTB.Pen[key] or 0
+end
+
+local function addPenalty(pen)
+	if pen == 0 then return end
+	if MF.RepDeed then MF.RepDeed("Standing", pen) else evt.Add("Reputation", math.ceil(pen / 10)) end
 end
 
 local function text(npc, pers, key, fallback)
@@ -267,7 +260,7 @@ local function plea(kind)
 	if accepts and random(100) <= chance then
 		if cost > 0 then Party.Gold = Party.Gold - cost end
 		local pen = penalty(kind .. "Pen")
-		if pen ~= 0 then evt.Add("Reputation", pen) end
+		addPenalty(pen)
 		openUp(npc, extra)
 		Message(text(npc, pers, kind .. "Success", Tx"All right, all right. What do you want?"))
 	else
@@ -276,7 +269,7 @@ local function plea(kind)
 		if NPCFollowers and NPCFollowers.SetBTBTopics then pcall(NPCFollowers.SetBTBTopics, npc) end
 		local _, m = MF.DiplomacyOf(pl)
 		local pen = penalty(kind .. "FailPen")
-		if pen ~= 0 and m < 4 then evt.Add("Reputation", pen) end
+		if m < 4 then addPenalty(pen) end
 		Message(text(npc, pers, kind .. "Fail", Tx"I don't think so. Leave me alone."))
 	end
 end
@@ -292,10 +285,6 @@ end
 -- hooks
 ---------------------------------------------------------------------------
 
-function events.GameInitialized2()
-	wrapReputationAdd()
-end
-
 -- evt.Global is made anew on entering a game (Core\evt.lua): the topics are set then, as
 -- NPCFollowers.lua sets its own
 function events.LoadMapScripts(WasInGame)
@@ -309,7 +298,6 @@ end
 -- before Reputation.lua's own LoadMap and NewDay handlers (this file loads first): the fading
 -- rates of today's diplomat
 function events.LoadMap()
-	wrapReputationAdd()
 	refreshDecay()
 	lastFine = Party.Fine
 end

@@ -32,7 +32,7 @@ evt.Map[27] = function()
 		evt.Set("MainCondition", 0)
 		evt.Add("HasFullHP", 0)
 		evt.Add("HasFullSP", 0)
-		evt.Subtract("ReputationIs", 10)	-- (15.11.26) the Antagarich scale (was 500, MM6's)
+		MF.RepDeed("Alignment", 50)	-- (29.11.26) Reputation deeds.txt: the Curator's favour, a Dark deed
 	else
 		Game.ShowStatusText(evt.str[13])
 	end

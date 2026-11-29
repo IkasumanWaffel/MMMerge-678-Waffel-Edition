@@ -21,7 +21,8 @@ local MonstersSource
 --   ID/Rep/St floor dropped, the price alone decides)
 --   (value: the item's worth with its enchantments, 17.11.26)
 --   (about 5 at 100 gold, 16 at 1000, 50 at 10000, 87 at 30000; before: value / 100, 50 at most)
---   a success costs 1 reputation up to 1000 gold, 2 up to 10000, 3 above; caught: one more;
+--   a success costs Standing (x10, 29.11.26) 5 up to 250 gold, 10 up to 1000, 20 up to 10000,
+--   30 above; caught: 10 more;
 --   caught: the fine is what was stolen this visit + the item's price + the base fine
 local WARINESS = 10
 local stolen_count = 0
@@ -51,8 +52,18 @@ local function stealDifficulty(item_txt, item_ptr)
 	return d + stolen_count * WARINESS   -- (17.11.26) by the price only, no ID/Rep/St floor
 end
 
+-- (29.11.26) Standing on Reputation.lua's finer scale (x10): +5 to +30 by the value taken, a crime
+-- the town remembers
 local function theftReputation(value)
-	return value <= 1000 and 1 or value <= 10000 and 2 or 3
+	return value <= 250 and 5 or value <= 1000 and 10 or value <= 10000 and 20 or 30
+end
+
+local function theftDeed(amount)
+	if Merge.Functions.RepDeed then
+		Merge.Functions.RepDeed("Standing", amount, {Crime = true})
+	else
+		evt[0].Add{"Reputation", math.ceil(amount / 10)}
+	end
 end
 
 local function chanceText(pct)
@@ -187,7 +198,7 @@ local function SetStealingHooks()
 					-- Face Animation: 0x4BBD25
 					player:ShowFaceAnimation(8, 0)
 					-- Successful stealing
-					if not (MF.LegendaryNoTheftReputation and MF.LegendaryNoTheftReputation(player)) then evt[0].Add{"Reputation", theftReputation(value)} end
+					if not (MF.LegendaryNoTheftReputation and MF.LegendaryNoTheftReputation(player)) then theftDeed(theftReputation(value)) end
 					result = 2
 				else
 					-- Unsuccessful stealing: no room in inventory
@@ -220,7 +231,7 @@ local function SetStealingHooks()
 				Party.SpellBuffs[11].OverlayId=0
 				Party.SpellBuffs[11].Power=0
 				Party.SpellBuffs[11].Skill=0
-				if not (MF.LegendaryNoTheftReputation and MF.LegendaryNoTheftReputation(player)) then evt[0].Add{"Reputation", theftReputation(value) + 1} end
+				if not (MF.LegendaryNoTheftReputation and MF.LegendaryNoTheftReputation(player)) then theftDeed(theftReputation(value) + 10) end
 				result = result + 2
 				player:ShowFaceAnimation(9, 0)
 				-- the status line isn't drawn in houses: a message, as for an unnoticed failure (MMMWE 15.11.26)
@@ -229,7 +240,7 @@ local function SetStealingHooks()
 				Game.ShopTheftExpireTime[write_pos] = Game.Time + ban_days * const.Day
 				Party.Fine = Party.Fine + (stolen_this_session or 0) + value + base_fine
 			else
-				if not (MF.LegendaryNoTheftReputation and MF.LegendaryNoTheftReputation(player)) then evt[0].Add{"Reputation", 1} end
+				if not (MF.LegendaryNoTheftReputation and MF.LegendaryNoTheftReputation(player)) then theftDeed(10) end
 				-- (a message: the status line isn't drawn in houses)
 				Message(strformat(Game.GlobalTxt[377], player.Name))
 				player:ShowFaceAnimation(9, 0)
@@ -288,7 +299,7 @@ end
 local function MonsterStealingDropReputation(mon, amount, fine)
 	if mon.Group == 38 or mon.Group == 55
 			or MonstersSource[mon.Id].Creed == const.Bolster.Creed.Peasant then
-		evt[0].Add("Reputation", amount)
+		theftDeed(amount * 10)
 		if fine then
 			Party.Fine = Party.Fine + fine
 		end
