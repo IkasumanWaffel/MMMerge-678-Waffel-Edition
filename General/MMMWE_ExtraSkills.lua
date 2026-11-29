@@ -483,16 +483,50 @@ end
 ---------------------------------------------------------------------------
 
 local listed = false
-local function addToLists()
-	if listed then return end
-	listed = true
+-- (29.11.26) each list rebuilt as: its skills once each, then the new skills it takes; a skill
+-- that showed up twice (Diplomacy did in the Misc list) is kept once. Done at start-up and
+-- again on the first map load, in case anything touched the lists in between.
+local function normalizeList(list, add)
 	local DL = Game.DialogLogic
-	for id, list in pairs(EXTRA.Lists) do
-		local a = DL[list]
-		local n = a.count
-		a.Resize(n + 1)
-		DL[list][n] = id
+	local a = DL[list]
+	local ids, seen = {}, {}
+	for i = 0, a.count - 1 do
+		local v = a[i]
+		if not seen[v] then seen[v] = true; ids[#ids + 1] = v end
 	end
+	for _, id in ipairs(add) do
+		if not seen[id] then seen[id] = true; ids[#ids + 1] = id end
+	end
+	local before = a.count
+	if #ids ~= before then
+		a.Resize(#ids, true)
+		a = DL[list]
+	end
+	for i, v in ipairs(ids) do a[i - 1] = v end
+	if MF.LogInfo then
+		MF.LogInfo("ExtraSkills: %s had %d entries, now %d: %s", list, before, #ids, table.concat(ids, " "))
+	end
+end
+
+local function addToLists(again)
+	if listed and not again then return end
+	listed = true
+	local byList = {}
+	for id, list in pairs(EXTRA.Lists) do
+		byList[list] = byList[list] or {}
+		table.insert(byList[list], id)
+	end
+	for list, add in pairs(byList) do
+		table.sort(add)
+		normalizeList(list, again and {} or add)
+	end
+end
+
+local relisted = false
+function events.LoadMap()
+	if relisted then return end
+	relisted = true
+	addToLists(true)
 end
 
 function events.GameInitialized2()
