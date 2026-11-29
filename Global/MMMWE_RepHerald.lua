@@ -63,19 +63,40 @@ local function isTownHall(house)
 	return t == const.HouseType["Town Hall"] or const.HouseTypeInv[t] == "Town Hall"
 end
 
+-- (29.11.26) a house shows at most H.MaxInHouse people: the game crashes past that (Free
+-- Haven's High Council has six already; reported by liam0014)
+H.MaxInHouse = 6
+
+local function peopleIn(house)
+	local n = 0
+	for i, npc in Game.NPC do
+		if i ~= H.Herald and npc.House == house then n = n + 1 end
+	end
+	return n
+end
+
+-- the town halls first, then the temples; the first with room
 local function mapHouse()
-	local hall, temple
+	local halls, temples = {}, {}
 	for i, v in Game.HousesExtra do
 		if v.Map == Map.MapStatsIndex then
-			if isTownHall(i) then hall = hall or i
-			elseif Game.Houses[i].Type == const.HouseType.Temple then temple = temple or i end
+			if isTownHall(i) then halls[#halls + 1] = i
+			elseif Game.Houses[i].Type == const.HouseType.Temple then temples[#temples + 1] = i end
 		end
 	end
-	return hall or temple
+	for _, list in ipairs{halls, temples} do
+		for _, h in ipairs(list) do
+			if peopleIn(h) < H.MaxInHouse then return h end
+		end
+	end
 end
 
 local function placeHerald(house)
-	if not house then return end
+	if not house then
+		-- no room anywhere on this map: out of the house he sat in, wherever that was
+		if Game.NPC[H.Herald].House ~= 0 then evt.MoveNPC{H.Herald, 0} end
+		return
+	end
 	prepareHerald()
 	if Game.NPC[H.Herald].House ~= house then evt.MoveNPC{H.Herald, house} end
 end

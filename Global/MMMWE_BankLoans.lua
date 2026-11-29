@@ -331,8 +331,17 @@ local function mapBank()
 	end
 end
 
+-- (29.11.26) a house shows at most six people (the game crashes past that, see MMMWE_RepHerald.lua)
+local function roomIn(house)
+	local n = 0
+	for i, npc in Game.NPC do
+		if i ~= B.Clerk and npc.House == house then n = n + 1 end
+	end
+	return n < 6
+end
+
 local function placeClerk(house)
-	if not house then return end
+	if not house or not roomIn(house) then return end
 	prepareClerk()
 	if Game.NPC[B.Clerk].House ~= house then evt.MoveNPC{B.Clerk, house} end
 end
