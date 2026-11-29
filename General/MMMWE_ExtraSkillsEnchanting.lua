@@ -391,7 +391,7 @@ end
 
 -- (23.11.26) the quickslot wand for the overlay (Global/MMMWE_HPSPDisplay.lua): the charges of
 -- the wand the key would use (the first charged one in the backpack) and its most charges;
--- 0 charges when none is left. nil when the slot is empty.
+-- 0 charges when none is left. nil when the slot is empty or no such wand is carried.
 function MF.QuickslotWand(pl)
 	local num = pl.Attrs and pl.Attrs.WandSlot
 	if not num or num == 0 then return nil end
@@ -403,7 +403,9 @@ function MF.QuickslotWand(pl)
 			firstAny = firstAny or it
 		end
 	end
-	return 0, firstAny and mostCharges(firstAny) or 0, num
+	-- (29.11.26) no such wand in the backpack at all (an old game's slot, or the wand was sold): no line
+	if not firstAny then return nil end
+	return 0, mostCharges(firstAny), num
 end
 
 local function fireWandSlot()

@@ -236,6 +236,11 @@ local function player_attrs_clear(roster_id)
 	attrs.Alignment = nil
 	attrs.PromoAwards = {}
 	attrs.ExtraQuickSpells = {}
+	-- MMMWE (29.11.26): these outlived the character too: the wand quickslot showed a
+	-- "Wand 0/0" of the previous game's wand, and the kill and Arcomage records carried over
+	attrs.WandSlot = nil
+	attrs.MKS = nil
+	attrs.ArcomageWins = nil
 	-- Buffs and debuffs
 	for i = 27, 27 + MC.PlayerBuffs2Count - 1 do
 		set_spell_buff(Game.PlayersExtra[roster_id].SpellBuffs2[i], nil)
