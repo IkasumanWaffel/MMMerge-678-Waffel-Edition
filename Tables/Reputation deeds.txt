@@ -1,91 +1,91 @@
-# Source	Event	Deed	Track	Amount	Note
-global.evt	785	Missing Contestants	Standing	-20	
-global.evt	800	Assassin (promotion, Dark)	Alignment	+100	today most Dark promotions still give good repute
-global.evt	802	Crusader (promotion, first step)	Standing	-20	before the path: renown, not a side
-global.evt	804	Hero (promotion, Light)	Alignment	-100	
-global.evt	807	Villain (promotion, Dark)	Alignment	+100	today most Dark promotions still give good repute
-global.evt	812	Master (promotion, Light)	Alignment	-100	
-global.evt	814	Ninja (promotion, Dark)	Alignment	+100	today most Dark promotions still give good repute
-global.evt	816	Master Archer (promotion, Light)	Alignment	-100	
-global.evt	818	Warrior Mage (promotion, first step)	Standing	-20	before the path: renown, not a side
-global.evt	820	Sniper (promotion, Dark)	Alignment	+100	today most Dark promotions still give good repute
-global.evt	822	Champion (promotion, Light)	Alignment	-100	
-global.evt	824	Cavalier (promotion, first step)	Standing	-20	before the path: renown, not a side
-global.evt	826	Black Knight (promotion, Dark)	Alignment	+100	today most Dark promotions still give good repute
-global.evt	828	Ranger Lord (promotion, Light)	Alignment	-100	
-global.evt	832	Bounty Hunter (promotion, Dark)	Alignment	+100	today most Dark promotions still give good repute
-global.evt	837	Priest of Light (promotion, Light)	Alignment	-100	
-global.evt	839	Priest (promotion, first step)	Standing	-20	before the path: renown, not a side
-global.evt	841	Priest of Dark (promotion, Dark)	Alignment	+100	today most Dark promotions still give good repute
-global.evt	847	Lich (promotion, Dark)	Alignment	+100	today most Dark promotions still give good repute
-global.evt	849	Great Druid (promotion, first step)	Standing	-20	before the path: renown, not a side
-global.evt	851	Arch Druid (promotion, Light)	Alignment	-100	
-global.evt	853	Warlock (promotion, Dark)	Alignment	+100	today most Dark promotions still give good repute
-global.evt	858	Rescue Dwarves	Standing	-30	
-global.evt	875	Prisoner of War (two outcomes)	Standing	-30 / +30	which side of the Harmondale war gets him; check
-global.evt	882	Riverstride plans (two outcomes)	Standing	-30 / +30	as above; check
-global.evt	878	Riverstride plans	Standing	-30	
-global.evt	880	Artifact	Standing	-30	
-global.evt	885	Prison Break	Standing	-30	
-global.evt	887	Artifact	Standing	-30	
-global.evt	898	Temple of the Dark	Alignment	-50	a Light path quest
-global.evt	900	Strike the Devils	Standing	-50	both paths
-global.evt	910	Strike the Devils	Standing	-50	both paths
-global.evt	912	Soul Jars, for Maximus (QBit 624)	Alignment	+50	Dark path: the Necromancers' task from Maximus; confirmed
-global.evt	914	Clanker's Laboratory (QBit 625)	Alignment	+50	Dark path quest (QBit 625); confirmed
-global.evt	902	Vampires (QBit 628)	Alignment	-50	Light path quest (QBit 628); confirmed
-global.evt	904	Soul Jars, for Sir Caneghem (QBit 629)	Alignment	-50	Light path: the Wizards' task from Sir Caneghem; confirmed
-global.evt	916	Robert the Wise (QBit 630)	Alignment	+50	Dark path: Tolberti's task, killing Robert the Wise; confirmed
-global.evt	906	Tolberti (QBit 631)	Alignment	-50	Light path quest (QBit 631); confirmed
-global.evt	930	Quest	Standing	-20	
-global.evt	932	Quest	Standing	-20	
-global.evt	934	Quest	Standing	-20	
-global.evt	936	Thrush's Letter	Standing	-20	
-global.evt	940	Quest	Standing	-20	
-global.evt	945	Quest	Standing	-50	
-global.evt	947	Quest	Standing	-50	
-global.evt	949	Quest	Standing	-20	
-global.evt	1064	Quest	Standing	-20	
-global.evt	1213	Quest	Standing	-50	
-global.evt	1215	Quest	Standing	-50	
-global.evt	1217	Quest	Standing	-50	
-global.evt	943	Quest (QBits 695, 702)	Standing	+20	the one MM7 quest that costs repute; check which
-global.evt	1317	Goblinwatch	Standing	-10	
-global.evt	1319	Evil Cults	Standing	-10	
-global.evt	1324	Lord Kilburn	Standing	-40	
-global.evt	1327	Crusaders (promotion)	Standing	-10	
-global.evt	1329	Heroes (promotion)	Standing	-20	
-global.evt	1346	The Prince of Thieves	Standing	-40	
-global.evt	1349	Priests (promotion)	Standing	-10	
-global.evt	1351	High Priests (promotion)	Standing	-20	
-global.evt	1365	Council Quest	Standing	-40	
-global.evt	1371	Wizards (promotion)	Standing	-10	
-global.evt	1373	Master Wizards (promotion)	Standing	-20	
-global.evt	1375	Council Quest	Standing	-40	
-global.evt	1382	Cavaliers (promotion)	Standing	-10	
-global.evt	1384	Champions (promotion)	Standing	-20	
-global.evt	1402	Winter	Standing	-40	
-global.evt	1405	Warrior Mages (promotion)	Standing	-10	
-global.evt	1413	Master Archers (promotion)	Standing	-20	
-global.evt	1436	Quest	Standing	-20	
-global.evt	1604	Quest	Standing	-20	
-global.evt	1606	Quest	Standing	-10	
-global.evt	1617	Quest	Standing	-10	
-global.evt	1624	Quest	Standing	-10	
-global.evt	1629	Quest	Standing	-10	
-global.evt	1636	Quest	Standing	-20	
-global.evt	1639	Shadow Guild	Standing	-10	
-global.evt	1648	Quest	Standing	-20	
-global.evt	1669	Quest	Standing	-20	
-global.evt	1678	Ceremony of the Sun (QBit 1197)	Standing	-10	
-global.evt	1679	Ceremony of the Moon (QBit 1198)	Standing	-20	
-global.evt	1693	Admission to the Oracle	Standing	-40	
-global.evt	1343	Release Archibald	Alignment	+100	freeing the necromancer king: a Dark choice
-global.evt	1393	Money	Standing	+40	check what it is
-global.evt	1610	Quest	Standing	+40	check what it is
-global.evt	1427	Bones (four branches)	Standing	+10	check what it is
-Maps/6t7.lua	—	Almighty Head of Baa	Alignment	-50	the Baa cult is Enroth's dark side; check the sign
-Maps/cd2.lua	—	Sarcophagi (three)	Standing	+10 each	grave robbing
-Maps/cd3.lua	—	Curator of Kriegspire	Alignment	+50	a dark map; check the sign
-Maps/outc2.lua	—	(event 51)	Standing	-10	check what it is
-Maps/7out13.lua	—	(event)	Standing	-50	check what it is
+# Source	Event	Deed	Giver	Track	Amount	Note
+global.evt	785	Missing Contestants	Lord Markham	Standing	-20	
+global.evt	800	Assassin (promotion, Dark)	Seknit Undershadow	Alignment	+100	today most Dark promotions still give good repute
+global.evt	802	Crusader (promotion, first step)	Sir Charles Quixote	Standing	-20	before the path: renown, not a side
+global.evt	804	Hero (promotion, Light)	Sir Charles Quixote	Alignment	-100	
+global.evt	807	Villain (promotion, Dark)	William Setag	Alignment	+100	today most Dark promotions still give good repute
+global.evt	812	Master (promotion, Light)	Bartholomew Hume	Alignment	-100	
+global.evt	814	Ninja (promotion, Dark)	Stephan Sand	Alignment	+100	today most Dark promotions still give good repute
+global.evt	816	Master Archer (promotion, Light)	Lawrence Mark	Alignment	-100	
+global.evt	818	Warrior Mage (promotion, first step)	Steagal Snick	Standing	-20	before the path: renown, not a side
+global.evt	820	Sniper (promotion, Dark)	Steagal Snick	Alignment	+100	today most Dark promotions still give good repute
+global.evt	822	Champion (promotion, Light)	Leda Rowan	Alignment	-100	
+global.evt	824	Cavalier (promotion, first step)	Frederick Org	Standing	-20	before the path: renown, not a side
+global.evt	826	Black Knight (promotion, Dark)	Frederick Org	Alignment	+100	today most Dark promotions still give good repute
+global.evt	828	Ranger Lord (promotion, Light)	Lysander Sweet	Alignment	-100	
+global.evt	832	Bounty Hunter (promotion, Dark)	Ebednezer Sower	Alignment	+100	today most Dark promotions still give good repute
+global.evt	837	Priest of Light (promotion, Light)	Rebecca Devine	Alignment	-100	
+global.evt	839	Priest (promotion, first step)	Daedalus Falk	Standing	-20	before the path: renown, not a side
+global.evt	841	Priest of Dark (promotion, Dark)	Daedalus Falk	Alignment	+100	today most Dark promotions still give good repute
+global.evt	847	Lich (promotion, Dark)	Halfgild Wynac	Alignment	+100	today most Dark promotions still give good repute
+global.evt	849	Great Druid (promotion, first step)	Anthony Green	Standing	-20	before the path: renown, not a side
+global.evt	851	Arch Druid (promotion, Light)	Anthony Green	Alignment	-100	
+global.evt	853	Warlock (promotion, Dark)	Tor Anwyn	Alignment	+100	today most Dark promotions still give good repute
+global.evt	858	Rescue Dwarves	Hothfarr IX (the Dwarf King)	Standing	-30	
+global.evt	875	Prisoner of War (two outcomes)	Queen Catherine	Standing	-30 / +30	which side of the Harmondale war gets him; check
+global.evt	882	Riverstride plans (two outcomes)	the Elf King	Standing	-30 / +30	as above; check
+global.evt	878	Riverstride plans	Queen Catherine	Standing	-30	
+global.evt	880	Artifact	Queen Catherine	Standing	-30	
+global.evt	885	Prison Break	the Elf King	Standing	-30	
+global.evt	887	Artifact	the Elf King	Standing	-30	
+global.evt	898	Temple of the Dark	Resurectra	Alignment	-50	a Light path quest
+global.evt	900	Strike the Devils	Resurectra	Standing	-50	both paths
+global.evt	910	Strike the Devils	Kastore	Standing	-50	both paths
+global.evt	912	Soul Jars, for Maximus (QBit 624)	Maximus	Alignment	+50	Dark path: the Necromancers' task from Maximus; confirmed
+global.evt	914	Clanker's Laboratory (QBit 625)	Dark Shade	Alignment	+50	Dark path quest (QBit 625); confirmed
+global.evt	902	Vampires (QBit 628)	Crag Hack	Alignment	-50	Light path quest (QBit 628); confirmed
+global.evt	904	Soul Jars, for Sir Caneghem (QBit 629)	Sir Caneghem	Alignment	-50	Light path: the Wizards' task from Sir Caneghem; confirmed
+global.evt	916	Robert the Wise (QBit 630)	Tolberti	Alignment	+50	Dark path: Tolberti's task, killing Robert the Wise; confirmed
+global.evt	906	Tolberti (QBit 631)	Robert the Wise	Alignment	-50	Light path quest (QBit 631); confirmed
+global.evt	930	Quest	Tarin Withern	Standing	-20	
+global.evt	932	Quest	Mazim Dusk	Standing	-20	
+global.evt	934	Quest	Davrik Peladium	Standing	-20	
+global.evt	936	Thrush's Letter	Norbert Thrush	Standing	-20	
+global.evt	940	Quest	Johann Kerrid	Standing	-20	
+global.evt	945	Quest	Spark Burnkindle	Standing	-50	
+global.evt	947	Quest	Seth Drakkson	Standing	-50	
+global.evt	949	Quest	Darron Temper	Standing	-20	
+global.evt	1064	Quest	Gary Zimm	Standing	-20	
+global.evt	1213	Quest	Thom Lumbra	Standing	-50	
+global.evt	1215	Quest	Ferdinand Visconti	Standing	-50	
+global.evt	1217	Quest	Gina Barnes	Standing	-50	
+global.evt	943	Quest (QBits 695, 702)	Niles Stantley	Standing	+20	the one MM7 quest that costs repute; check which
+global.evt	1317	Goblinwatch	Janice	Standing	-10	
+global.evt	1319	Evil Cults	Janice (?)	Standing	-10	
+global.evt	1324	Lord Kilburn	Wilbur Humphrey	Standing	-40	
+global.evt	1327	Crusaders (promotion)	Wilbur Humphrey	Standing	-10	
+global.evt	1329	Heroes (promotion)	Wilbur Humphrey	Standing	-20	
+global.evt	1346	The Prince of Thieves	Anthony Stone	Standing	-40	
+global.evt	1349	Priests (promotion)	Anthony Stone	Standing	-10	
+global.evt	1351	High Priests (promotion)	Anthony Stone	Standing	-20	
+global.evt	1365	Council Quest	Albert Newton	Standing	-40	
+global.evt	1371	Wizards (promotion)	Albert Newton	Standing	-10	
+global.evt	1373	Master Wizards (promotion)	Albert Newton	Standing	-20	
+global.evt	1375	Council Quest	Osric Temper	Standing	-40	
+global.evt	1382	Cavaliers (promotion)	Osric Temper	Standing	-10	
+global.evt	1384	Champions (promotion)	Osric Temper	Standing	-20	
+global.evt	1402	Winter	Erik Von Stromgard	Standing	-40	
+global.evt	1405	Warrior Mages (promotion)	Erik Von Stromgard	Standing	-10	
+global.evt	1413	Master Archers (promotion)	Erik Von Stromgard (?)	Standing	-20	
+global.evt	1436	Quest	Terry Ros	Standing	-20	
+global.evt	1604	Quest	Avinril Smythers	Standing	-20	
+global.evt	1606	Quest	Charles D'Sorpigal	Standing	-10	
+global.evt	1617	Quest	Andrew Besper	Standing	-10	
+global.evt	1624	Quest	Eleanor Vanderbilt	Standing	-10	
+global.evt	1629	Quest	Winston Schezar	Standing	-10	
+global.evt	1636	Quest	Zoltan Phelps	Standing	-20	
+global.evt	1639	Shadow Guild	Frank Fairchild	Standing	-10	
+global.evt	1648	Quest	Maria Trepan	Standing	-20	
+global.evt	1669	Quest	Emil Lime	Standing	-20	
+global.evt	1678	Ceremony of the Sun (QBit 1197)	Loretta Fleise	Standing	-10	
+global.evt	1679	Ceremony of the Moon (QBit 1198)	Loretta Fleise	Standing	-20	
+global.evt	1693	Admission to the Oracle	Slicker Silvertongue	Standing	-40	
+global.evt	1343	Release Archibald	Archibald Ironfist	Alignment	+100	freeing the necromancer king: a Dark choice
+global.evt	1393	Money	Loretta Fleise	Standing	+40	check what it is
+global.evt	1610	Quest	Andover Potbello	Standing	+40	check what it is
+global.evt	1427	Bones (four branches)	Lon Miller	Standing	+10	check what it is
+Maps/6t7.lua	—	Almighty Head of Baa	— (map object)	Alignment	-50	the Baa cult is Enroth's dark side; check the sign
+Maps/cd2.lua	—	Sarcophagi (three)	— (map object)	Standing	+10 each	grave robbing
+Maps/cd3.lua	—	Curator of Kriegspire	— (map object)	Alignment	+50	a dark map; check the sign
+Maps/outc2.lua	—	(event 51)	— (map object)	Standing	-10	check what it is
+Maps/7out13.lua	—	(event)	— (map object)	Standing	-50	check what it is
