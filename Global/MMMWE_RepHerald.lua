@@ -64,20 +64,46 @@ local function isTownHall(house)
 end
 
 local function mapHouse()
-	local hall, temple
-	for i, v in Game.HousesExtra do
-		if v.Map == Map.MapStatsIndex then
-			if isTownHall(i) then hall = hall or i
-			elseif Game.Houses[i].Type == const.HouseType.Temple then temple = temple or i end
-		end
-	end
-	return hall or temple
+    local hall, temple
+    local occupancy = {}
+
+    for i, npc in Game.NPC do
+        if i ~= H.Herald and npc.House > 0 then
+            occupancy[npc.House] =
+                (occupancy[npc.House] or 0) + 1
+        end
+    end
+
+    -- Free Haven exception: Viktor's Hall
+    if Map.MapStatsIndex == 144 then
+        if (occupancy[273] or 0) < 5 then
+            return 273
+        end
+        return nil
+    end
+
+    for i, v in Game.HousesExtra do
+        if v.Map == Map.MapStatsIndex
+            and (occupancy[i] or 0) < 6 then
+
+            if isTownHall(i) then
+                hall = hall or i
+            elseif Game.Houses[i].Type == const.HouseType.Temple then
+                temple = temple or i
+            end
+        end
+    end
+
+    return hall or temple
 end
 
 local function placeHerald(house)
-	if not house then return end
-	prepareHerald()
-	if Game.NPC[H.Herald].House ~= house then evt.MoveNPC{H.Herald, house} end
+    if not house then
+        Game.NPC[H.Herald].House = 0
+        return
+    end
+    prepareHerald()
+    if Game.NPC[H.Herald].House ~= house then evt.MoveNPC{H.Herald, house} end
 end
 
 function events.LoadMap()
