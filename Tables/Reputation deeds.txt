@@ -39,7 +39,7 @@ global.evt	904	Soul Jars, for Sir Caneghem (QBit 629)	Sir Caneghem	Alignment	-50
 global.evt	916	Robert the Wise (QBit 630)	Tolberti	Alignment	+50	Dark path: Tolberti's task, killing Robert the Wise; today it gives good repute; confirmed
 global.evt	906	Tolberti (QBit 631)	Robert the Wise	Alignment	-50	Light path quest (QBit 631); confirmed
 global.evt	930	Quest	Tarin Withern	Standing	-20	
-global.evt	932	Haldar's Remains	Mazim Dusk	Alignment	+20	Dark deed: the warlock wants Haldar raised as a lich; confirmed
+global.evt	932	Haldar's Remains	Mazim Dusk	Alignment	+30	Dark deed: the warlock wants Haldar raised as a lich; confirmed
 global.evt	934	Quest	Davrik Peladium	Standing	-20	
 global.evt	936	Thrush's Letter	Norbert Thrush	Standing	-20	
 global.evt	940	Quest	Johann Kerrid	Standing	-20	
@@ -85,7 +85,7 @@ global.evt	1343	Release Archibald	Archibald Ironfist	Alignment	+100	freeing the 
 global.evt	1393	Money	Loretta Fleise	Standing	+40	check what it is
 global.evt	1610	Quest	Andover Potbello	Standing	+40	check what it is
 global.evt	1427	Bones (four branches)	Lon Miller	Standing	+10	check what it is
-Maps/6t7.lua	—	Almighty Head of Baa	— (map object)	Alignment	+50	the Baa cult is Enroth's dark side; check the sign
+Maps/6t7.lua	—	Almighty Head of Baa	— (map object)	Alignment	+50	the Baa cult is Enroth's dark side; sign confirmed
 Maps/cd2.lua	—	Sarcophagi (three)	— (map object)	Standing	+10 each	grave robbing
 Maps/cd3.lua	—	Curator of Kriegspire	— (map object)	Alignment	+50	a dark map; check the sign
 Maps/outc2.lua	—	(event 51)	— (map object)	Standing	-10	check what it is
