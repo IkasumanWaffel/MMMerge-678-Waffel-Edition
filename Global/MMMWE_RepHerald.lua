@@ -75,8 +75,58 @@ local function peopleIn(house)
 	return n
 end
 
+---------------------------------------------------------------------------
+-- (30.11.26) Free Haven: the High Council is full and the temple lies in ruins until the
+-- party rebuilds it (MM6's priest promotion: QBit 1130 rebuilt, 1129 the quest still open,
+-- 1131 the chalice quest after it; Maps/outc2.lua). Till then the herald lives in the house
+-- shaped like a guild by the water that has no door of its own (model "magic richW_1"):
+-- its door gets event FH.Event and leads into house FH.House (a spare "Placeholder" row of
+-- 2DEvents.txt, named and pictured here). Then he moves to Temple Stone.
+local FH = {Map = "outc2.odm", House = 743, Event = 400, Model = "magic richW_1", Facet = 56,
+	DoorTexture = "gbdor", Picture = 439, Temple = 326}
+H.FreeHaven = FH
+
+local function freeHavenTempleOpen()
+	local Q = Party.QBits
+	return Q[1131] or (Q[1130] and not Q[1129]) or false
+end
+
+local function freeHavenDoor(on)
+	for _, m in Map.Models do
+		if m.Name == FH.Model then
+			local door = m.Facets[FH.Facet]
+			if not door or (door.BitmapId >= 0 and Game.BitmapsLod.Bitmaps[door.BitmapId].Name:lower() ~= FH.DoorTexture) then
+				door = nil
+				for _, f in m.Facets do
+					if f.BitmapId >= 0 and Game.BitmapsLod.Bitmaps[f.BitmapId].Name:lower() == FH.DoorTexture then door = f break end
+				end
+			end
+			if door then
+				door.Event = on and FH.Event or 0
+				if on then door.Bits = bit.bor(door.Bits, 0x02000000) end   -- triggered by a click
+			end
+			return
+		end
+	end
+end
+
+local function freeHavenHouse()
+	if freeHavenTempleOpen() then
+		freeHavenDoor(false)
+		return peopleIn(FH.Temple) < H.MaxInHouse and FH.Temple or nil
+	end
+	local h = Game.Houses[FH.House]
+	h.Name = Tx"Herald's House"
+	h.Picture = FH.Picture
+	evt.house[FH.Event] = FH.House
+	evt.map[FH.Event] = function() evt.EnterHouse{FH.House} end
+	freeHavenDoor(true)
+	return FH.House
+end
+
 -- the town halls first, then the temples; the first with room
 local function mapHouse()
+	if (Map.Name or ""):lower() == FH.Map then return freeHavenHouse() end
 	local halls, temples = {}, {}
 	for i, v in Game.HousesExtra do
 		if v.Map == Map.MapStatsIndex then
