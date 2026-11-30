@@ -118,22 +118,27 @@ local function resDrainAmount(r)
 	return r
 end
 
--- physical resistance (0..1) of pl at armor class ac (MMMWE_Main.lua formula)
+-- physical resistance (0..1) of pl at armor class ac: Might and the armor step against a hit
+-- equal to the armor's HR (01.12.26: K / (K + AC), MF.ArmorStep in MMMWE_ArmorEffects.lua;
+-- corrosion takes AC as a whole, like the stats screen sees it)
+local function armorK()
+	return MF.PhysArmorSettings and MF.PhysArmorSettings.K or 200
+end
 local function physRes(pl, ac)
-	local dur = MF.CalcTotalArmorDurability and MF.CalcTotalArmorDurability(pl) or 0
-	local hr = dur / (MF.HR_DIVISOR or 5)
 	local strengthDR = 1 - Game.GetStatisticEffect(pl:GetMight()) * 0.01
-	return 1 - strengthDR * (205 - hr) / (210 - hr + ac), strengthDR, hr
+	local k = armorK()
+	return 1 - strengthDR * k / math.max(k + ac, 1), strengthDR
 end
 
 -- total corrosion for n corrosions: the AC at which phys res is (1 - AC_STEP*n) of the
 -- uncorroded value
 local function corrosionFor(pl, acClean, n)
-	local base, strengthDR, hr = physRes(pl, acClean)
+	local base, strengthDR = physRes(pl, acClean)
 	local target = base * (1 - AC_STEP * n)
 	if target <= 0 then return acClean end
-	-- 1 - s * (205 - hr) / (210 - hr + ac) = target  ->  ac = s * (205 - hr) / (1 - target) - 210 + hr
-	local ac = strengthDR * (205 - hr) / (1 - target) - 210 + hr
+	-- 1 - s * K / (K + ac) = target  ->  ac = s * K / (1 - target) - K
+	local k = armorK()
+	local ac = strengthDR * k / (1 - target) - k
 	return math.max(0, math.min(acClean, math.floor(acClean - ac + 0.5)))
 end
 
@@ -159,8 +164,8 @@ local function applyDrain(pl, what)
 	elseif what == "ArmorClass" then
 		local acClean = pl:GetArmorClass() + cur
 		amount = corrosionFor(pl, acClean, count + 1)
-		-- (25.11.26) the formula gives nothing where it doesn't hold (armor so durable that its
-		-- hit resistance passes 205, a party with no AC): then 5% of the clean AC a corrosion
+		-- (25.11.26) the formula gives nothing where it doesn't hold (a party with no AC): then
+		-- 5% of the clean AC a corrosion
 		if amount <= cur and acClean > cur then
 			amount = math.min(acClean, cur + math.max(1, math.ceil(acClean * AC_STEP)))
 		end

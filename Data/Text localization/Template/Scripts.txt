@@ -116,7 +116,7 @@ You lose the bet of %d gold
 %s's chain mail turns the blow aside	
 
 # General/MMMWE_ArmorEffects.lua:136
-dodge %+.1f%%, recovery %+d, shrug off %.1f%%, plate reduction %.1f	
+dodge %+.1f%%, recovery %+d, shrug off %.1f%%, plate HR x%.1f	
 
 # General/MMMWE_ArtifactRestrictions.lua:44, General/MMMWE_Resources.lua:458
 Archer	

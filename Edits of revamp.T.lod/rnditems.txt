@@ -4,87 +4,87 @@ Item #	Pic File	1	2	3	4	5	6
 								
 1	item001	8	2	0	0	0	0	Longsword
 2	item002	0	10	5	2	0	0	Trollish War Sword
-3	item003	0	0	5	7	3	0	Dark Elven Longsword
-4	item004	0	0	0	5	7	3	Templar's Sword
-5	item005	0	0	0	0	10	6	Champion's Sword
+3	item003	0	0	5	7	3	2	Dark Elven Longsword
+4	item004	0	0	0	0	7	3	Templar's Sword
+5	item005	0	0	0	0	0	6	Champion's Sword
 6	item006	8	2	0	0	0	0	Two-Handed Sword
-7	item007	0	5	7	3	0	0	Dark Elven Bastard Sword
-8	item008	0	0	5	7	3	0	Minotaur Battlesword
-9	item009	0	0	0	0	10	10	Dragonning Blade
-10	item010	0	0	0	0	0	5	Headsman's Reaver
+7	item007	0	5	7	3	2	0	Dark Elven Bastard Sword
+8	item008	0	0	5	7	3	2	Minotaur Battlesword
+9	item009	0	0	0	0	0	10	Dragonning Blade
+10	item010	0	0	0	0	0	3	Headsman's Reaver
 11	item011	8	2	0	0	0	0	Iron Broadsword
 12	item012	0	10	5	2	0	0	Trollish Claymore
-13	item013	0	0	5	7	3	0	Lizardman Broadsword
-14	item014	0	0	0	10	5	0	Knightly Broadsword
-15	item015	0	0	0	0	0	5	Archangel Broadsword
+13	item013	0	0	5	7	3	2	Lizardman Broadsword
+14	item014	0	0	0	0	5	0	Knightly Broadsword
+15	item015	0	0	0	0	0	3	Archangel Broadsword
 16	item016	8	2	0	0	0	0	Rusty Cutlass
 17	item017	0	10	5	2	0	0	Goblin Scimitar
-18	item018	0	0	5	7	3	0	Regnan Cutlass
-19	item019	0	0	0	10	5	0	Regnan Falchion
-20	item020	0	0	0	0	10	10	Captain's Cutlass
+18	item018	0	0	5	7	3	2	Regnan Cutlass
+19	item019	0	0	0	0	5	0	Regnan Falchion
+20	item020	0	0	0	0	0	10	Captain's Cutlass
 21	item021	5	5	2	0	0	0	Crude Dagger
-22	item022	0	5	7	3	0	0	Crystal Dagger
-23	item023	0	0	10	5	2	0	Merchantman's Dagger
-24	item024	0	0	2	8	4	0	Master's Dagger
-25	item025	0	0	0	0	0	5	Fanged Blade
+22	item022	0	5	7	3	2	0	Crystal Dagger
+23	item023	0	0	10	5	2	2	Merchantman's Dagger
+24	item024	0	0	2	8	4	2	Master's Dagger
+25	item025	0	0	0	0	0	3	Fanged Blade
 26	item026	5	5	2	0	0	0	Long Dagger
 27	item027	0	10	5	2	0	0	Alvarian Poignard
-28	item028	0	0	5	7	3	0	Regnan Fighting Knife
-29	item030	0	0	0	10	5	0	Twilight Kris
-30	item029	0	0	0	0	6	10	Dueling Long Dagger
+28	item028	0	0	5	7	3	2	Regnan Fighting Knife
+29	item030	0	0	0	0	5	0	Twilight Kris
+30	item029	0	0	0	0	0	10	Dueling Long Dagger
 31	item031	8	2	0	0	0	0	Stone Axe
-32	item032	0	10	5	2	0	0	Battle Hatchet
-33	item033	0	0	10	5	2	0	Battleaxe
-34	item034	0	0	0	10	5	2	Dwarven Battleaxe
-35	item035	0	0	0	2	6	7	Minotaur Battleaxe
+32	item032	0	10	5	2	2	0	Battle Hatchet
+33	item033	0	0	10	5	2	2	Battleaxe
+34	item034	0	0	0	0	5	2	Dwarven Battleaxe
+35	item035	0	0	0	0	6	7	Minotaur Battleaxe
 36	item036	8	2	0	0	0	0	Two-Handed Axe
 37	item038	0	10	5	2	0	0	Footman's Axe
-38	item037	0	0	5	7	3	0	Minotaur War Axe
-39	item039	0	0	0	5	7	5	Elite Minotaur Axe
-40	item040	0	0	0	0	0	5	Minotaur Herdsman Axe
+38	item037	0	0	5	7	3	2	Minotaur War Axe
+39	item039	0	0	0	0	7	5	Elite Minotaur Axe
+40	item040	0	0	0	0	0	3	Minotaur Herdsman Axe
 41	item041	8	2	0	0	0	0	Ogre Fighting Stick
-42	item042	0	5	7	3	0	0	Steel Spear
-43	item043	0	0	5	7	3	0	Elven Long Spear
-44	item044	0	0	0	5	7	3	War Spear
-45	item045	0	0	0	2	6	7	Dragon Harpoon
+42	item042	0	5	7	3	2	0	Steel Spear
+43	item043	0	0	5	7	3	2	Elven Long Spear
+44	item044	0	0	0	0	7	3	War Spear
+45	item045	0	0	0	0	6	7	Dragon Harpoon
 46	item046	8	2	0	0	0	0	Improvised Voulge
 47	item048	0	10	5	2	0	0	Halberd
-48	item047	0	0	5	7	3	0	Beaked Halberd
-49	item049	0	0	0	5	7	5	Minotaur Campaign Pole-axe
-50	item050	0	0	0	0	0	5	Labyrinth Grapple
+48	item047	0	0	5	7	3	2	Beaked Halberd
+49	item049	0	0	0	0	7	5	Minotaur Campaign Pole-axe
+50	item050	0	0	0	0	0	3	Labyrinth Grapple
 51	item051	5	5	2	0	0	0	Hayfork
 52	item052	0	10	5	2	0	0	Infantry Fork
-53	item053	0	0	10	5	2	0	Lizardman Trident
-54	item054	0	0	0	10	5	0	Regnan Trident
-55	item055	0	0	0	0	0	5	Triton Trident
+53	item053	0	0	10	5	2	2	Lizardman Trident
+54	item054	0	0	0	0	5	0	Regnan Trident
+55	item055	0	0	0	0	0	3	Triton Trident
 56	item056	5	5	2	0	0	0	Hunting Bow
-57	item057	0	5	7	3	0	0	Recurve Bow
-58	item058	0	0	10	5	2	0	Snakewood Bow
-59	item059	0	0	0	5	7	3	Elven Warbow
-60	item060	0	0	0	2	6	7	Devilbone Bow
+57	item057	0	5	7	3	2	0	Recurve Bow
+58	item058	0	0	10	5	2	2	Snakewood Bow
+59	item059	0	0	0	0	7	3	Elven Warbow
+60	item060	0	0	0	0	6	7	Devilbone Bow
 61	item061	2	7	3	0	0	0	Light Crossbow
-62	item062	0	10	5	2	0	0	Blood Drop Crossbow
-63	item063	0	0	5	7	3	0	Hunting Crossbow
-64	item064	0	0	0	5	7	5	Caravaner's Crossbow
-65	item065	0	0	0	0	0	5	Regnan Crossbow
+62	item062	0	10	5	2	2	0	Blood Drop Crossbow
+63	item063	0	0	5	7	3	2	Hunting Crossbow
+64	item064	0	0	0	0	7	5	Caravaner's Crossbow
+65	item065	0	0	0	0	0	3	Regnan Crossbow
 66	item066	3	7	3	0	0	0	Mace
-67	item067	0	5	7	3	0	0	Flail
-68	item068	0	0	5	7	3	0	Temple Mace
-69	item069	0	0	0	5	7	3	Reverend Sceptre
-70	item070	0	0	0	0	10	6	Trollish War Mace
+67	item067	0	5	7	3	2	0	Flail
+68	item068	0	0	5	7	3	2	Temple Mace
+69	item069	0	0	0	0	7	3	Reverend Sceptre
+70	item070	0	0	0	0	0	6	Trollish War Mace
 71	item071	2	7	3	0	0	0	Sledgehammer
-72	item072	0	0	10	5	2	0	Field Hammer
-73	item073	0	0	5	7	3	0	Warhammer
-74	item074	0	0	0	5	7	5	Sun Hammer
-75	item075	0	0	0	0	0	5	Trollish Maul
+72	item072	0	0	10	5	2	2	Field Hammer
+73	item073	0	0	5	7	3	2	Warhammer
+74	item074	0	0	0	0	7	5	Sun Hammer
+75	item075	0	0	0	0	0	3	Trollish Maul
 76	item076	8	3	2	0	0	0	Club
-77	item077	3	2	3	3	0	0	Thornbark Club
-78	item078	0	0	5	5	10	0	Overlord's Club
+77	item077	3	2	3	3	2	0	Thornbark Club
+78	item078	0	0	0	3	7	0	Overlord's Club
 79	item079	2	7	3	0	0	0	Journey Staff
 80	item080	0	10	5	2	0	0	Orb Staff
-81	item081	0	0	5	7	3	0	Priestly Staff
-82	item082	0	0	0	10	5	0	Serpent Staff
-83	item083	0	0	0	0	0	5	Bone Staff
+81	item081	0	0	5	7	3	2	Priestly Staff
+82	item082	0	0	0	0	5	0	Serpent Staff
+83	item083	0	0	0	0	0	3	Bone Staff
 84	item084	20	32	0	0	0	0	Leather Jerkin
 85	item085	0	25	35	25	0	0	Hardened Leather Vest
 86	item086	0	0	28	25	20	0	Caravaner's Leather
@@ -548,9 +548,9 @@ Item #	Pic File	1	2	3	4	5	6
 544	Placeholder	0	0	0	0	0	0	artifact 544
 545	mournbringer	0	0	0	0	0	1	Mournbringer
 546	ironwh	8	2	0	0	0	0	Iron Warhammer
-547	dwrunwh2	0	5	7	3	0	0	Dwarven Runic Warhammer
-548	paladinwh	0	0	5	7	3	0	Paladin Warhammer
-549	mithrilwh	0	0	0	0	10	10	Mithril Warhammer
+547	dwrunwh2	0	5	7	3	2	0	Dwarven Runic Warhammer
+548	paladinwh	0	0	0	7	3	0	Paladin Warhammer
+549	mithrilwh	0	0	0	0	0	7	Mithril Warhammer
 550	runeblade	0	0	0	0	0	1	Runeblade
 551	Placeholder	0	0	0	0	0	0	artifact 551
 552	Placeholder	0	0	0	0	0	0	artifact 552
@@ -806,67 +806,67 @@ Item #	Pic File	1	2	3	4	5	6
 802	item325	0	0	0	0	0	0	Ball of Dunduck
 803	7item001	5	5	2	0	0	0	Crude Longsword
 804	7item002	2	8	4	2	0	0	Elven Saber
-805	7item003	0	2	8	4	0	0	Keen Longsword
-806	7item004	0	0	2	8	4	0	Graceful Sword
-807	7item005	0	0	0	2	6	7	Duelist Blade
+805	7item003	0	2	8	4	2	0	Keen Longsword
+806	7item004	0	0	2	8	4	2	Graceful Sword
+807	7item005	0	0	0	0	6	7	Duelist Blade
 808	7item006	5	5	2	0	0	0	Two-Handed Sword
 809	7item007	0	10	5	2	0	0	Great Sword
-810	7item008	0	0	0	10	5	0	Heroic Sword
+810	7item008	0	0	0	0	5	0	Heroic Sword
 811	7item009	5	5	2	0	0	0	Broadsword
-812	7item010	0	5	7	3	0	0	Steel Broadsword
-813	7item011	0	0	0	0	10	10	Champion Sword
+812	7item010	0	5	7	3	2	0	Steel Broadsword
+813	7item011	0	0	0	0	0	10	Champion Sword
 814	7item012	5	5	2	0	0	0	Cutlass
-815	7item013	0	5	7	3	0	0	Goblin Cutlass
-816	7item014	0	0	0	5	7	5	Regnan Cutlass
+815	7item013	0	5	7	3	2	0	Goblin Cutlass
+816	7item014	0	0	0	0	7	5	Regnan Cutlass
 817	7item015	8	2	0	0	0	0	Dagger
 818	7item016	2	8	4	0	0	0	Dwarven Dagger
-819	7item017	0	2	8	4	0	0	Sharktooth Dagger
-820	7item018	0	0	0	10	5	2	Assassin's Dagger
-821	7item019	0	0	0	0	10	6	Mage Dagger
+819	7item017	0	2	8	4	2	0	Sharktooth Dagger
+820	7item018	0	0	0	0	5	2	Assassin's Dagger
+821	7item019	0	0	0	0	0	6	Mage Dagger
 822	7item020	8	2	0	0	0	0	Long Dagger
-823	7item021	0	5	7	3	0	0	Erathian Long Dagger
-824	7item022	0	0	0	5	7	5	Exquisite Long Dagger
+823	7item021	0	5	7	3	2	0	Erathian Long Dagger
+824	7item022	0	0	0	0	7	5	Exquisite Long Dagger
 825	7item023	5	5	2	0	0	0	Crude Axe
 826	7item024	2	8	4	0	0	0	Battle Axe
-827	7item025	0	2	8	4	0	0	Dwarven Axe
-828	7item026	0	0	0	5	7	3	Steel Axe
-829	7item027	0	0	0	0	0	5	Minotaur Axe
+827	7item025	0	2	8	4	2	0	Dwarven Axe
+828	7item026	0	0	0	0	7	3	Steel Axe
+829	7item027	0	0	0	0	0	3	Minotaur Axe
 830	7item028	5	5	2	0	0	0	Poleaxe
-831	7item029	0	5	7	3	0	0	Warrior's Poleaxe
-832	7item030	0	0	0	0	10	10	Headsman's Poleaxe
+831	7item029	0	5	7	3	2	0	Warrior's Poleaxe
+832	7item030	0	0	0	0	0	10	Headsman's Poleaxe
 833	7item031	5	5	2	0	0	0	Crude Spear
 834	7item032	2	8	4	0	0	0	Soldier's spear
-835	7item033	0	0	10	5	2	0	Elven Spear
-836	7item034	0	0	0	10	5	2	Cruel Spear
-837	7item035	0	0	0	0	0	5	Sublime Spear
+835	7item033	0	0	10	5	2	2	Elven Spear
+836	7item034	0	0	0	0	5	2	Cruel Spear
+837	7item035	0	0	0	0	0	3	Sublime Spear
 838	7item036	5	5	2	0	0	0	Halberd
-839	7item038	0	5	7	3	0	0	Weighted Halberd
-840	7item037	0	0	0	0	10	10	Mighty Halberd
+839	7item038	0	5	7	3	2	0	Weighted Halberd
+840	7item037	0	0	0	0	0	10	Mighty Halberd
 841	7item039	8	2	0	0	0	0	Trident
-842	7item040	0	5	7	3	0	0	Barbed Trident
-843	7item041	0	0	0	0	10	10	War Trident
+842	7item040	0	5	7	3	2	0	Barbed Trident
+843	7item041	0	0	0	0	0	10	War Trident
 844	7item042	8	2	0	0	0	0	Crude Bow
 845	7item043	2	8	4	0	0	0	Longbow
-846	7item044	0	2	8	4	0	0	Elven Longbow
-847	7item045	0	0	0	10	5	2	Composite Bow
-848	7item046	0	0	0	0	10	6	Griffin Bow
+846	7item044	0	2	8	4	2	0	Elven Longbow
+847	7item045	0	0	0	0	5	2	Composite Bow
+848	7item046	0	0	0	0	0	6	Griffin Bow
 849	7item047	8	2	0	0	0	0	Crossbow
 850	7item048	0	10	5	2	0	0	Heavy Crossbow
-851	7item049	0	0	0	0	10	10	Ideal Crossbow
+851	7item049	0	0	0	0	0	10	Ideal Crossbow
 852	7item050	8	2	0	0	0	0	Mace
 853	7item051	0	10	5	2	0	0	Spiked Mace
-854	7item052	0	2	8	4	0	0	Zealot Mace
-855	7item053	0	0	2	8	4	0	Dwarven Morningstar
-856	7item054	0	0	0	0	0	5	Supreme Flail
+854	7item052	0	2	8	4	2	0	Zealot Mace
+855	7item053	0	0	2	8	4	2	Dwarven Morningstar
+856	7item054	0	0	0	0	0	3	Supreme Flail
 857	7item055	8	2	0	0	0	0	Hammer
 858	7item056	0	10	5	2	0	0	War Hammer
-859	7item057	0	0	0	10	5	0	Dwarven Hammer
+859	7item057	0	0	0	0	5	0	Dwarven Hammer
 860	7item058	15	8	0	0	0	0	Club
-861	7item059	7	2	2	2	0	0	Spiked Club
-862	7item060	0	3	4	4	12	0	Steel club
+861	7item059	7	2	2	2	2	0	Spiked Club
+862	7item060	0	0	4	4	12	0	Steel club
 863	7item061	8	2	0	0	0	0	Staff
-864	7item062	0	0	10	5	2	0	Iron Core Staff
-865	7item063	0	0	0	5	7	5	Wizard Staff
+864	7item062	0	0	10	5	2	2	Iron Core Staff
+865	7item063	0	0	0	0	7	5	Wizard Staff
 866	7item064	0	0	0	0	0	0	Blaster
 867	7item065	0	0	0	0	0	0	Blaster Rifle
 868	7item066	28	25	0	0	0	0	Crude Leather Armor
@@ -1606,67 +1606,67 @@ Item #	Pic File	1	2	3	4	5	6
 1602	Placeholder	0	0	0	0	0	0	
 1603	lsword1	3	7	3	0	0	0	Longsword
 1604	lsword2	0	5	7	3	0	0	Warrior Sword
-1605	lsword3	0	0	10	5	2	0	Crusader Sword
-1606	lsword4	0	0	0	10	5	2	Champion Sword
-1607	lsword5	0	0	0	0	0	5	Lionheart Sword
+1605	lsword3	0	0	10	5	2	2	Crusader Sword
+1606	lsword4	0	0	0	0	5	2	Champion Sword
+1607	lsword5	0	0	0	0	0	3	Lionheart Sword
 1608	2hsword1	2	7	3	0	0	0	Two-Handed Sword
-1609	2hsword2	0	0	10	5	2	0	Great Sword
-1610	2hsword3	0	0	0	5	7	5	Heroic Sword
+1609	2hsword2	0	0	10	5	2	2	Great Sword
+1610	2hsword3	0	0	0	0	7	5	Heroic Sword
 1611	brsword1	2	7	3	0	0	0	Broadsword
-1612	brsword2	0	0	10	5	2	0	Steel Broadsword
-1613	brsword3	0	0	0	5	7	5	Mighty Broadsword
+1612	brsword2	0	0	10	5	2	2	Steel Broadsword
+1613	brsword3	0	0	0	0	7	5	Mighty Broadsword
 1614	cutlass1	2	7	3	0	0	0	Cutlass
-1615	cutlass2	0	0	10	5	2	0	Pirate Cutlass
-1616	cutlass3	0	0	0	0	0	5	Master Cutlass
+1615	cutlass2	0	0	10	5	2	2	Pirate Cutlass
+1616	cutlass3	0	0	0	0	0	3	Master Cutlass
 1617	dagger1	3	7	3	0	0	0	Dagger
 1618	dagger2	0	10	5	2	0	0	Blood Dagger
-1619	dagger3	0	0	5	7	3	0	Shadow Dagger
-1620	dagger4	0	0	0	5	7	3	Mage Dagger
-1621	dagger5	0	0	0	2	6	7	Jeweled Dagger
+1619	dagger3	0	0	5	7	3	2	Shadow Dagger
+1620	dagger4	0	0	0	0	7	3	Mage Dagger
+1621	dagger5	0	0	0	0	6	7	Jeweled Dagger
 1622	ldagger1	2	7	3	0	0	0	Long Dagger
-1623	ldagger2	0	0	10	5	2	0	Piercing Dagger
-1624	ldagger3	0	0	0	0	0	5	Divine Dagger
+1623	ldagger2	0	0	10	5	2	2	Piercing Dagger
+1624	ldagger3	0	0	0	0	0	3	Divine Dagger
 1625	axe1	3	7	3	0	0	0	Hand Axe
 1626	axe2	0	5	7	3	0	0	Battle Axe
-1627	axe3	0	0	5	7	3	0	War Axe
-1628	axe4	0	0	2	8	4	0	Dwarven Axe
-1629	axe5	0	0	0	0	10	6	Supreme Axe
+1627	axe3	0	0	5	7	3	2	War Axe
+1628	axe4	0	0	2	8	4	2	Dwarven Axe
+1629	axe5	0	0	0	0	0	6	Supreme Axe
 1630	2haxe1	2	7	3	0	0	0	Poleax
-1631	2haxe2	0	0	10	5	2	0	Heavy Poleax
-1632	2haxe3	0	0	0	10	5	0	Grand Poleax
+1631	2haxe2	0	0	10	5	2	2	Heavy Poleax
+1632	2haxe3	0	0	0	0	5	0	Grand Poleax
 1633	spear1	3	7	3	0	0	0	Spear
 1634	spear2	0	10	5	2	0	0	Stout Spear
-1635	spear3	0	2	8	4	0	0	Serpent Spear
-1636	spear4	0	0	2	8	4	0	Savage Spear
-1637	spear5	0	0	0	0	10	6	Sacred Spear
+1635	spear3	0	2	8	4	2	0	Serpent Spear
+1636	spear4	0	0	2	8	4	2	Savage Spear
+1637	spear5	0	0	0	0	0	6	Sacred Spear
 1638	halberd1	2	7	3	0	0	0	Halberd
-1639	halberd3	0	5	7	3	0	0	Massive Halberd
-1640	halberd2	0	0	0	10	5	0	Elite Halberd
+1639	halberd3	0	5	7	3	2	0	Massive Halberd
+1640	halberd2	0	0	0	0	5	0	Elite Halberd
 1641	trident1	2	7	3	0	0	0	Trident
-1642	trident2	0	0	5	7	3	0	Ornate Trident
-1643	trident3	0	0	0	5	7	5	Titanic Trident
+1642	trident2	0	0	5	7	3	2	Ornate Trident
+1643	trident3	0	0	0	0	7	5	Titanic Trident
 1644	bow1	3	7	3	0	0	0	Longbow
 1645	bow2	0	10	5	2	0	0	Elven Bow
-1646	bow3	0	0	5	7	3	0	Precision Bow
-1647	bow4	0	0	2	8	4	0	Magic Bow
-1648	bow5	0	0	0	0	0	5	Stellar Bow
+1646	bow3	0	0	5	7	3	2	Precision Bow
+1647	bow4	0	0	2	8	4	2	Magic Bow
+1648	bow5	0	0	0	0	0	3	Stellar Bow
 1649	crsbow1	5	5	2	0	0	0	Crossbow
-1650	crsbow2	0	5	7	3	0	0	Accurate Crossbow
-1651	crsbow3	0	0	0	10	5	0	True Crossbow
+1650	crsbow2	0	5	7	3	2	0	Accurate Crossbow
+1651	crsbow3	0	0	0	0	5	0	True Crossbow
 1652	mace1	5	5	2	0	0	0	Mace
 1653	mace2	2	8	4	0	0	0	Wicked Mace
-1654	mace3	0	0	10	5	2	0	Thunder Mace
-1655	mace4	0	0	5	8	3	0	Wonder Mace
-1656	mace5	0	0	0	2	6	7	Death Mace
+1654	mace3	0	0	10	5	2	2	Thunder Mace
+1655	mace4	0	0	0	8	3	0	Wonder Mace
+1656	mace5	0	0	0	0	6	7	Death Mace
 1657	hammer1	5	5	2	0	0	0	Hammer
-1658	hammer2	0	5	7	3	0	0	Dark Hammer
-1659	hammer3	0	0	0	0	10	10	Holy Hammer
+1658	hammer2	0	5	7	3	2	0	Dark Hammer
+1659	hammer3	0	0	0	0	0	10	Holy Hammer
 1660	club1	10	5	2	0	0	0	Club
-1661	club2	5	0	2	2	0	0	Spiked Club
-1662	club3	0	5	5	5	10	0	Killer Club
+1661	club2	5	0	2	2	2	0	Spiked Club
+1662	club3	0	0	5	5	10	0	Killer Club
 1663	staff1	5	5	2	0	0	0	Staff
-1664	staff2	0	5	7	3	0	0	Emerald Staff
-1665	staff3	0	0	0	0	10	10	Power Staff
+1664	staff2	0	5	7	3	2	0	Emerald Staff
+1665	staff3	0	0	0	0	0	10	Power Staff
 1666	raygun1	0	0	0	0	0	0	Blaster
 1667	raygun2	0	0	0	0	0	0	Blaster Rifle
 1668	6leather1	25	35	0	0	0	0	Leather Armor

@@ -177,6 +177,30 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 		end
 	end
 
+	-- Bonus rules by skill:
+	-- lowC/highC — S*Rating coeffs for low/high mastery
+	-- mC — M*Rating coeff
+	-- perItem — bool indicator for penalty from multiple items (true) or flat penalty (false)
+	-- hiPenMul — high mastery penalty mult
+	-- highM = nil — single tier (no other mastery tiers involved)
+	local ArmorSkillRules = {
+		-- Leather
+		{skill=9,  minM=1, highM=3,  lowC=0.025,  highC=0.05,   mC=0.125, perItem=true,  hiPenMul=2},
+		-- Chain
+		{skill=10, minM=1, highM=4,  lowC=0.025,  highC=0.05,   mC=0.125, perItem=true,  hiPenMul=1},
+		-- Plate
+		{skill=11, minM=1, highM=3,  lowC=0.025,  highC=0.05,   mC=0.125, perItem=true,  hiPenMul=1},
+		-- Shield
+		{skill=8,  minM=1, highM=3,  lowC=0.05,   highC=0.1,    mC=0.25,  perItem=false, hiPenMul=2},
+		-- Staff
+		{skill=0,  minM=2, highM=nil, lowC=0.05,   highC=nil,    mC=0.25,  perItem=false},
+		-- Sword
+		{skill=1,  minM=4, highM=nil, lowC=0.05,   highC=nil,    mC=0.25,  perItem=true},
+		-- Spear
+		{skill=4,  minM=4, highM=nil, lowC=0.05,   highC=nil,    mC=0.25,  perItem=false},
+	}
+	MF.ArmorSkillRules = ArmorSkillRules   -- MMMWE_ArmorEffects.lua (armor AC and HR in the physical armor step)
+
 		-- Armor skill bonus changes
 	function events.CalcStatBonusBySkills(t)
 		-- Stat 9 = ArmorClass
@@ -207,28 +231,8 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 			end
 		end
 
-		-- Bonus rules by skill:
-		-- lowC/highC — S*Rating coeffs for low/high mastery
-		-- mC — M*Rating coeff
-		-- perItem — bool indicator for penalty from multiple items (true) or flat penalty (false)
-		-- hiPenMul — high mastery penalty mult
-		-- highM = nil — single tier (no other mastery tiers involved)
-		local rules = {
-			-- Leather
-			{skill=9,  minM=1, highM=3,  lowC=0.025,  highC=0.05,   mC=0.125, perItem=true,  hiPenMul=2},
-			-- Chain
-			{skill=10, minM=1, highM=4,  lowC=0.025,  highC=0.05,   mC=0.125, perItem=true,  hiPenMul=1},
-			-- Plate
-			{skill=11, minM=1, highM=3,  lowC=0.025,  highC=0.05,   mC=0.125, perItem=true,  hiPenMul=1},
-			-- Shield
-			{skill=8,  minM=1, highM=3,  lowC=0.05,   highC=0.1,    mC=0.25,  perItem=false, hiPenMul=2},
-			-- Staff
-			{skill=0,  minM=2, highM=nil, lowC=0.05,   highC=nil,    mC=0.25,  perItem=false},
-			-- Sword
-			{skill=1,  minM=4, highM=nil, lowC=0.05,   highC=nil,    mC=0.25,  perItem=true},
-			-- Spear
-			{skill=4,  minM=4, highM=nil, lowC=0.05,   highC=nil,    mC=0.25,  perItem=false},
-		}
+		local rules = ArmorSkillRules
+
 
 		for _, r in ipairs(rules) do
 			local count = counts[r.skill]
@@ -1091,6 +1095,20 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 
 	local CrossbowNames = {['Crossbow'] = true, ['Relic Crossbow'] = true}
 
+	-- (01.12.26) crossbow damage by range: x Near within NearDist of the target, falling
+	-- evenly to x Far at FarDist and beyond
+	local CROSSBOW_RANGE = {NearDist = 1000, FarDist = 4000, Near = 1.2, Far = 0.9}
+	MF.CrossbowRange = CROSSBOW_RANGE
+	function MF.CrossbowRangeFactor(mon)
+		local R = CROSSBOW_RANGE
+		if not mon then return 1 end
+		local dx, dy, dz = Party.X - mon.X, Party.Y - mon.Y, Party.Z - mon.Z
+		local d = math.sqrt(dx*dx + dy*dy + dz*dz)
+		if d <= R.NearDist then return R.Near end
+		if d >= R.FarDist then return R.Far end
+		return R.Near + (R.Far - R.Near) * (d - R.NearDist) / (R.FarDist - R.NearDist)
+	end
+
 	-- Damage text pointer for asmpatch
 	-- Value of [0x601704] by default (standard damage text)
 	local CombatMsgAddr = mem.StaticAlloc(4)
@@ -1342,6 +1360,11 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 				local resFactor = t.Damage and t.Damage > 0 and math.max(0, t.Result) / t.Damage or 0
 				local mightBonus = (isCrossbow and DamageBonusStat[2] or DamageBonusStat[1]) * resFactor
 				t.Result = round(t.Result + t.Result*HighGround/4000 + mightBonus)
+				-- (01.12.26) a crossbow bolt hits harder up close: x1.2 within 1000 units,
+				-- falling evenly to x0.9 at 4000 and beyond
+				if isCrossbow then
+					t.Result = round(t.Result * MF.CrossbowRangeFactor(t.Monster))
+				end
 			end
 			t.Result = t.Result * weaponSkillDamageMult(Pl, Melee)
 			t.Result = math.max(0, round(t.Result * CalcCrits(Pl, Melee, t.Monster)))
@@ -1452,8 +1475,6 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 		[const.Skills.Plate]		= {15, 7.5, 7.5, 0},
 	}
 
-	local AbsorbStrength = {0.2, 0.4, 0.6, 0.8, 1.0}
-
 	-- Helper function to fetch stat values using correct MMExtension Player methods
 	local function GetPlayerStatByRes(pl, resStat)
 		if resStat == const.Stats.FireResistance or resStat == const.Stats.AirResistance then
@@ -1539,19 +1560,6 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 		DamageBeforeRes = mem.i4[d.ebp + 0x8]
 		if MV then MV.DBR = DamageBeforeRes end
 	end)
-
-	-- Durability calculation with respect towards hardening 
-	local function CalcDurability(pl, slot)
-		if slot <= 0 or pl.Items[slot].Broken then
-			return 0
-		end
-		local item = pl.Items[slot]
-		local dur = MF.GetBaseDurability(item.Number)
-		if item.Hardened then
-			dur = math.max(dur * 1.25, 10)
-		end
-		return math.max(dur - MF.GetItemWear(item), 0)
-	end
 
 	-- Dodge chance calculation
 	-- =====================================================================
@@ -1843,10 +1851,8 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 	-- Shield block: MF.ShieldBlock (MMMWE_Shields.lua)
 
 	-- Energy Shield: 30.10.26 the shield has its own capacity and absorbs the final damage
-	-- (MMMWE_EnergyShield.lua); it no longer takes a share of each hit from the spell points
-	local function CalcEnergyShieldDR(pl, damageTotal, dodgeDR, weaponDR, shieldDR, absStr)
-		return 1, 0
-	end
+	-- (MMMWE_EnergyShield.lua). (01.12.26) Its old share of each hit and the Meditation factor
+	-- that scaled the hit in the armor step are gone.
 
 	-- Main Handler
 	function events.CalcDamageToPlayer(t)
@@ -1943,44 +1949,24 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 			if shieldPhysDR < 1 or shieldMagicDR < 1 or shieldEnergyDR < 1 then MF.OnDefended(pl, "block") end
 		end
 
-		-- --- Energy Shield ---
-		local _, medM = SplitSkill(pl:GetSkill(const.Skills.Meditation))
-		local absStr = AbsorbStrength[medM + 1] or 0
-
-		-- --- Armor ---
-		local armorSlots = {
-			{pl.ItemHelm,      0.5},
-			{pl.ItemArmor,     1.0},
-			{pl.ItemGauntlets, 0.5},
-			{pl.ItemBoots,     0.5},
-			{pl.ItemBelt,      0.5},
-		}
-		local totalDur = 0
-		for _, entry in ipairs(armorSlots) do
-			totalDur = totalDur + CalcDurability(pl, entry[1]) * entry[2]
-		end
-
-		local HR = math.ceil(totalDur / MF.HR_DIVISOR)
+		-- --- Armor (01.12.26, MF.ArmorStep in MMMWE_ArmorEffects.lua) ---
+		-- the worn armor's AC (items + armor skills) holds against the hit (after dodge, parry or
+		-- block) by its Hit Resistance: x HR / hit, between 0.25 and 1.5; Speed, spells and the
+		-- magic of rings and amulets always count in full
 		local aClass = pl:CalcStatBonusByItems(const.Stats.ArmorClass) 
 			+ pl:CalcStatBonusBySkills(const.Stats.ArmorClass)
 			+ pl:CalcStatBonusByMagic(const.Stats.ArmorClass) 
 			+ Game.GetStatisticEffect(pl:GetSpeed())
 
-		local reducedDamage = damageTotal * math.min(dodgeDR, math.min(weaponPhysDR, shieldPhysDR)) * absStr
-		local armorDR
-		if reducedDamage <= HR then
-			armorDR = (5 + 200 - HR) / (10 + 200 - HR + aClass)
-		else
-			local apr = math.max(0.25, 1 - (reducedDamage - HR) / reducedDamage)
-			armorDR = (5 + 200 - HR * apr) / (5 + 200 - HR * apr + aClass * apr + 5 * apr)
-		end
+		local reducedDamage = damageTotal * math.min(dodgeDR, math.min(weaponPhysDR, shieldPhysDR))
+		local armorDR = MF.ArmorStep(pl, reducedDamage, aClass)
 
 		-- --- Stats & Categories ---
 		local mightDR = 1 - 0.01 * Game.GetStatisticEffect(pl:GetMight())
 		local category = DamageCategory[t.DamageKind]
 		if not category then return end
 
-		local wDR, shDR, arDR, stDR, enshDR, spDrain
+		local wDR, shDR, arDR, stDR
 		if category == "physical" then
 			wDR, shDR, arDR, stDR = weaponPhysDR, shieldPhysDR, armorDR, mightDR
 		elseif category == "elemental" then
@@ -1988,8 +1974,6 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 		elseif category == "energy" then
 			wDR, shDR, arDR, stDR = weaponEnergyDR, shieldEnergyDR, 1, 1
 		end
-
-		enshDR, spDrain = CalcEnergyShieldDR(pl, damageTotal, dodgeDR, wDR, shDR, absStr)
 
 		-- Slashing / piercing / blunt (MMMWE_DamageKinds.lua): the armor worn protects
 		-- differently against each kind of physical hit
@@ -1999,14 +1983,9 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 			if physKind then kindDR = MF.ArmorKindFactor(pl, physKind) end
 		end
 
-		t.Result = round(t.Result * math.min(dodgeDR, math.min(wDR, shDR)) * enshDR * arDR * stDR * kindDR)
+		t.Result = round(t.Result * math.min(dodgeDR, math.min(wDR, shDR)) * arDR * stDR * kindDR)
 		local negated = damageTotal - t.Result
 		local negPercent = damageTotal > 0 and (1 - (t.Result / damageTotal)) * 100 or 100
-
-		-- SP drain application
-		if spDrain > 0 then
-			pl.SP = math.max(0, pl.SP - spDrain)
-		end
 
 		-- --- Item wear (ItemDurability.lua) ---
 		if MF.WearOnHit then
@@ -3364,7 +3343,6 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 		end
 
 		local DodgeC = calcDodgeChanceUI(Pl, Pl.ItemArmor, Pl.ItemExtraHand) * curseMult
-		local DUR = calcTotalArmorDurability(Pl)
 
 		local SpiritRes = {Pl:GetResistance(33), Pl:GetBaseResistance(33)}
 		local LightRes  = {Pl:GetResistance(50), Pl:GetBaseResistance(50)}
@@ -3432,14 +3410,13 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 		end
 
 		-- Armor Class and Physical Resistance
-		MV.ADur = cachedCstring(string.format('HR Class\t65 %3.0f\t100',
-			math.ceil(DUR / MF.HR_DIVISOR)))
+		-- (01.12.26) HR with the armor skills (MF.ArmorHR); Phys = Might and the armor step
+		-- against a hit equal to the HR (the worn armor's AC counts in full)
+		local armrDR, effHR = MF.ArmorStep(Pl, nil, Pl:GetArmorClass())
+		MV.ADur = cachedCstring(string.format('HR Class\t65 %3.0f\t100', math.ceil(effHR)))
 
 		local mightEffect = Game.GetStatisticEffect(Pl:GetMight())
 		local strengthDR = 1 - mightEffect * 0.01
-		local armrNumerator = 5 + 200 - DUR / MF.HR_DIVISOR
-		local armrDenominator = 10 + 200 - DUR / MF.HR_DIVISOR + Pl:GetArmorClass()
-		local armrDR = armrNumerator / armrDenominator
 		local physR = (1 - strengthDR * armrDR) * 100
 
 		MV.PhysRes = cachedCstring(string.format('Phys\t150 %4.2f%%', physR))

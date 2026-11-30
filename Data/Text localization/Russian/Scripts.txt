@@ -116,7 +116,7 @@ You lose the bet of %d gold	Ставка в %d золота проиграна
 %s's chain mail turns the blow aside	Кольчуга (%s) отводит удар
 
 # General/MMMWE_ArmorEffects.lua:136
-dodge %+.1f%%, recovery %+d, shrug off %.1f%%, plate reduction %.1f	уклонение %+.1f%%, восстановление %+d, стойкость %.1f%%, снижение латами %.1f
+dodge %+.1f%%, recovery %+d, shrug off %.1f%%, plate HR x%.1f	уклонение %+.1f%%, восстановление %+d, стойкость %.1f%%, стойкость лат x%.1f
 
 # General/MMMWE_ArtifactRestrictions.lua:44, General/MMMWE_Resources.lua:458
 Archer	Лучник
