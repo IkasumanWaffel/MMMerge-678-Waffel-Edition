@@ -7,6 +7,8 @@ local Log = Log
 local min, max, floor, ceil, random, sqrt = math.min, math.max, math.floor, math.ceil, math.random, math.sqrt
 local PlayerEffects		= {}
 local ArtifactBonuses	= {}
+-- (01.12.26) MMMWE_WeaponReinforce.lua raises a unique weapon's requirement by the stat it adds
+Merge.Tables.ArtifactBonuses = ArtifactBonuses
 local SpecialBonuses	= {}
 local StoreEffects
 local AdvInnScreen = const.Screens.AdventurersInn
