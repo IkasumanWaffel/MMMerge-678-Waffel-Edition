@@ -19,7 +19,10 @@ local A = {
 	NPC = 715, Pic = 934,  -- (01.12.26) Grant Valandir's face (NPC 352, Emerald Island)
 	-- Emerald Island's apprentice is Grant himself, who lives in the back of Tor's shop; the
 	-- others get a first name of NPC names.txt, fixed per shop
-	Named = {["out01.odm"] = "Grant Valandir"},
+	Named = {["7out01.odm"] = "Grant Valandir"},   -- Emerald Island (out01 is Dagger Wound)
+	-- the game shows 4 topics of an NPC (Game.DialogTopicsLimit); he has 6, so the limit is
+	-- raised while he talks and put back for everyone else
+	Topics = 6,
 	Skip = {Grant = true},
 	MaxInHouse = 6,
 	WeaponShop = 1,       -- house type
@@ -82,6 +85,16 @@ function events.LoadMap()
 				return
 			end
 		end
+	end)
+	if not ok and MF.LogWarning then MF.LogWarning("MMMWE smith's apprentice: " .. tostring(err)) end
+end
+
+local DefaultLimit
+function events.ShowNPCTopics(i)
+	local ok, err = pcall(function()
+		DefaultLimit = DefaultLimit or Game.DialogTopicsLimit
+		local want = i == A.NPC and math.max(A.Topics, DefaultLimit) or DefaultLimit
+		if Game.DialogTopicsLimit ~= want then Game.DialogTopicsLimit = want end
 	end)
 	if not ok and MF.LogWarning then MF.LogWarning("MMMWE smith's apprentice: " .. tostring(err)) end
 end
