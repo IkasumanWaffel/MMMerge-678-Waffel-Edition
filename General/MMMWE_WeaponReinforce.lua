@@ -33,6 +33,8 @@
 	             +7 1 Kergar, +8 2 Kergar, +9 2 Erudine, +10 1 Stalt
 	    unique   +1 1, +2 2, +3 4, +4 8 Erudine, +5 1 Stalt
 	  The target: the weapon in the main hand (else the off hand); with Shift the bow.
+	  In a weapon shop the main menu also has a "Reinforce to +N" line under the topics: the
+	  smith works on the current character's weapon, all the ore from that character's backpack.
 	  In a weapon shop the smith does the work for gold (10% of the price x the new level), up
 	  to +6; the master smiths up to +10 and on unique weapons:
 	    Paradise Valley (outa2), Celeste (7d25), The Pit (7d26), Island of Regna (out13),
@@ -423,66 +425,145 @@ local function target(pl)
 	return hand(pl.ItemMainHand) or hand(pl.ItemExtraHand)
 end
 
+local ORE_NAMES = {Tx"Iron", Tx"Siertal", Tx"Phylt", Tx"Kergar", Tx"Erudine", Tx"Stalt"}
+
+local function sameOre(grade)
+	local same = {}
+	for n, g in pairs(MF.OreItems or {}) do if g == grade then same[n] = true end end
+	return same
+end
+
+-- what the next level of `it` takes. shop: the smith works (gold, his cap), else the character
+-- (Repair). Returns a plan {It, Name, Next, Grade, Pieces, Gold} or nil and the reason.
+local function plan(pl, it, shop, repairOk)
+	if not it then return nil, Tx"Hold the weapon to reinforce (Shift: the bow)." end
+	local i = info(it.Number)
+	local name = Game.ItemsTxt[it.Number].Name
+	if not it.Identified then return nil, Tx"The weapon must be identified first." end
+	if it.Broken then return nil, Tx"The weapon is broken." end
+	local L = levelOf(it)
+	if L == 0 and it.Charges ~= 0 then return nil, Tx"This weapon can't be reinforced." end
+	local maxL = i.Unique and R.UniqueMax or R.RegularMax
+	if L >= maxL then return nil, string.format(Tx"%s is fully reinforced.", name) end
+	local nextL = L + 1
+	local need = (i.Unique and R.Unique or R.Regular)[nextL]
+	local p = {It = it, Name = name, Next = nextL, Grade = need[1], Pieces = need[2], Gold = 0}
+	if shop then
+		local master = masterSmith()
+		local cap = master and R.MasterMax or R.ShopMax
+		if i.Unique and not master then return nil, Tx"Only a master smith can reinforce this weapon.", p end
+		if nextL > cap then
+			return nil, string.format(Tx"This smith can reinforce up to +%d; a master smith goes further.", cap), p
+		end
+		p.Gold = max(1, floor(Game.ItemsTxt[it.Number].Value * R.GoldShare * nextL + 0.5))
+	else
+		if i.Unique then return nil, Tx"Only a master smith can reinforce this weapon.", p end
+		if repairOk then
+			local ok, msg = repairOk(pl, p.Grade)
+			if not ok then return nil, msg, p end
+		end
+	end
+	return p
+end
+
+local function apply(pl, p)
+	if p.Gold > 0 then Party.Gold = Party.Gold - p.Gold end
+	p.It.Charges = R.LevelTag + p.Next
+	evt.PlaySound{12050}
+	if p.Gold > 0 then
+		Game.ShowStatusText(string.format(Tx"The smith reinforces %s to +%d for %d gold.", p.Name, p.Next, p.Gold))
+	else
+		Game.ShowStatusText(string.format(Tx"%s reinforces %s to +%d.", pl.Name, p.Name, p.Next))
+	end
+end
+
 -- ore used on a character: reinforce its weapon. Returns nil to let the ore be smelted (Ctrl,
 -- or no weapon to work on), else the UseItemEffects result (0 keep, 2 consumed).
 function MF.WeaponOreUse(pl, item, oreGrade, oreNames, repairOk)
 	if Keys.IsPressed(const.Keys.CTRL) then return nil end
 	local it = target(pl)
 	if not it then return nil end
-	local i = info(it.Number)
-	local name = Game.ItemsTxt[it.Number].Name
-	if not it.Identified then return fail(Tx"The weapon must be identified first.") end
-	if it.Broken then return fail(Tx"The weapon is broken.") end
-	local L = levelOf(it)
-	if L == 0 and it.Charges ~= 0 then return fail(Tx"This weapon can't be reinforced.") end
-	local maxL = i.Unique and R.UniqueMax or R.RegularMax
-	if L >= maxL then return fail(string.format(Tx"%s is fully reinforced.", name)) end
-	local nextL = L + 1
-	local need = (i.Unique and R.Unique or R.Regular)[nextL]
-	local grade, pieces = need[1], need[2]
-	local g = oreGrade(item.Number)
-	if g ~= grade then
-		return fail(string.format(Tx"+%d needs %d piece(s) of %s ore.", nextL, pieces, oreNames[grade]))
+	local p, why = plan(pl, it, inWeaponShop(), repairOk)
+	if not p then return fail(why) end
+	if oreGrade(item.Number) ~= p.Grade then
+		return fail(string.format(Tx"+%d needs %d piece(s) of %s ore.", p.Next, p.Pieces, oreNames[p.Grade]))
 	end
-
-	local shop = inWeaponShop()
-	local gold = 0
-	if shop then
-		local master = masterSmith()
-		local cap = master and R.MasterMax or R.ShopMax
-		if i.Unique and not master then
-			return fail(Tx"Only a master smith can reinforce this weapon.")
-		end
-		if nextL > cap then
-			return fail(string.format(Tx"This smith can reinforce up to +%d; a master smith goes further.", cap))
-		end
-		gold = max(1, floor(Game.ItemsTxt[it.Number].Value * R.GoldShare * nextL + 0.5))
-		if Party.Gold < gold then
-			return fail(string.format(Tx"The smith asks %d gold for +%d.", gold, nextL))
-		end
-	else
-		if i.Unique then return fail(Tx"Only a master smith can reinforce this weapon.") end
-		local okRepair, msg = repairOk(pl, grade)
-		if not okRepair then return fail(msg) end
-	end
-
+	if p.Gold > Party.Gold then return fail(string.format(Tx"The smith asks %d gold for +%d.", p.Gold, p.Next)) end
 	-- the cursor holds one piece; the rest from the backpack
-	local same = {}
-	for n in pairs(MF.OreItems or {}) do if oreGrade(n) == grade then same[n] = true end end
-	if pieces > 1 and countInBackpack(pl, same) < pieces - 1 then
+	local same = sameOre(p.Grade)
+	if p.Pieces > 1 and countInBackpack(pl, same) < p.Pieces - 1 then
 		return fail(string.format(Tx"+%d needs %d pieces of %s ore (%d more in %s's backpack).",
-			nextL, pieces, oreNames[grade], pieces - 1, pl.Name))
+			p.Next, p.Pieces, oreNames[p.Grade], p.Pieces - 1, pl.Name))
 	end
-	if pieces > 1 then takeFromBackpack(pl, same, pieces - 1) end
-	if gold > 0 then Party.Gold = Party.Gold - gold end
-	it.Charges = R.LevelTag + nextL
-	evt.PlaySound{12050}
-	if gold > 0 then
-		Game.ShowStatusText(string.format(Tx"The smith reinforces %s to +%d for %d gold.", name, nextL, gold))
-	else
-		Game.ShowStatusText(string.format(Tx"%s reinforces %s to +%d.", pl.Name, name, nextL))
-	end
+	if p.Pieces > 1 then takeFromBackpack(pl, same, p.Pieces - 1) end
+	apply(pl, p)
 	return 2
+end
+
+---------------------------------------------------------------------------
+-- the smith's menu line (weapon shops): "Reinforce +N: K ore, G gold" for the current
+-- character's weapon (Shift: the bow), all the ore from that character's backpack
+---------------------------------------------------------------------------
+
+local LINE_HEIGHT, GAP, EXTRA_WIDTH = 20, 6, 60
+local MAIN_SCREEN = 1   -- const.HouseScreens.Main
+
+local function lastMenuItem()
+	local ok, it = pcall(function()
+		local dlg = Game.CurrentNPCDialog
+		if not dlg or dlg.LastItemPtr == 0 then return end
+		return structs.Button:new(dlg.LastItemPtr)
+	end)
+	return ok and it or nil
+end
+
+local function shopLine()
+	if Game.HouseScreen ~= MAIN_SCREEN or not inWeaponShop() then return nil end
+	local pl = Party[max(Game.CurrentPlayer, 0)]
+	if not pl then return nil end
+	local p, why, part = plan(pl, target(pl), true)
+	return pl, p, why, part
+end
+
+function events.GameInitialized2()
+	if not CustomUI then return end
+	CustomUI.CreateText{
+		Text = Tx"Reinforce", Font = Game.Arrus_fnt,
+		Width = 200, Height = LINE_HEIGHT * 2,
+		ColorStd = RGB(255, 255, 255),
+		Layer = 0, Screen = const.Screens.House,
+		Condition = function(self)
+			if Game.CurrentScreen ~= const.Screens.House then return false end
+			local ok, pl, p, why, part = pcall(shopLine)
+			if not ok or not pl then return false end
+			local it = lastMenuItem()
+			if not it then return false end
+			self.X, self.Wt = it.Left - EXTRA_WIDTH / 2, it.Width + EXTRA_WIDTH
+			self.Y, self.Ht = it.Top + it.Height + GAP, LINE_HEIGHT * 2
+			if p then
+				local have = countInBackpack(pl, sameOre(p.Grade))
+				self.Text = string.format(Tx"Reinforce to +%d\n%d %s (%d held), %d gold",
+					p.Next, p.Pieces, ORE_NAMES[p.Grade], have, p.Gold)
+			else
+				self.Text = Tx"Reinforce: " .. (why or "")
+			end
+			return true
+		end,
+		Action = function(self)
+			local ok, pl, p, why = pcall(shopLine)
+			if not ok or not pl then return end
+			if not p then fail(why or Tx"Nothing to reinforce.") return end
+			if Party.Gold < p.Gold then fail(string.format(Tx"The smith asks %d gold for +%d.", p.Gold, p.Next)) return end
+			local same = sameOre(p.Grade)
+			if countInBackpack(pl, same) < p.Pieces then
+				fail(string.format(Tx"+%d needs %d pieces of %s ore in %s's backpack.",
+					p.Next, p.Pieces, ORE_NAMES[p.Grade], pl.Name))
+				return
+			end
+			takeFromBackpack(pl, same, p.Pieces)
+			apply(pl, p)
+		end,
+	}
 end
 
 ---------------------------------------------------------------------------
