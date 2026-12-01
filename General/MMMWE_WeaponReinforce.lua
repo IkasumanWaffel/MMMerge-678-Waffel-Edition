@@ -780,6 +780,9 @@ end
 
 local function shopLine()
 	if Game.HouseScreen ~= MAIN_SCREEN or not inWeaponShop() then return nil end
+	-- (01.12.26) the smith's own menu only, not while someone in the shop talks (the apprentice)
+	local okN, npc = pcall(GetCurrentNPC)
+	if okN and npc then return nil end
 	local pl = Party[max(Game.CurrentPlayer, 0)]
 	if not pl then return nil end
 	local p, why, part, short = plan(pl, target(pl), true)

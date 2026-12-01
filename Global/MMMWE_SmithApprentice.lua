@@ -16,16 +16,31 @@ local MF = Merge.Functions
 local Tx = MF.Text
 
 local A = {
-	NPC = 715, Pic = 898,
+	NPC = 715, Pic = 934,  -- (01.12.26) Grant Valandir's face (NPC 352, Emerald Island)
+	-- Emerald Island's apprentice is Grant himself, who lives in the back of Tor's shop; the
+	-- others get a first name of NPC names.txt, fixed per shop
+	Named = {["out01.odm"] = "Grant Valandir"},
+	Skip = {Grant = true},
 	MaxInHouse = 6,
 	WeaponShop = 1,       -- house type
 	Infusion = true,      -- (01.12.26) infusion is in: his Infuse topics (MMMWE_WeaponReinforce.lua)
 }
 MF.SmithApprenticeSettings = A
 
-local function prepare()
+local function nameFor(house)
+	local own = A.Named[(Map.Name or ""):lower()]
+	if own then return own end
+	local list = {}
+	for _, s in ipairs(Game.NPCNames and Game.NPCNames.M or {}) do
+		if s ~= "" and not A.Skip[s] then list[#list + 1] = s end
+	end
+	if #list == 0 then return Tx"Blacksmith's Apprentice" end
+	return string.format(Tx"%s the Apprentice", list[(house * 7919) % #list + 1])
+end
+
+local function prepare(house)
 	local npc = Game.NPC[A.NPC]
-	local name = Tx"Blacksmith's Apprentice"
+	local name = nameFor(house)
 	if npc.Name ~= name then npc.Name = name end
 	npc.Pic = A.Pic
 	for i = 0, 5 do npc.Events[i] = 0 end
@@ -46,7 +61,7 @@ end
 
 local function place(house)
 	if not house then return end
-	prepare()
+	prepare(house)
 	if Game.NPC[A.NPC].House ~= house then evt.MoveNPC{A.NPC, house} end
 end
 
