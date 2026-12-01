@@ -1,0 +1,489 @@
+--[[
+	MMMWE_WeaponReinforce.lua — weapon requirements, stat scaling and reinforcement (01.12.26)
+
+	After Dark Souls: a weapon's power comes from the character who wields it and from the
+	work put into it, not from the item alone, so a late weapon found early gives only a
+	modest edge (Docs: "Weapon scaling and reinforcement (proposal)").
+
+	Requirements
+	  Each regular weapon asks for its family's main stat (Might or Accuracy) and points of its
+	  weapon skill, rising with its place in the family by price (r = 0 for the cheapest, 1 for
+	  the dearest):  stat 10 + 140 x r,  skill 1 + 14 x r (any rank). Artifacts, relics and
+	  specials ask as much as the dearest item of their family.
+	  Only the base stat and the skill's own points count (no spells, potions or items), so buffs
+	  can't open a higher-tier weapon. Below a requirement the weapon's own damage is halved and
+	  its bonus (Mod2) adds nothing to the attack.
+
+	Scaling
+	  The weapon's own damage roll (dice + bonus) x (1 + 0.1 x level) x
+	    (1 + gMight x eMight / 40 + gAccuracy x eAccuracy / 40)
+	  e = the stat's effect from the stat table (40 at 400), the current values (buffs count),
+	  never below 0. Grades: E 0.2, D 0.5, C 0.8, B 1.2, A 1.6, S 2.0; a regular weapon's grades
+	  rise one letter at +4 and at +8. Crossbows don't scale.
+	  The flat Might bonus no longer applies to armed melee (taken out in CalcStatBonusBySkills)
+	  nor to bows and crossbows (MMMWE_Main.lua): Might works through the weapon's Might grade.
+	  Bare hands and cestuses keep it.
+
+	Reinforcement
+	  Regular weapons +1 .. +10, artifacts, relics and specials +1 .. +5. Ore used on a character
+	  (the ore on the cursor, more pieces of it from the backpack):
+	    regular  +1 1 Iron, +2 2 Iron, +3 1 Siertal, +4 2 Siertal, +5 1 Phylt, +6 2 Phylt,
+	             +7 1 Kergar, +8 2 Kergar, +9 2 Erudine, +10 1 Stalt
+	    unique   +1 1, +2 2, +3 4, +4 8 Erudine, +5 1 Stalt
+	  The target: the weapon in the main hand (else the off hand); with Shift the bow.
+	  In a weapon shop the smith does the work for gold (10% of the price x the new level), up
+	  to +6; the master smiths up to +10 and on unique weapons:
+	    Paradise Valley (outa2), Celeste (7d25), The Pit (7d26), Island of Regna (out13),
+	    Garrote Gorge (out05, once allied with the dragon hunters or the dragons: QBit 21 / 22),
+	    Balthazar Lair (d24, once allied with the minotaurs: QBit 23).
+	  Elsewhere a character with the Repair skill does it, regular weapons only, under the
+	  blasters' rule for each ore (MMMWE_Blasters.lua: Iron Novice 1 ... Stalt Grand Master 15).
+	  With Ctrl the ore is smelted as before (two pieces into one of the next grade).
+	  The level is kept in the item's Charges (LEVEL_TAG + level): an identified weapon's Charges
+	  are otherwise empty (MMMWE_Main.lua packs hidden bonuses there only while unidentified).
+
+	Console: Merge.Functions.WeaponReinforceInfo(player)
+--]]
+
+local MF = Merge.Functions
+local Tx = Merge.Functions.Text
+local floor, max, min = math.floor, math.max, math.min
+local SK = const.Skills
+
+local R = {
+	PerLevel    = 0.1,
+	RegularMax  = 10,
+	UniqueMax   = 5,
+	Grade       = {E = 0.2, D = 0.5, C = 0.8, B = 1.2, A = 1.6, S = 2.0},
+	StatBase    = 10,   StatSpan  = 140,
+	SkillBase   = 1,    SkillSpan = 14,
+	UnmetDamage = 0.5,
+	ShopMax     = 6,
+	MasterMax   = 10,
+	GoldShare   = 0.1,
+	LevelTag    = 9000,
+	MasterMaps  = {
+		["outa2.odm"] = true, ["7d25.blv"] = true, ["7d26.blv"] = true, ["out13.odm"] = true,
+		["out05.odm"] = {21, 22},   -- allied with Charles Quixote's dragon hunters or the dragons
+		["d24.blv"]   = {23},       -- allied with the minotaurs
+	},
+	-- ore grade and pieces per new level
+	Regular = {{1, 1}, {1, 2}, {2, 1}, {2, 2}, {3, 1}, {3, 2}, {4, 1}, {4, 2}, {5, 2}, {6, 1}},
+	Unique  = {{5, 1}, {5, 2}, {5, 4}, {5, 8}, {6, 1}},
+}
+MF.WeaponReinforceSettings = R
+
+local ORDER = "EDCBAS"
+
+-- family: Might grade, Accuracy grade, requirement stat ("Might" / "Accuracy"), pool for r
+local FAMILY = {
+	["Dagger"]           = {"E", "B", "Accuracy"},
+	["Long Dagger"]      = {"D", "B", "Accuracy"},
+	["Cutlass"]          = {"D", "C", "Accuracy"},
+	["Saber"]            = {"D", "C", "Accuracy", Pool = "Cutlass"},
+	["Longsword"]        = {"C", "D", "Might"},
+	["Sword"]            = {"C", "D", "Might", Pool = "Longsword"},
+	["Broadsword"]       = {"C", "D", "Might"},
+	["Two-Handed Sword"] = {"B", "E", "Might"},
+	["Greatsword"]       = {"B", "E", "Might", Pool = "Two-Handed Sword"},
+	["Axe"]              = {"C", nil, "Might"},
+	["Two-Handed Axe"]   = {"B", nil, "Might"},
+	["Spear"]            = {"D", "C", "Accuracy"},
+	["Halberd"]          = {"C", "D", "Might"},
+	["Trident"]          = {"C", "D", "Might"},
+	["Club"]             = {"C", nil, "Might"},
+	["Mace"]             = {"B", "E", "Might"},
+	["Flail"]            = {"B", "E", "Might", Pool = "Mace"},
+	["Hammer"]           = {"A", nil, "Might"},
+	["Warhammer"]        = {"A", nil, "Might"},
+	["Staff"]            = {"D", "D", "Might"},
+	["Longbow"]          = {"E", "B", "Accuracy"},
+	["Bow"]              = {"E", "B", "Accuracy", Pool = "Longbow"},
+	["Crossbow"]         = {nil, nil, "Might"},
+}
+MF.WeaponFamilies = FAMILY
+
+local WEAPON_SKILL = {[SK.Staff] = true, [SK.Sword] = true, [SK.Dagger] = true, [SK.Axe] = true,
+	[SK.Spear] = true, [SK.Bow] = true, [SK.Mace] = true}
+
+local UNIQUE_PREFIX = {"Ancient Relic ", "Artifact ", "Relic ", "Special "}
+
+---------------------------------------------------------------------------
+-- item table: family, unique, requirements
+---------------------------------------------------------------------------
+
+local Info   -- [item number] = {Fam, Unique, ReqStat, Req, ReqSkill, ReqPoints}
+
+local function familyOf(name)
+	name = name or ""
+	for _, p in ipairs(UNIQUE_PREFIX) do
+		if name:sub(1, #p) == p then return name:sub(#p + 1), true end
+	end
+	return name, false
+end
+
+local function build()
+	Info = {}
+	local pools, entries = {}, {}
+	for n, txt in Game.ItemsTxt do
+		if n > 0 and (txt.EquipStat == 0 or txt.EquipStat == 1 or txt.EquipStat == 2)
+				and txt.Skill ~= SK.Blaster then
+			local fam, unique = familyOf(txt.NotIdentifiedName)
+			local f = FAMILY[fam]
+			if f then
+				unique = unique or txt.Value <= 0
+				local e = {N = n, Fam = fam, Unique = unique, Value = txt.Value, Skill = txt.Skill}
+				entries[#entries + 1] = e
+				if not unique then
+					local pool = f.Pool or fam
+					pools[pool] = pools[pool] or {}
+					table.insert(pools[pool], txt.Value)
+				end
+			end
+		end
+	end
+	for _, p in pairs(pools) do table.sort(p) end
+	for _, e in ipairs(entries) do
+		local f = FAMILY[e.Fam]
+		local p = pools[f.Pool or e.Fam] or {}
+		local r = 1
+		if not e.Unique and #p > 1 then
+			local lo, hi = 0, 0
+			for _, v in ipairs(p) do
+				if v < e.Value then lo = lo + 1 end
+				if v <= e.Value then hi = hi + 1 end
+			end
+			r = max(0, min(1, (lo + (hi - lo - 1) / 2) / (#p - 1)))
+		end
+		Info[e.N] = {
+			Fam = e.Fam, Unique = e.Unique, R = r,
+			ReqStat = f[3], Req = floor(R.StatBase + R.StatSpan * r + 0.5),
+			ReqSkill = WEAPON_SKILL[e.Skill] and e.Skill or nil,
+			ReqPoints = floor(R.SkillBase + R.SkillSpan * r + 0.5),
+		}
+	end
+end
+
+local function info(n)
+	if not Info then build() end
+	return Info[n]
+end
+MF.WeaponInfo = info
+
+---------------------------------------------------------------------------
+-- level
+---------------------------------------------------------------------------
+
+local function levelOf(it)
+	if not it or it.Number <= 0 then return 0 end
+	local c = it.Charges - R.LevelTag
+	if c >= 1 and c <= R.RegularMax then return c end
+	return 0
+end
+MF.WeaponLevel = levelOf
+
+-- level read from a raw Charges value (the tooltip)
+local function levelOfCharges(ch)
+	local c = (ch or 0) - R.LevelTag
+	return (c >= 1 and c <= R.RegularMax) and c or 0
+end
+
+local function gradeAt(g, level, unique)
+	if not g then return nil end
+	if unique then return g end
+	local i = ORDER:find(g, 1, true) + (level >= 4 and 1 or 0) + (level >= 8 and 1 or 0)
+	return ORDER:sub(min(i, #ORDER), min(i, #ORDER))
+end
+
+---------------------------------------------------------------------------
+-- requirements and damage
+---------------------------------------------------------------------------
+
+local function baseStat(pl, stat)
+	return stat == "Accuracy" and pl.AccuracyBase or pl.MightBase
+end
+
+-- true if pl meets the weapon's requirements (base stat, the skill's own points)
+local function meets(pl, n)
+	local i = info(n)
+	if not i then return true end
+	if baseStat(pl, i.ReqStat) < i.Req then return false end
+	if i.ReqSkill then
+		local S = SplitSkill(pl.Skills[i.ReqSkill])
+		if (S or 0) < i.ReqPoints then return false end
+	end
+	return true
+end
+MF.WeaponMeetsReq = meets
+
+local function effect(v) return max(0, Game.GetStatisticEffect(v)) end
+
+-- multiplier of a weapon's own damage roll for pl
+local function damageMult(pl, it)
+	if not it or it.Number <= 0 then return 1 end
+	local i = info(it.Number)
+	if not i then return 1 end
+	local L = levelOf(it)
+	local f = FAMILY[i.Fam]
+	local gm, ga = gradeAt(f[1], L, i.Unique), gradeAt(f[2], L, i.Unique)
+	local s = 1
+	if gm then s = s + R.Grade[gm] * effect(pl:GetMight()) / 40 end
+	if ga then s = s + R.Grade[ga] * effect(pl:GetAccuracy()) / 40 end
+	local m = (1 + R.PerLevel * L) * s
+	if not meets(pl, it.Number) then m = m * R.UnmetDamage end
+	return m
+end
+MF.WeaponDamageMult = damageMult
+
+-- the weapon roll of each hand and of the bow (Core/events.lua: slot 0 main, 1 extra, 2 bow)
+function events.ModifyItemDamage(t)
+	local it = t.Item
+	if not it or not t.Player then return end
+	local m = damageMult(t.Player, it)
+	if m ~= 1 then t.Result = max(0, floor(t.Result * m + 0.5)) end
+end
+
+-- a weapon (not a blaster, shield or cestus) in a hand
+local function handWeapon(pl, slot)
+	if slot <= 0 then return nil end
+	local it = pl.Items[slot]
+	if it.Number <= 0 or it.Broken then return nil end
+	local txt = Game.ItemsTxt[it.Number]
+	if (txt.EquipStat == 0 or txt.EquipStat == 1) and txt.Skill ~= SK.Blaster and info(it.Number) then
+		return it
+	end
+	return nil
+end
+
+local function armed(pl)
+	return handWeapon(pl, pl.ItemMainHand) or handWeapon(pl, pl.ItemExtraHand)
+end
+MF.ArmedWithWeapon = armed
+
+-- armed melee: no flat Might bonus (it is in the weapon's Might grade)
+function events.CalcStatBonusBySkills(t)
+	if t.Stat ~= const.Stats.MeleeDamageBase or not t.Player then return end
+	if armed(t.Player) then
+		t.Result = t.Result - Game.GetStatisticEffect(t.Player:GetMight())
+	end
+end
+
+-- a missed requirement: the weapon's bonus adds nothing to the attack
+function events.CalcStatBonusByItems(t)
+	local pl = t.Player
+	if not pl then return end
+	if t.Stat == const.Stats.MeleeAttack then
+		for _, slot in ipairs({pl.ItemMainHand, pl.ItemExtraHand}) do
+			local it = handWeapon(pl, slot)
+			if it and not meets(pl, it.Number) then
+				t.Result = t.Result - Game.ItemsTxt[it.Number].Mod2
+			end
+		end
+	elseif t.Stat == const.Stats.RangedAttack then
+		local slot = pl.ItemBow
+		if slot > 0 and not pl.Items[slot].Broken then
+			local n = pl.Items[slot].Number
+			if info(n) and not meets(pl, n) then t.Result = t.Result - Game.ItemsTxt[n].Mod2 end
+		end
+	end
+end
+
+-- display: the game's melee range with each hand's weapon part scaled (MMMWE_Main.lua)
+function MF.WeaponScaleRange(pl, minD, maxD)
+	for _, slot in ipairs({pl.ItemMainHand, pl.ItemExtraHand}) do
+		local it = handWeapon(pl, slot)
+		if it then
+			local txt = Game.ItemsTxt[it.Number]
+			local m = damageMult(pl, it)
+			local lo, hi = txt.Mod1DiceCount + txt.Mod2, txt.Mod1DiceCount * txt.Mod1DiceSides + txt.Mod2
+			minD = minD + floor(lo * m + 0.5) - lo
+			maxD = maxD + floor(hi * m + 0.5) - hi
+		end
+	end
+	return max(0, minD), max(0, maxD)
+end
+
+---------------------------------------------------------------------------
+-- tooltip
+---------------------------------------------------------------------------
+
+local STAT_TEXT = {Might = Tx"Might", Accuracy = Tx"Accuracy"}
+local SKILL_TEXT = {[SK.Staff] = Tx"Staff", [SK.Sword] = Tx"Sword", [SK.Dagger] = Tx"Dagger",
+	[SK.Axe] = Tx"Axe", [SK.Spear] = Tx"Spear", [SK.Bow] = Tx"Bow", [SK.Mace] = Tx"Mace"}
+local RED, WHITE = "\f63488", "\f00000"
+
+-- extra tooltip lines of a weapon: requirements (red if the current character misses them),
+-- scaling and level. charges: the shown item's Charges.
+function MF.WeaponCardLines(n, charges)
+	local i = info(n)
+	if not i then return "" end
+	local pl = Party[max(Game.CurrentPlayer, 0)]
+	local L = levelOfCharges(charges)
+	local req = string.format("%s %d", STAT_TEXT[i.ReqStat], i.Req)
+	if pl and baseStat(pl, i.ReqStat) < i.Req then req = RED .. req .. WHITE end
+	if i.ReqSkill then
+		local s = string.format("%s %d", SKILL_TEXT[i.ReqSkill] or "", i.ReqPoints)
+		if pl and (SplitSkill(pl.Skills[i.ReqSkill]) or 0) < i.ReqPoints then s = RED .. s .. WHITE end
+		req = req .. ", " .. s
+	end
+	local f = FAMILY[i.Fam]
+	local gm, ga = gradeAt(f[1], L, i.Unique), gradeAt(f[2], L, i.Unique)
+	local sc = {}
+	if gm then sc[#sc + 1] = string.format("%s %s", STAT_TEXT.Might, gm) end
+	if ga then sc[#sc + 1] = string.format("%s %s", STAT_TEXT.Accuracy, ga) end
+	local line2 = #sc > 0 and string.format(Tx"Scaling: %s", table.concat(sc, ", ")) or Tx"Scaling: none"
+	local maxL = i.Unique and R.UniqueMax or R.RegularMax
+	line2 = line2 .. string.format(Tx"   Reinforced: +%d/%d", L, maxL)
+	return string.format(Tx"\nRequires: %s\n%s", req, line2)
+end
+
+---------------------------------------------------------------------------
+-- reinforcement
+---------------------------------------------------------------------------
+
+local function fail(msg)
+	Game.ShowStatusText(msg)
+	evt.PlaySound{358}
+	return 0
+end
+
+local function masterSmith()
+	local q = R.MasterMaps[(Map.Name or ""):lower()]
+	if q == true then return true end
+	if type(q) == "table" then
+		for _, b in ipairs(q) do if Party.QBits[b] then return true end end
+	end
+	return false
+end
+
+-- the weapon shop the party stands in (house id), or nil
+local function inWeaponShop()
+	if Game.CurrentScreen ~= const.Screens.House then return nil end
+	local ok, h = pcall(GetCurrentHouse)
+	if not ok or not h or h <= 0 then return nil end
+	local house = Game.Houses[h]
+	return house and house.Type == 1 and h or nil
+end
+
+local function takeFromBackpack(pl, numbers, count)
+	for _ = 1, count do
+		local found
+		for cell, idx in pl.Inventory do
+			if idx > 0 and numbers[pl.Items[idx].Number] then found = cell break end
+		end
+		if not found then return false end
+		local idx = pl.Inventory[found]
+		pl.Inventory[found] = 0
+		for cell2, v2 in pl.Inventory do
+			if v2 == -(found + 1) then pl.Inventory[cell2] = 0 end
+		end
+		pl.Items[idx].Number = 0
+	end
+	return true
+end
+
+local function countInBackpack(pl, numbers)
+	local c = 0
+	for _, idx in pl.Inventory do
+		if idx > 0 and numbers[pl.Items[idx].Number] then c = c + 1 end
+	end
+	return c
+end
+
+local function target(pl)
+	if Keys.IsPressed(const.Keys.SHIFT) then
+		local slot = pl.ItemBow
+		if slot > 0 and info(pl.Items[slot].Number) then return pl.Items[slot] end
+		return nil
+	end
+	local function hand(slot)
+		if slot <= 0 then return nil end
+		local it = pl.Items[slot]
+		local txt = Game.ItemsTxt[it.Number]
+		if (txt.EquipStat == 0 or txt.EquipStat == 1) and info(it.Number) then return it end
+	end
+	return hand(pl.ItemMainHand) or hand(pl.ItemExtraHand)
+end
+
+-- ore used on a character: reinforce its weapon. Returns nil to let the ore be smelted (Ctrl,
+-- or no weapon to work on), else the UseItemEffects result (0 keep, 2 consumed).
+function MF.WeaponOreUse(pl, item, oreGrade, oreNames, repairOk)
+	if Keys.IsPressed(const.Keys.CTRL) then return nil end
+	local it = target(pl)
+	if not it then return nil end
+	local i = info(it.Number)
+	local name = Game.ItemsTxt[it.Number].Name
+	if not it.Identified then return fail(Tx"The weapon must be identified first.") end
+	if it.Broken then return fail(Tx"The weapon is broken.") end
+	local L = levelOf(it)
+	if L == 0 and it.Charges ~= 0 then return fail(Tx"This weapon can't be reinforced.") end
+	local maxL = i.Unique and R.UniqueMax or R.RegularMax
+	if L >= maxL then return fail(string.format(Tx"%s is fully reinforced.", name)) end
+	local nextL = L + 1
+	local need = (i.Unique and R.Unique or R.Regular)[nextL]
+	local grade, pieces = need[1], need[2]
+	local g = oreGrade(item.Number)
+	if g ~= grade then
+		return fail(string.format(Tx"+%d needs %d piece(s) of %s ore.", nextL, pieces, oreNames[grade]))
+	end
+
+	local shop = inWeaponShop()
+	local gold = 0
+	if shop then
+		local master = masterSmith()
+		local cap = master and R.MasterMax or R.ShopMax
+		if i.Unique and not master then
+			return fail(Tx"Only a master smith can reinforce this weapon.")
+		end
+		if nextL > cap then
+			return fail(string.format(Tx"This smith can reinforce up to +%d; a master smith goes further.", cap))
+		end
+		gold = max(1, floor(Game.ItemsTxt[it.Number].Value * R.GoldShare * nextL + 0.5))
+		if Party.Gold < gold then
+			return fail(string.format(Tx"The smith asks %d gold for +%d.", gold, nextL))
+		end
+	else
+		if i.Unique then return fail(Tx"Only a master smith can reinforce this weapon.") end
+		local okRepair, msg = repairOk(pl, grade)
+		if not okRepair then return fail(msg) end
+	end
+
+	-- the cursor holds one piece; the rest from the backpack
+	local same = {}
+	for n in pairs(MF.OreItems or {}) do if oreGrade(n) == grade then same[n] = true end end
+	if pieces > 1 and countInBackpack(pl, same) < pieces - 1 then
+		return fail(string.format(Tx"+%d needs %d pieces of %s ore (%d more in %s's backpack).",
+			nextL, pieces, oreNames[grade], pieces - 1, pl.Name))
+	end
+	if pieces > 1 then takeFromBackpack(pl, same, pieces - 1) end
+	if gold > 0 then Party.Gold = Party.Gold - gold end
+	it.Charges = R.LevelTag + nextL
+	evt.PlaySound{12050}
+	if gold > 0 then
+		Game.ShowStatusText(string.format(Tx"The smith reinforces %s to +%d for %d gold.", name, nextL, gold))
+	else
+		Game.ShowStatusText(string.format(Tx"%s reinforces %s to +%d.", pl.Name, name, nextL))
+	end
+	return 2
+end
+
+---------------------------------------------------------------------------
+-- console
+---------------------------------------------------------------------------
+
+function MF.WeaponReinforceInfo(pl)
+	pl = pl or Party[max(Game.CurrentPlayer, 0)]
+	local out = {}
+	for _, slot in ipairs({pl.ItemMainHand, pl.ItemExtraHand, pl.ItemBow}) do
+		if slot > 0 then
+			local it = pl.Items[slot]
+			local i = info(it.Number)
+			if i then
+				out[#out + 1] = string.format("%s +%d: req %s %d, skill %s %d, meets %s, x%.2f",
+					Game.ItemsTxt[it.Number].Name, levelOf(it), i.ReqStat, i.Req, tostring(i.ReqSkill),
+					i.ReqPoints, tostring(meets(pl, it.Number)), damageMult(pl, it))
+			end
+		end
+	end
+	return table.concat(out, "\n")
+end

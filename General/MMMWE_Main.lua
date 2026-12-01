@@ -1359,6 +1359,8 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 				-- (0 for an immune monster).
 				local resFactor = t.Damage and t.Damage > 0 and math.max(0, t.Result) / t.Damage or 0
 				local mightBonus = (isCrossbow and DamageBonusStat[2] or DamageBonusStat[1]) * resFactor
+				-- (01.12.26) Might works through the bow's Might grade (MMMWE_WeaponReinforce.lua)
+				if MF.WeaponDamageMult then mightBonus = 0 end
 				t.Result = round(t.Result + t.Result*HighGround/4000 + mightBonus)
 				-- (01.12.26) a crossbow bolt hits harder up close: x1.2 within 1000 units,
 				-- falling evenly to x0.9 at 4000 and beyond
@@ -2433,7 +2435,9 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 	function DefineDurabilityString(ItNumber)
 		local item = Game.ItemsTxt[ItNumber]
 		if WItemSkills[item.Skill] then
-			return cachedCstring(string.format(Tx"Type: %s \nDurability: %s", EqType, durLine(ItNumber)))
+			-- (01.12.26) requirements, scaling and level (MMMWE_WeaponReinforce.lua)
+			local extra = MF.WeaponCardLines and MF.WeaponCardLines(ItNumber, DICharge) or ""
+			return cachedCstring(string.format(Tx"Type: %s \nDurability: %s", EqType, durLine(ItNumber)) .. extra)
 		-- (16.11.26) every piece that wears (MMMWE_ItemDurability.lua groups them by slot: body armor,
 		-- helm, belt, gauntlets, boots), not only Leather / Chain / Plate: robes, hats, crowns too
 		elseif AItemSkills[item.Skill] or item.EquipStat == 3 or (item.EquipStat >= 5 and item.EquipStat <= 9 and item.EquipStat ~= 7) then
@@ -2661,8 +2665,11 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 				local it = armed.Items[armed.ItemMainHand]
 				local p = MF.GetWeaponPenalty and MF.GetWeaponPenalty(it) or 0
 				local mult = weaponSkillDamageMult(armed, true)
-				if p > 0 or mult ~= 1 then
+				local scaled = MF.WeaponScaleRange and MF.ArmedWithWeapon and MF.ArmedWithWeapon(armed)
+				if p > 0 or mult ~= 1 or scaled then
 					local minD, maxD = armed:GetMeleeDamageMin(), armed:GetMeleeDamageMax()
+					-- (01.12.26) each hand's weapon part scaled (MMMWE_WeaponReinforce.lua)
+					if scaled then minD, maxD = MF.WeaponScaleRange(armed, minD, maxD) end
 					minD, maxD = round(minD * mult), round(maxD * mult)
 					d.edi, d.eax = penalizedRange(it, minD, maxD)
 					d:push(ret)
@@ -2732,6 +2739,13 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 			local BowS, BowM = SplitSkill(pl.Skills[5])
 			local minD, maxD = Bow.Mod1DiceCount + Bow.Mod2, Bow.Mod1DiceCount*Bow.Mod1DiceSides + Bow.Mod2
 			
+			-- (01.12.26) the bow's own damage scaled (level, grades, requirements) and no flat Might
+			-- bonus: MMMWE_WeaponReinforce.lua
+			if MF.WeaponDamageMult then
+				local m = MF.WeaponDamageMult(pl, pl.Items[pl.ItemBow])
+				minD, maxD = round(minD * m), round(maxD * m)
+				DamageBonusStat[1], DamageBonusStat[2] = 0, 0
+			end
 			minD = isCrossbow and minD + DamageBonusStat[2] + (BowM >= 4 and BowS or 0) or minD + DamageBonusStat[1] + (BowM >= 4 and BowS or 0)
 			maxD = isCrossbow and maxD + DamageBonusStat[2] + (BowM >= 4 and BowS or 0) or maxD + DamageBonusStat[1] + (BowM >= 4 and BowS or 0)
 			-- weapon skill damage, then a worn / damaged bow's penalty (as in combat)

@@ -18,7 +18,8 @@
 	Work: before each gem the work bar is filled to 100 with ore; the ore needed rises with
 	the number of upgrades on the gun. Two pieces of the same ore smelt into one of the next
 	grade (use ore on a character who isn't holding a blaster or wearing an energy shield
-	that can take more work).
+	that can take more work). (01.12.26) A character holding another weapon reinforces it
+	instead (MMMWE_WeaponReinforce.lua); with Ctrl the ore is smelted.
 
 	Energy shields (968, MMMWE_EnergyShield.lua) take upgrades the same way, on the same
 	gems and ore, when the character holds no blaster: Nova (warm gems), Recharge rate
@@ -450,11 +451,29 @@ local function smelt(pl, item)
 	return 0
 end
 
+-- (01.12.26) Repair skill check for working an ore grade (MMMWE_WeaponReinforce.lua too)
+local function repairOk(pl, grade)
+	local RS, RM = repairSkill(pl)
+	if RM < ORE_RM[grade] or RS < ORE_RS[grade] then
+		return false, string.format(Tx"Working %s ore needs Repair %d (%s).", ORE_NAMES[grade], ORE_RS[grade],
+			select(ORE_RM[grade], Tx"Novice", Tx"Expert", Tx"Master", Tx"Grand Master"))
+	end
+	return true
+end
+MF.OreItems = ORE
+
 local function useOre(pl, item)
 	local grade = ORE[item.Number]
 	if not grade then return end
 	local gun, _, what = upgradeTarget(pl)
-	if not gun then return smelt(pl, item) end
+	if not gun then
+		-- (01.12.26) a weapon in hand is reinforced (MMMWE_WeaponReinforce.lua); Ctrl smelts
+		if MF.WeaponOreUse then
+			local r = MF.WeaponOreUse(pl, item, function(n) return ORE[n] end, ORE_NAMES, repairOk)
+			if r then return r end
+		end
+		return smelt(pl, item)
+	end
 	if FIXED[gun.Number] then return fail(Tx"Its board was sealed by the Heavenly Forge: it can't be upgraded.") end
 	if gun.Broken then return fail(Tx"The blaster is broken.") end
 	local st = state(gun)
