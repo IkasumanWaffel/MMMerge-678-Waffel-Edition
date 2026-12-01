@@ -505,7 +505,7 @@ end
 -- character's weapon (Shift: the bow), all the ore from that character's backpack
 ---------------------------------------------------------------------------
 
-local LINE_HEIGHT, GAP, EXTRA_WIDTH = 20, 6, 60
+local LINE_HEIGHT, GAP, EXTRA_WIDTH = 20, 22, 40   -- GAP: the spacing of the menu topics
 local MAIN_SCREEN = 1   -- const.HouseScreens.Main
 
 local function lastMenuItem()
@@ -541,9 +541,11 @@ function events.GameInitialized2()
 			self.X, self.Wt = it.Left - EXTRA_WIDTH / 2, it.Width + EXTRA_WIDTH
 			self.Y, self.Ht = it.Top + it.Height + GAP, LINE_HEIGHT * 2
 			if p then
-				local have = countInBackpack(pl, sameOre(p.Grade))
-				self.Text = string.format(Tx"Reinforce to +%d\n%d %s (%d held), %d gold",
-					p.Next, p.Pieces, ORE_NAMES[p.Grade], have, p.Gold)
+				-- the ore in red while the character's backpack holds too little of it
+				local short = countInBackpack(pl, sameOre(p.Grade)) < p.Pieces
+				local ore = string.format("%d %s", p.Pieces, ORE_NAMES[p.Grade])
+				if short then ore = "\f63488" .. ore .. "\f00000" end
+				self.Text = string.format(Tx"Reinforce to +%d\n%s, %d gold", p.Next, ore, p.Gold)
 			else
 				self.Text = Tx"Reinforce: " .. (why or "")
 			end
