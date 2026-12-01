@@ -3,7 +3,7 @@
     python Tools/dragon_pack.py <in waffel.icons.lod> <out waffel.icons.lod>
 
 Art/DragonFather/*.png (cyan 0,252,252 background) go in under their file names: icons dfsword,
-dfshield, dfcrown, dfboots, dfglove, dfneck, dfeyeq, dfeyes; paperdoll pictures dfcrownv1-v5 and
+dfshield, dfcrown, dfboots, dfglove, dfneck, dfeyeq (Quiet Eye: the yellow eye), dfeyes (Still Eye: the orange slit-pupil eye, as on its HoMM 3 card); paperdoll pictures dfcrownv1-v5 and
 dfbootsv1, v2, v4, v5 (minotaurs wear no boots, as Ranger Boots' 7item117 has no v3).
 """
 import sys, os, glob
