@@ -11,7 +11,8 @@
 	  the dearest):  stat 10 + 60 x r,  skill 1 + 14 x r (any rank). Artifacts, relics and
 	  specials ask as much as the dearest item of their family.
 	  Only the base stat and the skill's own points count (no spells, potions or items), so buffs
-	  can't open a higher-tier weapon. Below a requirement the weapon's own damage is halved and
+	  can't open a higher-tier weapon. A staff takes the best of Might, Intellect and
+	  Personality. Below a requirement the weapon's own damage is halved and
 	  its bonus (Mod2) adds nothing to the attack.
 
 	Scaling
@@ -100,7 +101,7 @@ local FAMILY = {
 	["Flail"]            = {"B", "E", "Might", Pool = "Mace"},
 	["Hammer"]           = {"A", nil, "Might"},
 	["Warhammer"]        = {"A", nil, "Might"},
-	["Staff"]            = {"D", "D", "Might", Magic = "C"},   -- + the better of Intellect / Personality
+	["Staff"]            = {"D", "D", "Any", Magic = "C"},   -- requirement: Might, Intellect or Personality   -- + the better of Intellect / Personality
 	["Longbow"]          = {"E", "B", "Accuracy"},
 	["Bow"]              = {"E", "B", "Accuracy", Pool = "Longbow"},
 	["Crossbow"]         = {nil, nil, "Might"},
@@ -203,7 +204,9 @@ end
 -- requirements and damage
 ---------------------------------------------------------------------------
 
+-- "Any" (staves): the best of base Might, Intellect and Personality (01.12.26)
 local function baseStat(pl, stat)
+	if stat == "Any" then return max(pl.MightBase, pl.IntellectBase, pl.PersonalityBase) end
 	return stat == "Accuracy" and pl.AccuracyBase or pl.MightBase
 end
 
@@ -313,7 +316,7 @@ end
 -- tooltip
 ---------------------------------------------------------------------------
 
-local STAT_TEXT = {Might = Tx"Might", Accuracy = Tx"Accuracy"}
+local STAT_TEXT = {Might = Tx"Might", Accuracy = Tx"Accuracy", Any = Tx"Might, Intellect or Personality"}
 local SKILL_TEXT = {[SK.Staff] = Tx"Staff", [SK.Sword] = Tx"Sword", [SK.Dagger] = Tx"Dagger",
 	[SK.Axe] = Tx"Axe", [SK.Spear] = Tx"Spear", [SK.Bow] = Tx"Bow", [SK.Mace] = Tx"Mace"}
 local RED, WHITE = "\f63488", "\f00000"
