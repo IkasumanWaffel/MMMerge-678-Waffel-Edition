@@ -3661,5 +3661,9 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 			flightState = nil
 		end
 	end
-	
 
+-- (02.12.26) every NPC shows up to 6 topics (the game's own limit is 4): the smith's apprentice,
+-- the engineer's Tech Repair and Blaster Modifications, ... (MMMWE_SmithApprentice.lua)
+function events.GameInitialized2()
+	if Game.DialogTopicsLimit then Game.DialogTopicsLimit = 6 end
+end
