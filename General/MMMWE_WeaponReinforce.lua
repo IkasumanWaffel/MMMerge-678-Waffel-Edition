@@ -53,6 +53,17 @@
 	  The level is kept in the item's Charges (LEVEL_TAG + level): an identified weapon's Charges
 	  are otherwise empty (MMMWE_Main.lua packs hidden bonuses there only while unidentified).
 
+	Infusion (01.12.26)
+	  A gem set into a regular weapon shifts its grades (INFUSIONS below): Heavy (warm gems:
+	  Might +2 letters, no Accuracy or magic grade, asks Might), Sharp (blue: Might -1, Accuracy
+	  +2, asks Accuracy), Arcane (purple: Might and Accuracy -1, magic at least C, asks Might,
+	  Intellect or Personality), Raw (green: all -2, x1.25 damage, two thirds of the stat
+	  requirement), Refined (diamond: Might and Accuracy +1, x0.85 damage). The gem must be worth
+	  half the weapon's price. At a weapon shop the apprentice does it for a quarter of the price
+	  (MMMWE_SmithApprentice.lua), in the field a Repair Master (the gem used on the character).
+	  Not on unique weapons; crossbows take only Raw. Kept in Charges with the level:
+	  LevelTag + 100 x infusion + level.
+
 	Console: Merge.Functions.WeaponReinforceInfo(player)
 --]]
 
@@ -190,25 +201,46 @@ MF.WeaponInfo = info
 -- level
 ---------------------------------------------------------------------------
 
+-- Charges of a reinforced or infused weapon: LevelTag + 100 x infusion + level
+-- (infusion 0 standard, 1 Heavy ... 5 Refined, see INFUSIONS). Returns level, infusion, or nil
+-- for anything else.
+local function decode(ch)
+	local c = (ch or 0) - R.LevelTag
+	if c < 1 or c > 599 then return nil end
+	local L, inf = c % 100, floor(c / 100)
+	if L > R.RegularMax then return nil end
+	return L, inf
+end
+
+local function encode(L, inf)
+	if L == 0 and inf == 0 then return 0 end
+	return R.LevelTag + 100 * inf + L
+end
+
 local function levelOf(it)
 	if not it or it.Number <= 0 then return 0 end
-	local c = it.Charges - R.LevelTag
-	if c >= 1 and c <= R.RegularMax then return c end
-	return 0
+	return (decode(it.Charges)) or 0
 end
 MF.WeaponLevel = levelOf
 
--- level read from a raw Charges value (the tooltip)
+local function infusionOf(it)
+	if not it or it.Number <= 0 then return 0 end
+	local _, inf = decode(it.Charges)
+	return inf or 0
+end
+MF.WeaponInfusion = infusionOf
+
+-- level and infusion read from a raw Charges value (the tooltip)
 local function levelOfCharges(ch)
-	local c = (ch or 0) - R.LevelTag
-	return (c >= 1 and c <= R.RegularMax) and c or 0
+	local L, inf = decode(ch)
+	return L or 0, inf or 0
 end
 
--- the level of item number n with these Charges, 0 for anything that isn't a reinforced weapon
--- (MMMWE_Main.lua hides such a weapon's Charges line on its card)
+-- true if item number n with these Charges is a reinforced or infused weapon (MMMWE_Main.lua
+-- hides such a weapon's Charges line on its card); kept as a level for the old callers
 function MF.WeaponLevelFromCharges(n, ch)
 	if not n or n <= 0 or not info(n) then return 0 end
-	return levelOfCharges(ch)
+	return decode(ch) and 1 or 0
 end
 
 local function gradeAt(g, level, unique)
@@ -216,6 +248,61 @@ local function gradeAt(g, level, unique)
 	if unique then return g end
 	local i = ORDER:find(g, 1, true) + (level >= 4 and 1 or 0) + (level >= 8 and 1 or 0)
 	return ORDER:sub(min(i, #ORDER), min(i, #ORDER))
+end
+
+---------------------------------------------------------------------------
+-- infusion (01.12.26, Docs: "Weapon infusion (draft)"): a gem set by the apprentice of a weapon
+-- shop (MMMWE_SmithApprentice.lua) or in the field with Repair at Master. Gem colours by
+-- MMMWE_Blasters.lua's GEM table (1 warm, 2 blue, 3 purple, 4 green, 0 diamond).
+--   M / A / X: letters added to the Might / Accuracy / magic grade (false: no such scaling;
+--   X "C": at least C); Base: x the weapon's own damage; Req: the stat it asks for instead;
+--   ReqMul: x the stat requirement.
+---------------------------------------------------------------------------
+
+local INFUSIONS = {
+	{Key = "Heavy",   Name = Tx"Heavy",   Spec = 1, M = 2,  A = false, X = false, Req = "Might"},
+	{Key = "Sharp",   Name = Tx"Sharp",   Spec = 2, M = -1, A = 2,     X = false, Req = "Accuracy"},
+	{Key = "Arcane",  Name = Tx"Arcane",  Spec = 3, M = -1, A = -1,    X = "C",   Req = "Any"},
+	{Key = "Raw",     Name = Tx"Raw",     Spec = 4, M = -2, A = -2,    X = -2,    Base = 1.25, ReqMul = 2 / 3},
+	{Key = "Refined", Name = Tx"Refined", Spec = 0, M = 1,  A = 1,     Base = 0.85},
+}
+MF.WeaponInfusions = INFUSIONS
+R.InfuseGemShare  = 0.5    -- the gem must be worth at least this share of the weapon's price
+R.InfuseGoldShare = 0.25   -- gold at a shop, x the weapon's price (taking one out: the same)
+R.InfuseRepairMastery = 3  -- field work: Repair at Master or better
+
+local function shift(g, d)
+	if not g or d == false then return nil end
+	if d == nil then return g end
+	if type(d) == "string" then
+		return (g and ORDER:find(g, 1, true) >= ORDER:find(d, 1, true)) and g or d
+	end
+	local i = ORDER:find(g, 1, true) + d
+	if i < 1 then return nil end
+	return ORDER:sub(min(i, #ORDER), min(i, #ORDER))
+end
+
+-- the grades of a weapon at level L with infusion inf: Might, Accuracy, magic
+local function grades(i, L, inf)
+	local f = FAMILY[i.Fam]
+	local gm, ga, gx = gradeAt(f[1], L, i.Unique), gradeAt(f[2], L, i.Unique), gradeAt(f.Magic, L, i.Unique)
+	local x = INFUSIONS[inf or 0]
+	if x then
+		gm, ga = shift(gm, x.M), shift(ga, x.A)
+		if type(x.X) == "string" then gx = shift(gx, x.X) or x.X else gx = shift(gx, x.X) end
+	end
+	return gm, ga, gx
+end
+
+-- the stat a weapon asks for and how much
+local function requirement(i, inf)
+	local x = INFUSIONS[inf or 0]
+	local stat, req = i.ReqStat, i.Req
+	if x then
+		stat = x.Req or stat
+		if x.ReqMul then req = floor(req * x.ReqMul + 0.5) end
+	end
+	return stat, req
 end
 
 ---------------------------------------------------------------------------
@@ -228,11 +315,13 @@ local function baseStat(pl, stat)
 	return stat == "Accuracy" and pl.AccuracyBase or pl.MightBase
 end
 
--- true if pl meets the weapon's requirements (base stat, the skill's own points)
-local function meets(pl, n)
+-- true if pl meets the weapon's requirements (base stat, the skill's own points); inf: the
+-- weapon's infusion (changes the stat and its amount)
+local function meets(pl, n, inf)
 	local i = info(n)
 	if not i then return true end
-	if baseStat(pl, i.ReqStat) < i.Req then return false end
+	local stat, req = requirement(i, inf)
+	if baseStat(pl, stat) < req then return false end
 	if i.ReqSkill then
 		local S = SplitSkill(pl.Skills[i.ReqSkill])
 		if (S or 0) < i.ReqPoints then return false end
@@ -248,16 +337,14 @@ local function damageMult(pl, it)
 	if not it or it.Number <= 0 then return 1 end
 	local i = info(it.Number)
 	if not i then return 1 end
-	local L = levelOf(it)
-	local f = FAMILY[i.Fam]
-	local gm, ga = gradeAt(f[1], L, i.Unique), gradeAt(f[2], L, i.Unique)
-	local gx = gradeAt(f.Magic, L, i.Unique)
+	local L, inf = levelOf(it), infusionOf(it)
+	local gm, ga, gx = grades(i, L, inf)
 	local s = 1
 	if gm then s = s + R.Grade[gm] * effect(pl:GetMight()) / 40 end
 	if ga then s = s + R.Grade[ga] * effect(pl:GetAccuracy()) / 40 end
 	if gx then s = s + R.Grade[gx] * max(effect(pl:GetIntellect()), effect(pl:GetPersonality())) / 40 end
-	local m = (1 + R.PerLevel * L) * s
-	if not meets(pl, it.Number) then m = m * R.UnmetDamage end
+	local m = (1 + R.PerLevel * L) * s * (INFUSIONS[inf] and INFUSIONS[inf].Base or 1)
+	if not meets(pl, it.Number, inf) then m = m * R.UnmetDamage end
 	return m
 end
 MF.WeaponDamageMult = damageMult
@@ -306,7 +393,7 @@ end
 -- AttackPerLevelUnique); with a requirement missed the weapon's bonus (Mod2) and its level add
 -- nothing
 local function attackChange(pl, it)
-	if not meets(pl, it.Number) then return -Game.ItemsTxt[it.Number].Mod2 end
+	if not meets(pl, it.Number, infusionOf(it)) then return -Game.ItemsTxt[it.Number].Mod2 end
 	local i = info(it.Number)
 	return levelOf(it) * (i.Unique and R.AttackPerLevelUnique or R.AttackPerLevel)
 end
@@ -335,13 +422,13 @@ local function anyUnmet(pl, ranged)
 		local slot = pl.ItemBow
 		if slot > 0 and not pl.Items[slot].Broken then
 			local n = pl.Items[slot].Number
-			return info(n) ~= nil and not meets(pl, n)
+			return info(n) ~= nil and not meets(pl, n, infusionOf(pl.Items[slot]))
 		end
 		return false
 	end
 	for _, slot in ipairs({pl.ItemMainHand, pl.ItemExtraHand}) do
 		local it = handWeapon(pl, slot)
-		if it and not meets(pl, it.Number) then return true end
+		if it and not meets(pl, it.Number, infusionOf(it)) then return true end
 	end
 	return false
 end
@@ -379,20 +466,19 @@ function MF.WeaponCardLines(n, charges)
 	local i = info(n)
 	if not i then return "" end
 	local pl = Party[max(Game.CurrentPlayer, 0)]
-	local L = levelOfCharges(charges)
-	local req = string.format("%s %d", STAT_TEXT[i.ReqStat], i.Req)
-	if pl and baseStat(pl, i.ReqStat) < i.Req then req = RED .. req .. WHITE end
+	local L, inf = levelOfCharges(charges)
+	local stat, need = requirement(i, inf)
+	local req = string.format("%s %d", STAT_TEXT[stat], need)
+	if pl and baseStat(pl, stat) < need then req = RED .. req .. WHITE end
 	if i.ReqSkill then
 		local s = string.format("%s %d", SKILL_TEXT[i.ReqSkill] or "", i.ReqPoints)
 		if pl and (SplitSkill(pl.Skills[i.ReqSkill]) or 0) < i.ReqPoints then s = RED .. s .. WHITE end
 		req = req .. ", " .. s
 	end
-	local f = FAMILY[i.Fam]
-	local gm, ga = gradeAt(f[1], L, i.Unique), gradeAt(f[2], L, i.Unique)
+	local gm, ga, gx = grades(i, L, inf)
 	local sc = {}
 	if gm then sc[#sc + 1] = string.format("%s %s", STAT_TEXT.Might, gm) end
 	if ga then sc[#sc + 1] = string.format("%s %s", STAT_TEXT.Accuracy, ga) end
-	local gx = gradeAt(f.Magic, L, i.Unique)
 	if gx then sc[#sc + 1] = string.format("%s %s", Tx"Intellect/Personality", gx) end
 	local line2 = #sc > 0 and string.format(Tx"Scaling: %s", table.concat(sc, ", ")) or Tx"Scaling: none"
 	local maxL = i.Unique and R.UniqueMax or R.RegularMax
@@ -400,6 +486,7 @@ function MF.WeaponCardLines(n, charges)
 	if L > 0 then
 		line2 = line2 .. string.format(Tx" (attack +%d)", L * (i.Unique and R.AttackPerLevelUnique or R.AttackPerLevel))
 	end
+	if INFUSIONS[inf] then line2 = line2 .. string.format(Tx"\nInfusion: %s", INFUSIONS[inf].Name) end
 	return string.format(Tx"\nRequires: %s\n%s", req, line2)
 end
 
@@ -501,7 +588,7 @@ local function plan(pl, it, shop, repairOk)
 	if not it.Identified then return nil, Tx"The weapon must be identified first.", nil, Tx"Not identified" end
 	if it.Broken then return nil, Tx"The weapon is broken.", nil, Tx"Broken" end
 	local L = levelOf(it)
-	if L == 0 and it.Charges ~= 0 then return nil, Tx"This weapon can't be reinforced.", nil, Tx"Can't be reinforced" end
+	if not decode(it.Charges) and it.Charges ~= 0 then return nil, Tx"This weapon can't be reinforced.", nil, Tx"Can't be reinforced" end
 	local maxL = i.Unique and R.UniqueMax or R.RegularMax
 	if L >= maxL then return nil, string.format(Tx"%s is fully reinforced.", name), nil, Tx"Fully reinforced" end
 	local nextL = L + 1
@@ -528,7 +615,7 @@ end
 
 local function apply(pl, p)
 	if p.Gold > 0 then Party.Gold = Party.Gold - p.Gold end
-	p.It.Charges = R.LevelTag + p.Next
+	p.It.Charges = encode(p.Next, infusionOf(p.It))
 	evt.PlaySound{12050}
 	if p.Gold > 0 then
 		Game.ShowStatusText(string.format(Tx"The smith reinforces %s to +%d for %d gold.", p.Name, p.Next, p.Gold))
@@ -557,6 +644,120 @@ function MF.WeaponOreUse(pl, item, oreGrade, oreNames, repairOk)
 	end
 	if p.Pieces > 1 then takeFromBackpack(pl, same, p.Pieces - 1) end
 	apply(pl, p)
+	return 2
+end
+
+---------------------------------------------------------------------------
+-- infusing (01.12.26): at a weapon shop through the apprentice (gold), in the field with Repair
+-- at Master (no gold). The weapon: the one in hand, else the bow (Shift: the bow).
+---------------------------------------------------------------------------
+
+local function infuseTarget(pl)
+	local it = target(pl)
+	if it then return it end
+	local slot = pl.ItemBow
+	if slot > 0 and info(pl.Items[slot].Number) then return pl.Items[slot] end
+	return nil
+end
+
+-- the cheapest gem of a colour worth at least minValue in pl's backpack: its item number
+local function gemFor(pl, spec, minValue)
+	local best, bestV
+	for _, idx in pl.Inventory do
+		if idx > 0 then
+			local n = pl.Items[idx].Number
+			if (MF.GemSpec or {})[n] == spec then
+				local v = Game.ItemsTxt[n].Value
+				if v >= minValue and (not bestV or v < bestV) then best, bestV = n, v end
+			end
+		end
+	end
+	return best
+end
+
+local GEM_COLOUR = {[1] = Tx"warm", [2] = Tx"blue", [3] = Tx"purple", [4] = Tx"green", [0] = Tx"diamond"}
+
+-- what infusion k of the weapon pl holds takes. shop: gold. gemN: a gem already chosen (the
+-- field), else the cheapest fitting one from the backpack. Returns a plan or nil, the reason.
+local function infusePlan(pl, k, shop, gemN)
+	local x = INFUSIONS[k]
+	local it = infuseTarget(pl)
+	if not it then return nil, Tx"Hold the weapon to infuse." end
+	local i = info(it.Number)
+	local txt = Game.ItemsTxt[it.Number]
+	if not it.Identified then return nil, Tx"The weapon must be identified first." end
+	if it.Broken then return nil, Tx"The weapon is broken." end
+	if i.Unique then return nil, Tx"Famous weapons keep their own nature: they can't be infused." end
+	if i.Fam == "Crossbow" and x.Key ~= "Raw" then return nil, Tx"A crossbow takes only a Raw infusion." end
+	if not decode(it.Charges) and it.Charges ~= 0 then return nil, Tx"This weapon can't be infused." end
+	if infusionOf(it) == k then return nil, string.format(Tx"%s is %s already.", txt.Name, x.Name) end
+	local minValue = math.ceil(txt.Value * R.InfuseGemShare)
+	if gemN then
+		if (MF.GemSpec or {})[gemN] ~= x.Spec then return nil, Tx"That gem doesn't fit this infusion." end
+		if Game.ItemsTxt[gemN].Value < minValue then
+			return nil, string.format(Tx"This weapon wants a gem worth at least %d gold.", minValue)
+		end
+	else
+		gemN = gemFor(pl, x.Spec, minValue)
+		if not gemN then
+			return nil, string.format(Tx"%s needs a %s gem worth at least %d gold in %s's backpack.",
+				x.Name, GEM_COLOUR[x.Spec], minValue, pl.Name)
+		end
+	end
+	local gold = shop and max(1, floor(txt.Value * R.InfuseGoldShare + 0.5)) or 0
+	return {It = it, Name = txt.Name, Inf = k, Gem = gemN, Gold = gold}
+end
+MF.WeaponInfusePlan = infusePlan
+
+-- the apprentice's work (MMMWE_SmithApprentice.lua): infusion k with a gem from the backpack
+function MF.WeaponInfuse(pl, k)
+	local p, why = infusePlan(pl, k, true)
+	if not p then return fail(why) end
+	if Party.Gold < p.Gold then return fail(string.format(Tx"The infusion costs %d gold.", p.Gold)) end
+	if not takeFromBackpack(pl, {[p.Gem] = true}, 1) then return fail(Tx"The gem is gone.") end
+	Party.Gold = Party.Gold - p.Gold
+	p.It.Charges = encode(levelOf(p.It), k)
+	evt.PlaySound{12050}
+	Game.ShowStatusText(string.format(Tx"%s is infused: %s (%s, %d gold).", p.Name, INFUSIONS[k].Name,
+		Game.ItemsTxt[p.Gem].Name, p.Gold))
+	return true
+end
+
+-- taking an infusion out: the gold, the gem is lost
+function MF.WeaponUninfuseCost(pl)
+	local it = infuseTarget(pl)
+	if not it or infusionOf(it) == 0 then return nil end
+	return max(1, floor(Game.ItemsTxt[it.Number].Value * R.InfuseGoldShare + 0.5)), it
+end
+
+function MF.WeaponUninfuse(pl)
+	local gold, it = MF.WeaponUninfuseCost(pl)
+	if not gold then return fail(Tx"The weapon in hand has no infusion.") end
+	if Party.Gold < gold then return fail(string.format(Tx"Taking the infusion out costs %d gold.", gold)) end
+	Party.Gold = Party.Gold - gold
+	it.Charges = encode(levelOf(it), 0)
+	evt.PlaySound{12050}
+	Game.ShowStatusText(string.format(Tx"%s is a standard weapon again.", Game.ItemsTxt[it.Number].Name))
+	return true
+end
+
+-- a gem used on a character holding a weapon (no blaster): field infusion with Repair at Master
+-- (MMMWE_Blasters.lua's useGem). Returns nil to leave the gem to the blasters' message.
+function MF.WeaponGemUse(pl, item, repairSkill)
+	local spec = (MF.GemSpec or {})[item.Number]
+	if spec == nil or not infuseTarget(pl) then return nil end
+	local k
+	for j, x in ipairs(INFUSIONS) do if x.Spec == spec then k = j end end
+	if not k then return nil end
+	local RS, RM = repairSkill(pl)
+	if (RM or 0) < R.InfuseRepairMastery then
+		return fail(Tx"Infusing a weapon in the field needs Repair at Master; a weapon shop's apprentice does it for gold.")
+	end
+	local p, why = infusePlan(pl, k, false, item.Number)
+	if not p then return fail(why) end
+	p.It.Charges = encode(levelOf(p.It), k)
+	evt.PlaySound{12050}
+	Game.ShowStatusText(string.format(Tx"%s infuses %s: %s.", pl.Name, p.Name, INFUSIONS[k].Name))
 	return 2
 end
 
@@ -644,7 +845,7 @@ function events.Tick()
 			if slot > 0 then
 				local n = pl.Items[slot].Number
 				local inf = info(n)
-				if inf and inf.Unique then key = key .. n .. (meets(pl, n) and "+" or "-") end
+				if inf and inf.Unique then key = key .. n .. (meets(pl, n) and "+" or "-") end   -- unique: no infusion
 			end
 		end
 		local idx = Party.PlayersIndexes[i]
@@ -667,7 +868,7 @@ function MF.WeaponReinforceInfo(pl)
 			if i then
 				out[#out + 1] = string.format("%s +%d: req %s %d, skill %s %d, meets %s, x%.2f",
 					Game.ItemsTxt[it.Number].Name, levelOf(it), i.ReqStat, i.Req, tostring(i.ReqSkill),
-					i.ReqPoints, tostring(meets(pl, it.Number)), damageMult(pl, it))
+					i.ReqPoints, tostring(meets(pl, it.Number, infusionOf(it))), damageMult(pl, it))
 			end
 		end
 	end

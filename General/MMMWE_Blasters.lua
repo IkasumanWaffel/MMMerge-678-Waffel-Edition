@@ -119,6 +119,7 @@ local GEM = {
 	[2056] = 0, [2057] = 2, [2058] = 1, [2059] = 1, [2060] = 3, [2061] = 4, [2062] = 3, [2063] = 1, [2064] = 4, [2065] = 2,
 }
 B.Gems, B.Ores = GEM, ORE
+MF.GemSpec = GEM   -- (01.12.26) gem colours for weapon infusion (MMMWE_WeaponReinforce.lua)
 
 ---------------------------------------------------------------------------
 -- state
@@ -513,7 +514,14 @@ local function useGem(pl, item)
 	if not spec then return end
 	local gun, SPECS, what = upgradeTarget(pl)
 	if gun and FIXED[gun.Number] then return fail(Tx"Its board was sealed by the Heavenly Forge: it can't be upgraded.") end
-	if not gun then return fail(Tx"Hold a blaster in the main hand or wear an energy shield to install a gem.") end
+	if not gun then
+		-- (01.12.26) a weapon in hand is infused (MMMWE_WeaponReinforce.lua, Repair at Master)
+		if MF.WeaponGemUse then
+			local r = MF.WeaponGemUse(pl, item, repairSkill)
+			if r then return r end
+		end
+		return fail(Tx"Hold a blaster in the main hand or wear an energy shield to install a gem.")
+	end
 	if gun.Broken then return fail(Tx"The blaster is broken.") end
 	if spec == 0 then spec = specFromKeys() end
 	local st = state(gun)

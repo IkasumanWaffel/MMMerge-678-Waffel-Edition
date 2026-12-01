@@ -4,7 +4,9 @@
 	An apprentice (NPC 715, an unused "contest winner" row, renamed) waits in the weapon shop the
 	party enters (EnterHouse) and, on each map, in its first weapon shop with room. He explains
 	the smiths' work of MMMWE_WeaponReinforce.lua: reinforcement, ore, requirements and scaling,
-	the master smiths. Infusion gets its topic once it is in the game (A.Infusion).
+	the master smiths, and (01.12.26) infuses weapons with gems: "Infusing a weapon" opens one topic
+	per infusion for the weapon the current character holds (Shift: the bow), and "Take out" on the
+	infusion it has.
 
 	A house shows at most A.MaxInHouse people: the game crashes past that (see
 	MMMWE_RepHerald.lua).
@@ -17,7 +19,7 @@ local A = {
 	NPC = 715, Pic = 898,
 	MaxInHouse = 6,
 	WeaponShop = 1,       -- house type
-	Infusion = false,     -- the infusion topic (not in the game yet)
+	Infusion = true,      -- (01.12.26) infusion is in: his Infuse topics (MMMWE_WeaponReinforce.lua)
 }
 MF.SmithApprenticeSettings = A
 
@@ -107,4 +109,52 @@ topic(2, "Requirements", Tx"Requirements and scaling", Tx"\"A weapon asks someth
 
 topic(3, "Masters", Tx"Master smiths", Tx"\"Master smiths work past +6 and on the famous weapons. In Enroth there's the one in Paradise Valley. In Antagarich, Celeste has one and so does the Pit, if you're welcome there. Here in Jadame, the Island of Regna has one, and the smiths of Garrote Gorge and Balthazar's Lair will take your work once they count you as allies.\"")
 
-topic(4, "Infusion", Tx"Infusion", Tx"\"The master's been trying something new with gems and the forge. Ask again later.\"")
+topic(5, "Infusion", Tx"About infusion", Tx"\"That's my part of the trade: setting a gem into a common weapon so it suits the one who swings it. The reinforcing stays as it was.\n\nA warm gem makes it Heavy: it draws far more on Might and nothing on the eye. A blue one makes it Sharp: the other way round. A purple one, Arcane: it draws on the mind or the spirit, like a staff, for those who think more than they lift. A green one, Raw: hits harder at once, grows little with you, and asks a third less. A diamond, Refined: a bit more of both Might and Accuracy, but a lighter blow.\n\nThe gem must be worth at least half the weapon's price, and I ask a quarter of it in gold. A new gem replaces the old infusion; taking one out costs the same gold. Famous weapons I won't touch, and a crossbow takes only Raw. If your hands know Repair as a Master, set the gem yourself: use it on the one holding the weapon.\"")
+
+-- the work: a branch with one topic per infusion and Back
+local function current()
+	return Party[math.max(Game.CurrentPlayer, 0)]
+end
+
+Quest{
+	Name = "MMMWE_SmithApprentice_InfuseMenu",
+	NPC = A.NPC, Slot = 4, Quest = false,
+	CanShow = function() return A.Infusion and MF.WeaponInfusions ~= nil end,
+	Texts = {Topic = Tx"Infusing a weapon"},
+	Execute = function() QuestBranchScreen("Infuse") end,
+}
+
+for k = 1, 5 do
+	Quest{
+		Name = "MMMWE_SmithApprentice_Infuse" .. k,
+		NPC = A.NPC, Branch = "Infuse", Slot = k - 1, Quest = false,
+		CanShow = function() return MF.WeaponInfusions ~= nil end,
+		GetTopic = function()
+			local x = MF.WeaponInfusions[k]
+			local pl = current()
+			local gold = MF.WeaponUninfuseCost(pl)
+			local it = gold and select(2, MF.WeaponUninfuseCost(pl))
+			if it and MF.WeaponInfusion(it) == k then
+				return string.format(Tx"Take out %s (%d gold)", x.Name, gold)
+			end
+			local p = MF.WeaponInfusePlan(pl, k, true)
+			if p then return string.format(Tx"%s: %s, %d gold", x.Name, Game.ItemsTxt[p.Gem].Name, p.Gold) end
+			return string.format(Tx"%s (can't)", x.Name)
+		end,
+		Execute = function()
+			local pl = current()
+			local gold, it = MF.WeaponUninfuseCost(pl)
+			if it and MF.WeaponInfusion(it) == k then MF.WeaponUninfuse(pl) return end
+			local p, why = MF.WeaponInfusePlan(pl, k, true)
+			if not p then Message(why) return end
+			MF.WeaponInfuse(pl, k)
+		end,
+	}
+end
+
+Quest{
+	Name = "MMMWE_SmithApprentice_InfuseBack",
+	NPC = A.NPC, Branch = "Infuse", Slot = 5, Quest = false,
+	Texts = {Topic = Tx"Back"},
+	Execute = function() ExitQuestBranch() end,
+}
