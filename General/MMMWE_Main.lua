@@ -2599,6 +2599,7 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 		-- description. Added to the Type / Durability text they overlapped the weapon line, and
 		-- added to the weapon line (a printf format into the game's own buffer) they crashed it.
 		if MF.WeaponNotes then pcall(MF.WeaponNotes, IN, DICharge) end
+		if MF.DragonSetNotes then pcall(MF.DragonSetNotes, IN) end   -- (02.12.26) MMMWE_DragonFather.lua
 		if MF.SpellBookNotes then MF.SpellBookNotes(IN) end   -- who can learn a spellbook's spell
 		if MF.PotionNotes then MF.PotionNotes(IN) end         -- a potion's known recipes (MMMWE_Alchemy.lua)
 

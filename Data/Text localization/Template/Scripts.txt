@@ -112,10 +112,10 @@ The stake of %d gold is returned
 # General/MMMWE_ArcomageBets.lua:168
 You lose the bet of %d gold	
 
-# General/MMMWE_ArmorEffects.lua:109
+# General/MMMWE_ArmorEffects.lua:129
 %s's chain mail turns the blow aside	
 
-# General/MMMWE_ArmorEffects.lua:136
+# General/MMMWE_ArmorEffects.lua:259
 dodge %+.1f%%, recovery %+d, shrug off %.1f%%, plate HR x%.1f	
 
 # General/MMMWE_ArtifactRestrictions.lua:44, General/MMMWE_Resources.lua:458
@@ -301,217 +301,223 @@ Female
 # General/MMMWE_ArtifactRestrictions.lua:309
  The undead suffer no loss of resistance.	
 
-# General/MMMWE_Blasters.lua:76
+# General/MMMWE_Blasters.lua:77
 Emitter	
 
-# General/MMMWE_Blasters.lua:76
+# General/MMMWE_Blasters.lua:77
 Capacitor	
 
-# General/MMMWE_Blasters.lua:76
+# General/MMMWE_Blasters.lua:77
 Disruptor	
 
-# General/MMMWE_Blasters.lua:76, General/MMMWE_Blasters.lua:1103
+# General/MMMWE_Blasters.lua:77, General/MMMWE_Blasters.lua:1130
 Power cell	
 
-# General/MMMWE_Blasters.lua:79
+# General/MMMWE_Blasters.lua:80
 Nova	
 
-# General/MMMWE_Blasters.lua:79
+# General/MMMWE_Blasters.lua:80
 Recharge rate	
 
-# General/MMMWE_Blasters.lua:79
+# General/MMMWE_Blasters.lua:80
 Recharge delay	
 
-# General/MMMWE_Blasters.lua:79
+# General/MMMWE_Blasters.lua:80
 Capacity	
 
-# General/MMMWE_Blasters.lua:253
+# General/MMMWE_Blasters.lua:255
 energy shield	
 
-# General/MMMWE_Blasters.lua:354
+# General/MMMWE_Blasters.lua:356
 %s %s  %s %s\n%s %s  %s %s\nUpgrades: %d/%d   Work: %d%%%%\nCharge: %d%%%%	
 
-# General/MMMWE_Blasters.lua:358
+# General/MMMWE_Blasters.lua:360
 \nDisruptor: double damage against constructs	
 
-# General/MMMWE_Blasters.lua:381
+# General/MMMWE_Blasters.lua:383
 %s %s  %s %s\n%s %s  %s %s\nUpgrades: %d/%d   Work: %d%%%%\nCharge: %d%%%%%s	
 
-# General/MMMWE_Blasters.lua:388
+# General/MMMWE_Blasters.lua:390
 Board: empty	
 
-# General/MMMWE_Blasters.lua:390
+# General/MMMWE_Blasters.lua:392
 Board: %s %d, %s %d, %s %d, %s %d   Work: %d%%%%	
 
-# General/MMMWE_Blasters.lua:434
+# General/MMMWE_Blasters.lua:436
 Stalt can't be refined any further.	
 
-# General/MMMWE_Blasters.lua:438
+# General/MMMWE_Blasters.lua:440
 Smelting %s needs Repair %d (%s), %s has %d (%s).	
 
-# General/MMMWE_Blasters.lua:439, General/MMMWE_Blasters.lua:440, General/MMMWE_Blasters.lua:476, General/MMMWE_Blasters.lua:519, General/MMMWE_Blasters.lua:552, General/MMMWE_Blasters.lua:609, General/MMMWE_CustomClassEditor.lua:570, General/MMMWE_CustomClasses.lua:145, General/MMMWE_CustomClasses.lua:575, General/MMMWE_SpellBookInfo.lua:19, Global/MMMWE_ExtraSkillTeachers.lua:45
+# General/MMMWE_Blasters.lua:441, General/MMMWE_Blasters.lua:442, General/MMMWE_Blasters.lua:460, General/MMMWE_Blasters.lua:496, General/MMMWE_Blasters.lua:546, General/MMMWE_Blasters.lua:579, General/MMMWE_Blasters.lua:636, General/MMMWE_CustomClassEditor.lua:570, General/MMMWE_CustomClasses.lua:145, General/MMMWE_CustomClasses.lua:575, General/MMMWE_SpellBookInfo.lua:19, Global/MMMWE_ExtraSkillTeachers.lua:53
 Novice	
 
-# General/MMMWE_Blasters.lua:439, General/MMMWE_Blasters.lua:440, General/MMMWE_Blasters.lua:476, General/MMMWE_Blasters.lua:519, General/MMMWE_Blasters.lua:552, General/MMMWE_Blasters.lua:609, General/MMMWE_CustomClassEditor.lua:570, General/MMMWE_CustomClasses.lua:145, General/MMMWE_CustomClasses.lua:575, General/MMMWE_SpellBookInfo.lua:19, Global/MMMWE_ExtraSkillTeachers.lua:45, Global/MMMWE_ExtraSkillTeachers.lua:46
+# General/MMMWE_Blasters.lua:441, General/MMMWE_Blasters.lua:442, General/MMMWE_Blasters.lua:460, General/MMMWE_Blasters.lua:496, General/MMMWE_Blasters.lua:546, General/MMMWE_Blasters.lua:579, General/MMMWE_Blasters.lua:636, General/MMMWE_CustomClassEditor.lua:570, General/MMMWE_CustomClasses.lua:145, General/MMMWE_CustomClasses.lua:575, General/MMMWE_SpellBookInfo.lua:19, Global/MMMWE_ExtraSkillTeachers.lua:53, Global/MMMWE_ExtraSkillTeachers.lua:54
 Expert	
 
-# General/MMMWE_Blasters.lua:439, General/MMMWE_Blasters.lua:440, General/MMMWE_Blasters.lua:476, General/MMMWE_Blasters.lua:519, General/MMMWE_Blasters.lua:552, General/MMMWE_Blasters.lua:609, General/MMMWE_CustomClassEditor.lua:570, General/MMMWE_CustomClasses.lua:145, General/MMMWE_CustomClasses.lua:575, General/MMMWE_SpellBookInfo.lua:19, Global/MMMWE_ExtraSkillTeachers.lua:45, Global/MMMWE_ExtraSkillTeachers.lua:46
+# General/MMMWE_Blasters.lua:441, General/MMMWE_Blasters.lua:442, General/MMMWE_Blasters.lua:460, General/MMMWE_Blasters.lua:496, General/MMMWE_Blasters.lua:546, General/MMMWE_Blasters.lua:579, General/MMMWE_Blasters.lua:636, General/MMMWE_CustomClassEditor.lua:570, General/MMMWE_CustomClasses.lua:145, General/MMMWE_CustomClasses.lua:575, General/MMMWE_SpellBookInfo.lua:19, Global/MMMWE_ExtraSkillTeachers.lua:53, Global/MMMWE_ExtraSkillTeachers.lua:54
 Master	
 
-# General/MMMWE_Blasters.lua:439, General/MMMWE_Blasters.lua:440, General/MMMWE_Blasters.lua:476, General/MMMWE_Blasters.lua:519, General/MMMWE_Blasters.lua:552, General/MMMWE_Blasters.lua:609, General/MMMWE_CustomClassEditor.lua:570, General/MMMWE_CustomClasses.lua:145, General/MMMWE_CustomClasses.lua:575, General/MMMWE_SpellBookInfo.lua:19, Global/MMMWE_ExtraSkillTeachers.lua:45, Global/MMMWE_ExtraSkillTeachers.lua:46
+# General/MMMWE_Blasters.lua:441, General/MMMWE_Blasters.lua:442, General/MMMWE_Blasters.lua:460, General/MMMWE_Blasters.lua:496, General/MMMWE_Blasters.lua:546, General/MMMWE_Blasters.lua:579, General/MMMWE_Blasters.lua:636, General/MMMWE_CustomClassEditor.lua:570, General/MMMWE_CustomClasses.lua:145, General/MMMWE_CustomClasses.lua:575, General/MMMWE_SpellBookInfo.lua:19, Global/MMMWE_ExtraSkillTeachers.lua:53, Global/MMMWE_ExtraSkillTeachers.lua:54
 Grand Master	
 
-# General/MMMWE_Blasters.lua:440, General/MMMWE_CustomClassEditor.lua:761
+# General/MMMWE_Blasters.lua:442, General/MMMWE_CustomClassEditor.lua:761
 none	
 
-# General/MMMWE_Blasters.lua:445
+# General/MMMWE_Blasters.lua:447
 Smelting needs a second piece of %s ore in %s's backpack.	
 
-# General/MMMWE_Blasters.lua:449
+# General/MMMWE_Blasters.lua:451
 %s smelts two pieces into %s ore.	
 
-# General/MMMWE_Blasters.lua:458, General/MMMWE_Blasters.lua:496
-Its board was sealed by the Heavenly Forge: it can't be upgraded.	
-
-# General/MMMWE_Blasters.lua:459, General/MMMWE_Blasters.lua:498
-The blaster is broken.	
-
-# General/MMMWE_Blasters.lua:464
-This blaster is fully upgraded.	
-
-# General/MMMWE_Blasters.lua:466
-%s's Blaster mastery allows %d upgrades on a gun.	
-
-# General/MMMWE_Blasters.lua:468
-The work is done. Install a gem to finish the upgrade.	
-
-# General/MMMWE_Blasters.lua:471
-This upgrade needs %s ore or better.	
-
-# General/MMMWE_Blasters.lua:475
+# General/MMMWE_Blasters.lua:459, General/MMMWE_Blasters.lua:495
 Working %s ore needs Repair %d (%s).	
 
-# General/MMMWE_Blasters.lua:482
-Work on the %s: %d%%	
+# General/MMMWE_Blasters.lua:478, General/MMMWE_Blasters.lua:516
+Its board was sealed by the Heavenly Forge: it can't be upgraded.	
 
-# General/MMMWE_Blasters.lua:497
-Hold a blaster in the main hand or wear an energy shield to install a gem.	
+# General/MMMWE_Blasters.lua:479, General/MMMWE_Blasters.lua:525
+The blaster is broken.	
+
+# General/MMMWE_Blasters.lua:484
+This blaster is fully upgraded.	
+
+# General/MMMWE_Blasters.lua:486
+%s's Blaster mastery allows %d upgrades on a gun.	
+
+# General/MMMWE_Blasters.lua:488
+The work is done. Install a gem to finish the upgrade.	
+
+# General/MMMWE_Blasters.lua:491
+This upgrade needs %s ore or better.	
 
 # General/MMMWE_Blasters.lua:502
+Work on the %s: %d%%	
+
+# General/MMMWE_Blasters.lua:523
+Hold a blaster in the main hand or wear an energy shield to install a gem.	
+
+# General/MMMWE_Blasters.lua:529
 This %s is fully upgraded.	
 
-# General/MMMWE_Blasters.lua:504
+# General/MMMWE_Blasters.lua:531
 %s's Blaster mastery allows %d upgrades on a %s.	
 
-# General/MMMWE_Blasters.lua:508
+# General/MMMWE_Blasters.lua:535
 %s is already at tier 4.	
 
-# General/MMMWE_Blasters.lua:510
+# General/MMMWE_Blasters.lua:537
 Work on the %s first: %d/100 (use ore).	
 
-# General/MMMWE_Blasters.lua:514
+# General/MMMWE_Blasters.lua:541
 %s tier %d needs a gem worth %d or more.	
 
-# General/MMMWE_Blasters.lua:518
+# General/MMMWE_Blasters.lua:545
 %s tier %d needs Repair at %s.	
 
-# General/MMMWE_Blasters.lua:528
+# General/MMMWE_Blasters.lua:555
 %s tier %d installed%s	
 
-# General/MMMWE_Blasters.lua:528
+# General/MMMWE_Blasters.lua:555
  - Fine work!	
 
-# General/MMMWE_Blasters.lua:542
+# General/MMMWE_Blasters.lua:569
 Hold a blaster in the main hand (or wear an energy shield) to use the toolkit.	
 
-# General/MMMWE_Blasters.lua:543
+# General/MMMWE_Blasters.lua:570
 Its board was sealed by the Heavenly Forge: the toolkit can't open it.	
 
-# General/MMMWE_Blasters.lua:547
+# General/MMMWE_Blasters.lua:574
 There is no upgrade to remove.	
 
-# General/MMMWE_Blasters.lua:551
+# General/MMMWE_Blasters.lua:578
 Removing %s tier %d needs Repair at %s.	
 
-# General/MMMWE_Blasters.lua:558
+# General/MMMWE_Blasters.lua:585
 %s tier %d removed. The gem is lost.	
 
-# General/MMMWE_Blasters.lua:562
+# General/MMMWE_Blasters.lua:589
 The toolkit moves boards between blasters only (Ctrl: remove the shield's last upgrade).	
 
-# General/MMMWE_Blasters.lua:565
+# General/MMMWE_Blasters.lua:592
 The toolkit already holds a board.	
 
-# General/MMMWE_Blasters.lua:570
+# General/MMMWE_Blasters.lua:597
 The upgrades are dismounted into the toolkit.	
 
-# General/MMMWE_Blasters.lua:579
+# General/MMMWE_Blasters.lua:606
 The upgrades are mounted onto the blaster.	
 
-# General/MMMWE_Blasters.lua:582
+# General/MMMWE_Blasters.lua:609
 Neither the blaster nor the toolkit holds any upgrades.	
 
-# General/MMMWE_Blasters.lua:600
+# General/MMMWE_Blasters.lua:627
 \n\nBlaster or shield upgrade: any spec up to tier %d (no key Emitter / Nova, Shift Capacitor / Recharge rate, Ctrl Disruptor / Recharge delay, Ctrl+Shift Power cell / Capacity).	
 
-# General/MMMWE_Blasters.lua:603
+# General/MMMWE_Blasters.lua:630
 \n\nUpgrade up to tier %d: %s on a blaster, %s on an energy shield.	
 
-# General/MMMWE_Blasters.lua:608
+# General/MMMWE_Blasters.lua:635
 \n\nBlaster and shield upgrade work (needs Repair %d, %s).	
 
-# General/MMMWE_Blasters.lua:610
+# General/MMMWE_Blasters.lua:637
  Two pieces can be smelted into %s ore.	
 
-# General/MMMWE_Blasters.lua:686
+# General/MMMWE_Blasters.lua:713
 %s's %s: power cell low (%d%%)	
 
-# General/MMMWE_Blasters.lua:688
+# General/MMMWE_Blasters.lua:715
 %s's %s: power cell empty	
 
-# General/MMMWE_Blasters.lua:846
+# General/MMMWE_Blasters.lua:873
 %s puts the left-hand blaster into the backpack	
 
-# General/MMMWE_Blasters.lua:849
+# General/MMMWE_Blasters.lua:876
 %s has no room in the backpack for the left-hand blaster	
 
-# General/MMMWE_Blasters.lua:1004
+# General/MMMWE_Blasters.lua:1031
 %s's blaster is out of power - %s bashes with it	
 
-# General/MMMWE_Blasters.lua:1006
+# General/MMMWE_Blasters.lua:1033
 %s's blaster is out of power	
 
-# General/MMMWE_Blasters.lua:1022
+# General/MMMWE_Blasters.lua:1049
 right-hand blaster	
 
-# General/MMMWE_Blasters.lua:1030
+# General/MMMWE_Blasters.lua:1057
 left-hand blaster	
 
-# General/MMMWE_Blasters.lua:1103
+# General/MMMWE_Blasters.lua:1130
 Shield charge	
 
-# General/MMMWE_Blasters.lua:1213
+# General/MMMWE_Blasters.lua:1260
 %s put in stock (place %d of %d)	
 
-# General/MMMWE_Blasters.lua:1240
+# General/MMMWE_Blasters.lua:1287
 Shop refilled: house %s, type %s	
 
-# General/MMMWE_Blasters.lua:1255
+# General/MMMWE_Blasters.lua:1302
 Weapon shop refilled: house %d, stock %s (%d changed)	
 
-# General/MMMWE_Blasters.lua:1278
+# General/MMMWE_Blasters.lua:1325
 shop ore test off	
 
-# General/MMMWE_Blasters.lua:1283
+# General/MMMWE_Blasters.lua:1330
 shop ore test on: enter a blacksmith	
 
-# General/MMMWE_Blasters.lua:1290
+# General/MMMWE_Blasters.lua:1337
 no blaster in the main hand	
 
-# General/MMMWE_Blasters.lua:1294
+# General/MMMWE_Blasters.lua:1341
 %s: E%d C%d D%d P%d (levels %.1f/%.1f/%.1f/%.1f), order %s, work %d, cell %.1f%%, recovery %d, shots per cell %d	
 
-# General/MMMWE_Chests.lua:114 plural, English plural: %s spots %d hidden items!
+# General/MMMWE_Bosses.lua:68
+Veyla the Speaker	
+
+# General/MMMWE_Bosses.lua:137
+The old wound tears open!	
+
+# General/MMMWE_Chests.lua:142 plural, English plural: %s spots %d hidden items!
 %s spots %d hidden item!	
 
 # General/MMMWE_ConcurrentEnchantments.lua:695
@@ -520,46 +526,52 @@ Enchantment
 # General/MMMWE_ConcurrentEnchantments.lua:702
 Temp. %s:	
 
-# General/MMMWE_Conditions.lua:190
+# General/MMMWE_Conditions.lua:198
 %s has shaken off the poison	
 
-# General/MMMWE_Conditions.lua:198
+# General/MMMWE_Conditions.lua:206
 %s has recovered from the disease	
 
-# General/MMMWE_Conditions.lua:201
+# General/MMMWE_Conditions.lua:209
 %s's disease is getting worse	
 
-# General/MMMWE_Conditions.lua:265
+# General/MMMWE_Conditions.lua:273
 %s feels better after the rest	
 
-# General/MMMWE_Conditions.lua:369, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:2996
+# General/MMMWE_Conditions.lua:379, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047, General/MMMWE_WeaponReinforce.lua:458
 Might	
 
-# General/MMMWE_Conditions.lua:369, General/MMMWE_CustomClassEditor.lua:774, General/MMMWE_CustomClasses.lua:583, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:2996
+# General/MMMWE_Conditions.lua:379, General/MMMWE_CustomClassEditor.lua:774, General/MMMWE_CustomClasses.lua:583, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047
 Intellect	
 
-# General/MMMWE_Conditions.lua:369, General/MMMWE_CustomClassEditor.lua:774, General/MMMWE_CustomClasses.lua:583, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:2996
+# General/MMMWE_Conditions.lua:379, General/MMMWE_CustomClassEditor.lua:774, General/MMMWE_CustomClasses.lua:583, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047
 Personality	
 
-# General/MMMWE_Conditions.lua:370, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:2996
+# General/MMMWE_Conditions.lua:380, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047
 Endurance	
 
-# General/MMMWE_Conditions.lua:370, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:2996
+# General/MMMWE_Conditions.lua:380, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047, General/MMMWE_WeaponReinforce.lua:458
 Accuracy	
 
-# General/MMMWE_Conditions.lua:370, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:2996
+# General/MMMWE_Conditions.lua:380, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047
 Speed	
 
-# General/MMMWE_Conditions.lua:391
+# General/MMMWE_Conditions.lua:397
+%s's soul is eased: the weariness of one death is lifted	
+
+# General/MMMWE_Conditions.lua:402
+%s's soul grows weary: after another death the body decays %dx faster	
+
+# General/MMMWE_Conditions.lua:432
 %s loses %d %s from being %s	
 
-# General/MMMWE_Conditions.lua:391, General/MMMWE_Conditions.lua:396
+# General/MMMWE_Conditions.lua:432, General/MMMWE_Conditions.lua:437, Global/MMMWE_HPSPDisplay.lua:146
 Eradicated	
 
-# General/MMMWE_Conditions.lua:391, General/MMMWE_Conditions.lua:396
+# General/MMMWE_Conditions.lua:432, General/MMMWE_Conditions.lua:437
 Dead	
 
-# General/MMMWE_Conditions.lua:396
+# General/MMMWE_Conditions.lua:437
 %s has lost %d stat points from being %s	
 
 # General/MMMWE_Containers.lua:82
@@ -730,10 +742,10 @@ Bodybuilding
 # General/MMMWE_CustomClassEditor.lua:809, General/MMMWE_CustomClasses.lua:739
 Repair Item	
 
-# General/MMMWE_CustomClassEditor.lua:809, General/MMMWE_CustomClasses.lua:558, General/MMMWE_ExtraSkills.lua:52
+# General/MMMWE_CustomClassEditor.lua:809, General/MMMWE_CustomClasses.lua:558, General/MMMWE_ExtraSkills.lua:55
 Dual-Wield	
 
-# General/MMMWE_CustomClassEditor.lua:809, General/MMMWE_ExtraSkills.lua:54
+# General/MMMWE_CustomClassEditor.lua:809, General/MMMWE_ExtraSkills.lua:57
 Enchanting	
 
 # General/MMMWE_CustomClassEditor.lua:829
@@ -799,7 +811,7 @@ Construction
 # General/MMMWE_CustomClasses.lua:261, General/MMMWE_CustomClasses.lua:268, General/MMMWE_CustomClasses.lua:274
 %s needs %s	
 
-# General/MMMWE_CustomClasses.lua:261, General/MMMWE_ExtraSkills.lua:53
+# General/MMMWE_CustomClasses.lua:261, General/MMMWE_ExtraSkills.lua:56
 Robe	
 
 # General/MMMWE_CustomClasses.lua:280
@@ -973,31 +985,76 @@ can't read
 # General/MMMWE_DamageKinds.lua:209
 Sla %d%%\nPie %d%%\nBlu %d%%	
 
-# General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:2996
+# General/MMMWE_Diplomacy.lua:250
+%s won't listen to that again today.	
+
+# General/MMMWE_Diplomacy.lua:255
+%s wants %d gold, and you don't have it.	
+
+# General/MMMWE_Diplomacy.lua:265
+All right, all right. What do you want?	
+
+# General/MMMWE_Diplomacy.lua:273
+I don't think so. Leave me alone.	
+
+# General/MMMWE_DragonFather.lua:145
+The Dragon's Ward turns the spell aside	
+
+# General/MMMWE_DragonFather.lua:182
+%s parts the Power of the Dragon Father	
+
+# General/MMMWE_DragonFather.lua:187
+The Power of the Dragon Father needs all %d parts worn (%d of %d)	
+
+# General/MMMWE_DragonFather.lua:194
+The parts fuse: %s bears the Power of the Dragon Father!	
+
+# General/MMMWE_DragonFather.lua:218
+The Power of the Dragon Father falls apart on %s	
+
+# General/MMMWE_DragonFather.lua:242
+Power of the Dragon Father: fused	
+
+# General/MMMWE_DragonFather.lua:243
++%d to all seven stats, Fire, Air, Water and Earth Resistance +%d. Dragon's Ward: monster spells of the first %d of each school don't touch the party. Ctrl + right-click a part to unfuse.	
+
+# General/MMMWE_DragonFather.lua:246
+Power of the Dragon Father: %d of %d parts worn	
+
+# General/MMMWE_DragonFather.lua:247
+%d parts: +%d to all seven stats	
+
+# General/MMMWE_DragonFather.lua:248
+%d parts: immune to Afraid, Asleep and Paralyzed	
+
+# General/MMMWE_DragonFather.lua:249
+%d parts: +%d to all resistances; Ctrl + right-click a part to fuse them	
+
+# General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047
 Luck	
 
-# General/MMMWE_Drains.lua:168
+# General/MMMWE_Drains.lua:182
 armor is corroded	
 
-# General/MMMWE_Drains.lua:168
+# General/MMMWE_Drains.lua:182
 Fire resistance is drained	
 
-# General/MMMWE_Drains.lua:169
+# General/MMMWE_Drains.lua:183
 Air resistance is drained	
 
-# General/MMMWE_Drains.lua:169
+# General/MMMWE_Drains.lua:183
 Water resistance is drained	
 
-# General/MMMWE_Drains.lua:170
+# General/MMMWE_Drains.lua:184
 Earth resistance is drained	
 
-# General/MMMWE_Drains.lua:170
+# General/MMMWE_Drains.lua:184
 Light resistance is drained	
 
-# General/MMMWE_Drains.lua:227
+# General/MMMWE_Drains.lua:242
 %s's %s!	
 
-# General/MMMWE_Drains.lua:228
+# General/MMMWE_Drains.lua:243
 %s is drained	
 
 # General/MMMWE_EnchantItem.lua:266
@@ -1063,97 +1120,115 @@ no energy shield worn
 # General/MMMWE_EnergyShield.lua:346
 %s: charge %.1f / %.1f, Nova %d Rate %d Delay %d Capacity %d, delay %.2f min%s, recharge %.1f/min	
 
-# General/MMMWE_ExtraSkills.lua:57
+# General/MMMWE_ExtraSkills.lua:58
+Diplomacy	
+
+# General/MMMWE_ExtraSkills.lua:61
 Fighting with a weapon in each hand. Any weapon in the off hand needs this skill (the Blaster skill still rules a second blaster pistol). With a weapon in each hand the skill adds to Attack: -10 plus 1 per point of skill. Below Master the off hand hits weaker and the attacks are slower; a Master wields two weapons as one would a single weapon; a Grand Master can hold a two-handed weapon in each hand.	
 
-# General/MMMWE_ExtraSkills.lua:58
+# General/MMMWE_ExtraSkills.lua:62
 The art of fighting and casting in robes and plain clothes instead of armor. Works while no body armor is worn, or a robe; robes can only be worn with this skill. Robes give little armor of their own but carry spell points and the casters' stats. Worn with no other armor (a hat, a crown, a cloak or a shield are fine), a robe makes Stone Skin half again as strong.	
 
-# General/MMMWE_ExtraSkills.lua:59
+# General/MMMWE_ExtraSkills.lua:63
 The craft of binding spells into wands, a caster's sidearm for when the spell points run out. Wands cast their spells at the Enchanting skill and rank of the one who uses them (the game's own wands: skill 8, Novice). A gem right-clicked on a wand refills it; a gem right-clicked on a blank wand sets it in, and a spell scroll right-clicked on a blank wand with a gem makes a wand of that spell: the dearer the gem, the more charges. Wands of spells cast on characters (healing, cures, flight and the like) are used by clicking a portrait with the wand.	
 
-# General/MMMWE_ExtraSkills.lua:62
-Weapons of any kind in the off hand. Off-hand damage halved, recovery +20%	
-
-# General/MMMWE_ExtraSkills.lua:63
-+1 AC per skill point (Master: 1.5, Grand Master: 2)	
-
 # General/MMMWE_ExtraSkills.lua:64
-Wands cast at the Enchanting skill (at least 8), Novice rank	
+The art of getting along with people, even those who would rather not deal with you. With it, townsfolk who turn the party away can be begged, threatened or bribed into talking (the speaker's Diplomacy, Personality - Might for threats - and the townsman's nature decide), fines shrink, crimes cost less Standing, a good name lasts longer while a bad one fades sooner, and the other side - Light or Dark - holds the party's Alignment against it less. The town herald takes amends and public apologies from a diplomat. The reputation effects use the best diplomat among the conscious characters. Counselors and Negotiators in the party add 4 points and Barristers 8 to those who know the skill.	
 
 # General/MMMWE_ExtraSkills.lua:67
-Off-hand damage 75%, recovery +10%	
+Weapons of any kind in the off hand. Off-hand damage halved, recovery +20%	
 
 # General/MMMWE_ExtraSkills.lua:68
-Spell recovery 1% faster per skill point	
++1 AC per skill point (Master: 1.5, Grand Master: 2)	
 
 # General/MMMWE_ExtraSkills.lua:69
-Wands cast at Expert rank; a gem refills a wand, which loses a fifth of its most charges	
+Wands cast at the Enchanting skill (at least 8), Novice rank	
 
-# General/MMMWE_ExtraSkills.lua:72
-No penalties	
+# General/MMMWE_ExtraSkills.lua:70
+Beg, Threat and Bribe: +2% chance per skill point; fines 2% lower per skill point (at most half); Make amends at the town herald, 5% cheaper per skill point	
 
 # General/MMMWE_ExtraSkills.lua:73
-Spells cost 10% less SP	
+Off-hand damage 75%, recovery +10%	
 
 # General/MMMWE_ExtraSkills.lua:74
-Wands cast at Master rank; wands are made from blank wands, gems and spell scrolls; refilling loses a tenth	
+Spell recovery 1% faster per skill point	
 
-# General/MMMWE_ExtraSkills.lua:77
-A two-handed weapon may be held in each hand; two of them: off-hand damage 75%, recovery +20%	
+# General/MMMWE_ExtraSkills.lua:75
+Wands cast at Expert rank; a gem refills a wand, which loses a fifth of its most charges	
 
-# General/MMMWE_ExtraSkills.lua:78
-+1 to all magic resistances per skill point	
+# General/MMMWE_ExtraSkills.lua:76
+Beg, Threat and Bribe: +3% per point; Standing lost to crimes and failed pleas 2% less per skill point (at most half); the other side's maps hold the Alignment a quarter less against the party	
 
 # General/MMMWE_ExtraSkills.lua:79
+No penalties	
+
+# General/MMMWE_ExtraSkills.lua:80
+Spells cost 10% less SP	
+
+# General/MMMWE_ExtraSkills.lua:81
+Wands cast at Master rank; wands are made from blank wands, gems and spell scrolls; refilling loses a tenth	
+
+# General/MMMWE_ExtraSkills.lua:82
+Beg, Threat and Bribe: +4% per point; good Standing fades 5% slower and bad 5% faster per skill point; the other side's maps hold the Alignment half as much, and its hirelings, temples and guilds deal with the party (temples and guilds at double the price). The warlocks of Thunderfist will hear a Master diplomat	
+
+# General/MMMWE_ExtraSkills.lua:85
+A two-handed weapon may be held in each hand; two of them: off-hand damage 75%, recovery +20%	
+
+# General/MMMWE_ExtraSkills.lua:86
++1 to all magic resistances per skill point	
+
+# General/MMMWE_ExtraSkills.lua:87
 Wands cast at Grand Master rank; a use costs no charge one time in four; refilling loses nothing	
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:156
+# General/MMMWE_ExtraSkills.lua:88
+Beg, Threat and Bribe: +5% per point; good Standing no longer fades, a failed plea costs nothing, the other side's maps hold no Alignment against the party, and once a month a public apology at the town herald buys back Standing	
+
+# General/MMMWE_ExtraSkillsEnchanting.lua:170
 The wand has no charges left	
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:168
+# General/MMMWE_ExtraSkillsEnchanting.lua:183, General/MMMWE_ExtraSkillsEnchanting.lua:499
 The wand crumbles to dust	
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:232, General/MMMWE_ExtraSkillsEnchanting.lua:257
+# General/MMMWE_ExtraSkillsEnchanting.lua:247, General/MMMWE_ExtraSkillsEnchanting.lua:272
 Making wands takes a Master of Enchanting	
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:233
+# General/MMMWE_ExtraSkillsEnchanting.lua:248
 The blank wand has a gem already	
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:237
+# General/MMMWE_ExtraSkillsEnchanting.lua:252
 %s sets the %s in the blank wand	
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:243
+# General/MMMWE_ExtraSkillsEnchanting.lua:258
 Refilling wands takes an Expert in Enchanting	
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:246
+# General/MMMWE_ExtraSkillsEnchanting.lua:261
 The wand is full	
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:251
+# General/MMMWE_ExtraSkillsEnchanting.lua:266
 %s refills the %s: %d charges	
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:260
+# General/MMMWE_ExtraSkillsEnchanting.lua:275
 Set a gem in the blank wand first	
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:263
+# General/MMMWE_ExtraSkillsEnchanting.lua:278
 This spell can't be bound into a wand	
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:272
+# General/MMMWE_ExtraSkillsEnchanting.lua:287
 %s makes a %s with %d charges	
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:383
+# General/MMMWE_ExtraSkillsEnchanting.lua:418
 %s has no wand in the quickslot	
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:396
+# General/MMMWE_ExtraSkillsEnchanting.lua:431
 %s has no charged %s	
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:492
+# General/MMMWE_ExtraSkillsEnchanting.lua:533
 %s: %s in the wand quickslot	
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:495
+# General/MMMWE_ExtraSkillsEnchanting.lua:536
 %s: the wand quickslot is empty	
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:497
+# General/MMMWE_ExtraSkillsEnchanting.lua:538
 Only a wand goes into the wand quickslot	
 
 # General/MMMWE_ForgeStory.lua:47
@@ -1282,6 +1357,27 @@ Confirm
 # General/MMMWE_HardcoreSettings.lua:502
 Cancel	
 
+# General/MMMWE_HerbShrubs.lua:51
+Widowsweep bush	
+
+# General/MMMWE_HerbShrubs.lua:52
+Phirna plant	
+
+# General/MMMWE_HerbShrubs.lua:53
+Poppysnaps	
+
+# General/MMMWE_HerbShrubs.lua:181
+The shrub is bare: nothing grows in winter.	
+
+# General/MMMWE_HerbShrubs.lua:185
+This shrub has been picked already.	
+
+# General/MMMWE_HerbShrubs.lua:195
+You pick %s (%d).	
+
+# General/MMMWE_HerbShrubs.lua:196
+You pick %s.	
+
 # General/MMMWE_InventorySort.lua:494 plural, English plural: Party gathered: %d items moved
 Party gathered: %d item moved	
 
@@ -1342,31 +1438,40 @@ Take gold
 # General/MMMWE_InventorySort.lua:720
 Take valued	
 
-# General/MMMWE_ItemDurability.lua:335
+# General/MMMWE_ItemDurability.lua:369
+%s's %s has broken! It will survive %d more break(s).	
+
+# General/MMMWE_ItemDurability.lua:370
+%s's %s has broken! The next break will destroy it.	
+
+# General/MMMWE_ItemDurability.lua:378
+%s's %s breaks beyond repair and is lost!	
+
+# General/MMMWE_ItemDurability.lua:417
 %s's %s has broken!	
 
-# General/MMMWE_ItemDurability.lua:337
+# General/MMMWE_ItemDurability.lua:419
 %s's %s is badly damaged!	
 
-# General/MMMWE_ItemDurability.lua:339
+# General/MMMWE_ItemDurability.lua:421
 %s's %s is showing wear.	
 
-# General/MMMWE_ItemDurability.lua:610
+# General/MMMWE_ItemDurability.lua:698
 No Repair skill	
 
-# General/MMMWE_ItemDurability.lua:620
+# General/MMMWE_ItemDurability.lua:708
 Nothing to repair	
 
-# General/MMMWE_ItemDurability.lua:623
+# General/MMMWE_ItemDurability.lua:711
 Not enough gold (%d needed)	
 
-# General/MMMWE_ItemDurability.lua:626
+# General/MMMWE_ItemDurability.lua:714
 Repaired %d of %d items for %d gold - out of gold	
 
-# General/MMMWE_ItemDurability.lua:630
+# General/MMMWE_ItemDurability.lua:718
 Repaired %d item(s) for free	
 
-# General/MMMWE_ItemDurability.lua:632
+# General/MMMWE_ItemDurability.lua:720
 Repaired %d item(s) for %d gold	
 
 # General/MMMWE_LegendaryMastery.lua:39
@@ -1375,16 +1480,16 @@ Legend
 # General/MMMWE_LegendaryMastery.lua:40
 Legendary	
 
-# General/MMMWE_LegendaryMastery.lua:97
+# General/MMMWE_LegendaryMastery.lua:97, Global/MMMWE_BossQuests.lua:123
 already %s in %s, and only one skill can be	
 
 # General/MMMWE_LegendaryMastery.lua:101
 not of a second promotion class	
 
-# General/MMMWE_LegendaryMastery.lua:105
+# General/MMMWE_LegendaryMastery.lua:105, Global/MMMWE_BossQuests.lua:128
 not a Grand Master of 	
 
-# General/MMMWE_LegendaryMastery.lua:107
+# General/MMMWE_LegendaryMastery.lua:107, Global/MMMWE_BossQuests.lua:130
 %s at %d of %d	
 
 # General/MMMWE_LegendaryMastery.lua:110
@@ -1408,7 +1513,7 @@ Assassin
 # General/MMMWE_LegendaryPassives.lua:109
 with a dagger in hand, double critical chance; critical hits ignore physical resistance	
 
-# General/MMMWE_LegendaryPassives.lua:110, General/MMMWE_MonsterAbilities.lua:60
+# General/MMMWE_LegendaryPassives.lua:110, General/MMMWE_MonsterAbilities.lua:62
 Cleave	
 
 # General/MMMWE_LegendaryPassives.lua:110
@@ -1669,308 +1774,214 @@ the whole party gains 10% more experience
 # General/MMMWE_LegendaryPassives.lua:724
 %s refuses to fall!	
 
-# General/MMMWE_Main.lua:2513 plural, English plural: Holds %d items
+# General/MMMWE_Main.lua:2548 plural, English plural: Holds %d items
 Holds %d item	
 
-# General/MMMWE_Main.lua:683
+# General/MMMWE_Main.lua:691
 melee %d, ranged %d, armor %+d%%	
 
-# General/MMMWE_Main.lua:1404
+# General/MMMWE_Main.lua:1446
 %s eradicates %s	
 
-# General/MMMWE_Main.lua:1608
+# General/MMMWE_Main.lua:1635
 %s dodges and strikes back!	
 
-# General/MMMWE_Main.lua:1880
+# General/MMMWE_Main.lua:1910
 %s's shadow clone takes the blow!	
 
-# General/MMMWE_Main.lua:1882
+# General/MMMWE_Main.lua:1912
 %s evades the attack!	
 
-# General/MMMWE_Main.lua:2063
+# General/MMMWE_Main.lua:2066
 %s dodges the attack!	
 
-# General/MMMWE_Main.lua:2066
+# General/MMMWE_Main.lua:2069
 %s takes %d %s damage (%d negated, %.1f%%)	
 
-# General/MMMWE_Main.lua:2435, General/MMMWE_Main.lua:2440
+# General/MMMWE_Main.lua:2439
+%s, breaks %d/%d	
+
+# General/MMMWE_Main.lua:2467, General/MMMWE_Main.lua:2472
 Type: %s \nDurability: %s	
 
-# General/MMMWE_Main.lua:2442
+# General/MMMWE_Main.lua:2474
 Type: %s	
 
-# General/MMMWE_Main.lua:2448, General/MMMWE_Main.lua:2454
+# General/MMMWE_Main.lua:2480, General/MMMWE_Main.lua:2486
 %s: +%lu	
 
-# General/MMMWE_Main.lua:2463
+# General/MMMWE_Main.lua:2495
 Armor: +%d   Block Power: %d%s (%s)	
 
-# General/MMMWE_Main.lua:2486
-\nParry Power: %d%s	
-
-# General/MMMWE_Main.lua:2489, General/MMMWE_Main.lua:2573, General/MMMWE_Main.lua:2575, General/MMMWE_Main.lua:2579
+# General/MMMWE_Main.lua:2510, General/MMMWE_Main.lua:2524, General/MMMWE_Main.lua:2614, General/MMMWE_Main.lua:2616, General/MMMWE_Main.lua:2620
 %s: +%d   %s: %dd%d	
 
-# General/MMMWE_Main.lua:2498, General/MMMWE_Main.lua:2532
+# General/MMMWE_Main.lua:2521
+\nParry Power: %d%s	
+
+# General/MMMWE_Main.lua:2533, General/MMMWE_Main.lua:2567
 %s: %lu	
 
-# General/MMMWE_Main.lua:2503
+# General/MMMWE_Main.lua:2538
 Steel: %d Siertal: %d Phylt: %d	
 
-# General/MMMWE_Main.lua:2506
+# General/MMMWE_Main.lua:2541
 Kergar: %d Erudine: %d Stalt: %d	
 
-# General/MMMWE_Main.lua:2510
+# General/MMMWE_Main.lua:2545
 Bottles: %d	
 
-# General/MMMWE_Main.lua:2521
+# General/MMMWE_Main.lua:2556
 Ant: %d Jad: %d	
 
-# General/MMMWE_Main.lua:2524
+# General/MMMWE_Main.lua:2559
 Charges: %d of %d	
 
-# General/MMMWE_Main.lua:2527
+# General/MMMWE_Main.lua:2562
 Gem: %s	
 
-# General/MMMWE_Main.lua:2527
+# General/MMMWE_Main.lua:2562
 No gem set	
 
-# General/MMMWE_Main.lua:2529
+# General/MMMWE_Main.lua:2564
 Enr: %d Ant: %d Jad: %d	
 
-# General/MMMWE_Main.lua:2548
+# General/MMMWE_Main.lua:2583
 Shoot: +%d    Damage: %d-%d	
 
-# General/MMMWE_Main.lua:2756
+# General/MMMWE_Main.lua:2807
 Armor Class	
 
-# General/MMMWE_Main.lua:2757
+# General/MMMWE_Main.lua:2808
 Condition (replaced by HR and Phys Res)	
 
-# General/MMMWE_Main.lua:2758
+# General/MMMWE_Main.lua:2809
 Quick spell (replaced by resistances and chances; 4 px higher for the Sla/Pie/Blu line)	
 
-# General/MMMWE_Main.lua:2760
+# General/MMMWE_Main.lua:2811
 Melee damage	
 
-# General/MMMWE_Main.lua:2762
+# General/MMMWE_Main.lua:2813
 Ranged damage	
 
-# General/MMMWE_Main.lua:2765
+# General/MMMWE_Main.lua:2816
 Fire res	
 
-# General/MMMWE_Main.lua:2766
+# General/MMMWE_Main.lua:2817
 Air res	
 
-# General/MMMWE_Main.lua:2767
+# General/MMMWE_Main.lua:2818
 Water res	
 
-# General/MMMWE_Main.lua:2768
+# General/MMMWE_Main.lua:2819
 Earth res	
 
-# General/MMMWE_Main.lua:2769
+# General/MMMWE_Main.lua:2820
 Mind res	
 
-# General/MMMWE_Main.lua:2770
+# General/MMMWE_Main.lua:2821
 Body res	
 
-# General/MMMWE_Main.lua:3521
+# General/MMMWE_Main.lua:3570
 Flight mode active. Remaining charge: %3.1f%%	
 
-# General/MMMWE_Main.lua:3525
+# General/MMMWE_Main.lua:3574
 WARNING! Low charge: %3.1f%%	
 
-# General/MMMWE_Main.lua:3528
+# General/MMMWE_Main.lua:3577
 WARNING! Flight mode terminates in 5 minutes!	
 
-# General/MMMWE_Main.lua:3546
+# General/MMMWE_Main.lua:3595
 Tech mastery (%d/2) is insufficient to use this function	
 
-# General/MMMWE_Main.lua:3556
+# General/MMMWE_Main.lua:3605
 Remaining charge: %3.1f%%.	
 
-# General/MMMWE_Main.lua:3558, General/MMMWE_Main.lua:3582
+# General/MMMWE_Main.lua:3607, General/MMMWE_Main.lua:3631
 Device charge CRITICAL! Operation aborted	
 
-# General/MMMWE_Main.lua:3576
+# General/MMMWE_Main.lua:3625
 Tech mastery (%d/3) is insufficient to use this function	
 
-# General/MMMWE_Main.lua:3594
+# General/MMMWE_Main.lua:3643
 Flight mode activated	
 
 # General/MMMWE_MonkBranches.lua:151
 %s seizes the opening!	
 
-# General/MMMWE_MonsterAbilities.lua:52
+# General/MMMWE_MonsterAbilities.lua:54
 Regeneration	
 
-# General/MMMWE_MonsterAbilities.lua:53
+# General/MMMWE_MonsterAbilities.lua:55
 Adaptation	
 
-# General/MMMWE_MonsterAbilities.lua:54
+# General/MMMWE_MonsterAbilities.lua:56
 Thorns	
 
-# General/MMMWE_MonsterAbilities.lua:55
+# General/MMMWE_MonsterAbilities.lua:57
 Last Stand	
 
-# General/MMMWE_MonsterAbilities.lua:56
+# General/MMMWE_MonsterAbilities.lua:58
 Juggernaut	
 
-# General/MMMWE_MonsterAbilities.lua:57
+# General/MMMWE_MonsterAbilities.lua:59
 Enrage	
 
-# General/MMMWE_MonsterAbilities.lua:58
+# General/MMMWE_MonsterAbilities.lua:60
 Sundering	
 
-# General/MMMWE_MonsterAbilities.lua:59
+# General/MMMWE_MonsterAbilities.lua:61
 Twin Strike	
 
-# General/MMMWE_MonsterAbilities.lua:61
+# General/MMMWE_MonsterAbilities.lua:63
 Concussion	
 
-# General/MMMWE_MonsterAbilities.lua:62
+# General/MMMWE_MonsterAbilities.lua:64
 Mana Burn	
 
-# General/MMMWE_MonsterAbilities.lua:63
+# General/MMMWE_MonsterAbilities.lua:65
 Hamstring	
 
-# General/MMMWE_MonsterAbilities.lua:64
+# General/MMMWE_MonsterAbilities.lua:66
 Terror	
 
-# General/MMMWE_MonsterAbilities.lua:65
+# General/MMMWE_MonsterAbilities.lua:67
+Slow	
+
+# General/MMMWE_MonsterAbilities.lua:68
 Warlord	
 
-# General/MMMWE_MonsterAbilities.lua:66
+# General/MMMWE_MonsterAbilities.lua:69
 Call for Help	
 
-# General/MMMWE_MonsterAbilities.lua:218
+# General/MMMWE_MonsterAbilities.lua:71
+Old Wound	
+
+# General/MMMWE_MonsterAbilities.lua:257
 %s makes a last stand!	
 
-# General/MMMWE_MonsterAbilities.lua:258
+# General/MMMWE_MonsterAbilities.lua:298
 %s strikes twice!	
 
-# General/MMMWE_MonsterAbilities.lua:276
+# General/MMMWE_MonsterAbilities.lua:316
 %s is knocked out!	
 
-# General/MMMWE_MonsterAbilities.lua:280
+# General/MMMWE_MonsterAbilities.lua:323
 %s is terrified!	
 
-# General/MMMWE_MonsterAbilities.lua:319
+# General/MMMWE_MonsterAbilities.lua:349
+%s slows the party down!	
+
+# General/MMMWE_MonsterAbilities.lua:373
 %s calls for help!	
 
-# General/MMMWE_MonsterAbilities.lua:447
-Abilities (pack leader)	
+# General/MMMWE_MonsterAbilities.lua:493
 Abilities (boss)	
-Old Wound	
-The old wound tears open!	
-Speaker for the Dead	
-There is one more thing, my lords, and I hardly know how to put it. Since the goblins took the castle, a woman in black has been seen on the highest battlements at night. The villagers call her the Speaker for the Dead.\n\nShe talks to the old lords of Harmondale who lie beneath the keep, and on some nights they answer her. And walk. The goblins won't go up there, and neither will anyone with sense. A castle whose dead won't stay buried is a poor gift for its new lords. If you could see her off the battlements, for good...	
-She is still up there. On a still night you can hear her calling the old lords by name. Please, before all of them answer.	
-The tower is quiet! The first quiet night in years, the villagers say, and the old lords of Harmondale can rest at last. This was set aside for the castle's repairs, but I can think of no better use for it.	
-Not a sound from the tower since you went up there, my lords. Not a single one.	
-Slay the Speaker for the Dead atop Castle Harmondale and return to the Butler.	
-Laid the dead of Castle Harmondale to rest	
-The Mega-Dragon	
-You want to know why they call me the Slayer? I've killed every kind of beast there is but one. In the Land of the Giants lives a dragon older and bigger than any other: the Mega-Dragon. I went after it when I was young and foolish, and I came back with half my company.\n\nI've trained Grand Masters since, but none who could finish what I started. Kill it, and I'll show you what lies beyond Grand Master in Armsmaster, years before any other teacher would let you near it.	
-The Mega-Dragon still lives. I'd know if it didn't: every warrior in Antagarich would be talking of nothing else.	
-You did it. You actually did it! Then you've earned the Slayer's Way. Any of you who is a Grand Master of Armsmaster can learn it from me, whatever your rank or your years. Ask me about it.	
-The Mega-Dragon is dead. I'm still getting used to the thought.	
-Slay the Mega-Dragon in the Land of the Giants and return to Lasiter the Slayer.	
-Slew the Mega-Dragon	
-%s, you walk the Slayer's Way already. I have nothing more to teach you.	
-The Slayer's Way isn't open to you yet, %s: %s.	
-The Slayer's Way	
-Veyla the Speaker	
-Morcarack	
-Our ship sails from Nighon to Emerald Island, for what the island grows and what its people will sell to anyone who pays. Or it did, until Morcarack the Pitiless burned it to the waterline.\n\nThe islanders love that red dragon, you know. It keeps the pirates off their shores, they say. I say a dragon that burns ships doesn't ask whose they are. Kill it, and the sea to Emerald Island is ours. If the pirates come back after that, the islanders will learn who their real friends are.	
-Morcarack still lives in its cave on Emerald Island, and our captains still refuse to sail there. I can't say I blame them.	
-Morcarack is dead! The ship sails again on the next tide. My warlocks will want a word with you about the dragon's blood, but that can wait. Take this, for now.	
-The ship is back on the Emerald Island route. Funny thing: the islanders have started asking us for protection.	
-Slay Morcarack the Pitiless in its cave on Emerald Island and return to Tor Anwyn in Mount Nighon.	
-Slew Morcarack the Pitiless	
-The renegades	
-You have proven yourselves friends of our kind, so hear this. Ilsingore, Yaardrake and Old Loeb have turned their backs on us. They think they can save our race by scattering across Jadame and raising tribes of their own. All they will do is give Quixote's butchers three easy targets, and teach them where the rest of us sleep.\n\nI will not have it. Find the three of them and end it. It is a dragon's task, but I would rather not spill the blood of my own kind myself.	
-The renegades still live. Every day they do, the hunters learn a little more about us.	
-So it is done: Ilsingore, Yaardrake and Old Loeb are no more. It is a sad day for dragonkind, and a necessary one. Take this, and my thanks, for what they are worth from one who grieves.	
-We are fewer now, but we are one.	
-Slay the renegade dragons Ilsingore, Yaardrake and Old Loeb and return to Deftclaw Redreaver in Garrote Gorge.	
-Ended the renegade dragons for Deftclaw Redreaver	
-Lone dragons	
-Good news, my friends: the dragons are quarrelling among themselves. Three of them, Ilsingore, Yaardrake and Old Loeb, have left Deftclaw's protection to make lairs of their own across Jadame. Alone, out of reach of their kin. Fair game, I'd say!\n\nBring them down, all three, and the Dragon Hunters will pay you as we pay our very best.	
-Three lone dragons, and not one of them hunted yet? My men are starting to talk.	
-All three! Ilsingore, Yaardrake and Old Loeb! The camp will be drinking to your names for a month. Here is your pay, every coin of it.	
-Deftclaw's brood is smaller by three, and quieter for it.	
-Slay the dragons Ilsingore, Yaardrake and Old Loeb and return to Sir Charles Quixote in Garrote Gorge.	
-Hunted down three dragons for Sir Charles Quixote	
-The Devil of Baa	
-The Devil of Baa still walks. I feel it in my meditations, like a stone in a shoe.	
-The Devil of Baa is destroyed? Then the cult has lost its root as well as its voice. You have done what generations of my order could not. Accept this, with my deepest respect.	
-My meditations are clear again. Thank you.	
-Destroyed the Devil of Baa	
-My researchers have been reading the wreck's logs. VARN didn't only carry colonists: it carried Sentinels, guardians built to hold the ship's vaults should the crew be lost. One of them still keeps its watch, and as long as it does, half of what the Ancients left us stays out of reach.\n\nIt will not stop, and it will not listen. Put an end to its watch.	
-The Sentinel of Varn still keeps its watch. A thousand years of patience. We have less.	
-The Sentinel has fallen? Then its watch is over, and the vaults are ours to study. Well done. You will find the reward worthy of the work.	
-The Sentinel's vaults keep my researchers busy day and night.	
-Destroy the Sentinel of Varn.	
-Ended the watch of the Sentinel of Varn	
-The Sentinel of Varn	
-The admirals	
-I still hear those three admirals giving orders. Loudly. Do something about it.	
-All three of them! Regna has learned some manners at last. Here's your share, counted twice. Don't spend it all in one port.	
-Business has never been better. Funny, that.	
-Sank Regna's admirals for Dread Pirate Stanley	
-The High Priest of Baa is only a voice. The cult prays to something, and that something has answered them: among the cultists in their temple in AvLee there are devils, and one of them they call the Devil of Baa and worship as their god made flesh.\n\nKill the priest, and the cult loses its voice. Leave the devil, and it will rise again, as weeds rise from a root. Destroy it.	
-Destroy the Devil of Baa in the Temple of Baa in AvLee and return to Bartholomew Hume in Harmondale.	
-Regna has more admirals than it has ships these days, and every one of them thinks he should be the one giving the orders. Admiral Nelson, Admiral Clausewitz and Captain Zyrain are off Dagger Wound Island right now, on their ships, sending raiders against the lizardfolk villages. Lizards! There's no plunder in that, only glory for them and orders for me.\n\nThey get in my way, they take my cut, and they don't know when to keep their mouths shut. Send the three of them to the bottom, and there's a share of the Regnan treasury in it for you. A large share. Pirate's honour.	
-Slay Admiral Nelson, Admiral Clausewitz and Captain Zyrain on their ships off Dagger Wound Island and return to Dread Pirate Stanley in Regna.	
-The Wasp Queen	
-Royal jelly from the workers' cells is good. The Queen's own is better than anything you've ever tasted, and worth more than its jar in gold. Every few years someone goes into the nest for it. You may have seen the last ones: their camp still stands in the canyon south of the hive, and nobody has come back to it.\n\nThe Queen is the problem. As long as she lives, the nest defends itself like an army. Kill her, and I'll pay you better than any of those poor souls would have earned.	
-The Queen still lives. The hum from the nest carries all the way to town on a quiet night.	
-The Queen is dead? Then the nest is ours to harvest for years! Here's your pay, and more, for I'm in a generous mood today.	
-Business is sweet, my friends. Very sweet.	
-Slay the Wasp Queen in the Wasp Nest near Alvar and return to Schmecker in Alvar.	
-Slew the Wasp Queen of Alvar	
-The Pack Master	
-Kill all the dire wolves you like: the packs will keep coming as long as the Pack Master lives. It's the biggest wolf I've ever tracked, and the cleverest. It keeps to the Dire Wolf Den near here and sends the young ones out to hunt.\n\nBring it down, and the roads around Ravenshore will be safe for a generation.	
-The Pack Master still rules the den. I can hear it howling on still nights.	
-The Pack Master, dead! I'll believe it when I see the tracks stop... no, I believe you. Here, you've earned every coin.	
-The packs are scattering. Without the old one, they're just wolves again.	
-Slay the Pack Master in the Dire Wolf Den and return to Maddigan the Tracker in Ravenshore.	
-Slew the Pack Master of the Dire Wolf Den	
-Grognard the Great	
-A letter to Hairbaugh? Hairbaugh, of all people! He has lived in Harmondale for years... and he has been a goblin spy all along, waiting for the signal fires.\n\nThis Grognard the Great is the chief who drove the goblins into the castle in the first place. If the fires are lit, he will come in person, with his whole tribe. Should that happen, my lords, the chief himself must fall, or the goblins will never leave these lands.	
-Grognard the Great still lives. Every goblin in the hills knows it, and so do the villagers.	
-Grognard is dead! Without him the tribe will scatter. Harmondale owes you, my lords - again.	
-Not a goblin on the roads this week. I could get used to it.	
-Slay Grognard the Great, the goblin chief, and return to the Butler in Harmondale.	
-Slew Grognard the Great	
-The Druid Circlet	
-The stonehenges of Antagarich are not the only ones. Across the sea, in the Murmurwoods of Jadame, stands another circle, older than ours. Our oldest songs say the druids of that land kept a hall beneath it, and in it the Circlet of Power, worn by the first Grand Druid.\n\nNobody has sung of that land's druids for centuries. If the hall still stands, the Circlet may still be there. Find it and bring it to me: it belongs to the circle, not to the dark.	
-The circle in the Murmurwoods guards its hall well. Look closely at the stones themselves.	
-The Circlet of Power... I can feel the old songs in it. The circle will keep it safe now, as it should have been kept all along. Accept the circle's thanks, and this.	
-The Circlet rests with the circle. On quiet nights, I swear the stones sing.	
-Find the Druid Circlet of Power beneath the stonehenge in the Murmurwoods of Jadame and bring it to Anthony Green in the Tularean Forest.	
-Returned the Druid Circlet of Power to the circle	
-The Dragon Riders	
-The Dragon Towers keep the dragons off our towns, and someone wants them dark. The Dragon Riders: brigands who have tamed what should never be tamed, and who live in caves north-west of here. They raided our towns before the towers stood, and they mean to raid them again. They've already bought themselves a keep in the south to do it, and the keys to turn the towers off.\n\nGo to their caves and break them, every last rider. The Frozen Highlands will pay you well.	
-The Dragon Riders still hold their caves. As long as they do, the towers are only as safe as their keys.	
-The Dragon Riders are broken! The towns can sleep again, and the towers can do their work. Take this, with the thanks of the Frozen Highlands.	
-Not a rider seen in the sky since. The towers stand, and so do we.	
-Clear out the Caves of the Dragon Riders and return to Erik von Stromgard in Castle Stromgard.	
-Broke the Dragon Riders for Erik von Stromgard	
-The false Prince	
-One more thing about this Prince of Thieves. My agents say the rogues keep a man in their hideout who calls himself the Prince, wears his colours and gives his orders. A decoy, no doubt, while the real one hides elsewhere.\n\nBut a decoy who gives orders long enough becomes a leader. Should the real Prince fall, that one would simply take his place. Deal with him as well, and the rogues will have nobody left to follow.	
-The false Prince still holds the rogues' hideout. While he does, they have a leader in waiting.	
-The impostor is dead? Good. Now when the real Prince falls, there will be no one to pick up his crown. Here, for your thoroughness.	
-The rogues are quarrelling among themselves over who gives orders now. Exactly as it should be.	
-Defeat the false Prince of Thieves in the rogues' hideout in the Frozen Highlands and return to Lord Anthony Stone at Castle Stone.	
-Unmasked and defeated the false Prince of Thieves	
-Most Wanted: a band of %d renegades (%s) who have turned on their own and now prey on the roads near here. Reward for the whole band: %d gold.	
-Most Wanted: the renegade band (%s) is no more. Here is the reward for the band: %d gold.	
-Most Wanted: no renegades are wanted here until next month.	
-The renegade band is destroyed! Claim the Most Wanted reward at the town hall.	
 
-# General/MMMWE_MonsterAbilities.lua:447
+# General/MMMWE_MonsterAbilities.lua:493
+Abilities (pack leader)	
+
+# General/MMMWE_MonsterAbilities.lua:493
 Abilities	
 
 # General/MMMWE_Moon.lua:305
@@ -2011,6 +2022,18 @@ below the horizon
 
 # General/MMMWE_Moon.lua:316
 ; skyline %.1f degrees	
+
+# General/MMMWE_MostWanted.lua:64
+Most Wanted: a band of %d renegades (%s) who have turned on their own and now prey on the roads near here. Reward for the whole band: %d gold.	
+
+# General/MMMWE_MostWanted.lua:65
+Most Wanted: the renegade band (%s) is no more. Here is the reward for the band: %d gold.	
+
+# General/MMMWE_MostWanted.lua:66
+Most Wanted: no renegades are wanted here until next month.	
+
+# General/MMMWE_MostWanted.lua:166
+The renegade band is destroyed! Claim the Most Wanted reward at the town hall.	
 
 # General/MMMWE_NewEnchantments.lua:117
 %s banishes %s	
@@ -2804,6 +2827,9 @@ class %d: family kind %d, stage %d, spell points
 # General/MMMWE_Resources.lua:2538
 %s family, stage %d%s%s: %s%s	
 
+# General/MMMWE_SeasonalTrees.lua:115
+You pick an apple.	
+
 # General/MMMWE_Shields.lua:42
 Small	
 
@@ -2831,49 +2857,49 @@ no shield
 # General/MMMWE_Shields.lua:275
 %s shield: block %.1f%% (missiles %.1f%%), power %d%%, extra dodge/recovery penalty %d	
 
-# General/MMMWE_SiegeOfHarmondale.lua:98
+# General/MMMWE_SiegeOfHarmondale.lua:104
 A rider in the black of Castle Gloaming reins in beside you, his horse lathered.\n\n"Word from Kastore, my lords! The elves of AvLee and the knights of Erathia have made common cause. Bracada's wizards ride with them, and there are angels from Celeste in the sky over their camps. Their army is marching on Harmondale!\n\nThe Forge is sending what it can, but the castle is yours to hold. Every army they send must be broken - and quickly, before the next one comes."	
 
-# General/MMMWE_SiegeOfHarmondale.lua:99
+# General/MMMWE_SiegeOfHarmondale.lua:105
 The alliance's army has reached Castle Harmondale! (wave %d of %d, %d days to destroy it)	
 
-# General/MMMWE_SiegeOfHarmondale.lua:100
+# General/MMMWE_SiegeOfHarmondale.lua:106
 The final siege: the whole alliance stands before Castle Harmondale! (%d days to destroy it)	
 
-# General/MMMWE_SiegeOfHarmondale.lua:101
+# General/MMMWE_SiegeOfHarmondale.lua:107
 The alliance's army at Harmondale is destroyed! Score: Dark side %d, alliance %d	
 
-# General/MMMWE_SiegeOfHarmondale.lua:102
+# General/MMMWE_SiegeOfHarmondale.lua:108
 Too late: the alliance's army withdrew from Harmondale on its own terms. Score: Dark side %d, alliance %d	
 
-# General/MMMWE_SiegeOfHarmondale.lua:103
+# General/MMMWE_SiegeOfHarmondale.lua:109
 The alliance is broken!\n\nTheir last army lies in ruins before Castle Harmondale, and the survivors flee back to Erathia and AvLee. Kastore's laughter rings through the halls of Castle Gloaming: the Forge, and Harmondale, are safe - and the Dark side holds Antagarich's heart.\n\nFinal score: Dark side %d, alliance %d.	
 
-# General/MMMWE_SiegeOfHarmondale.lua:104
+# General/MMMWE_SiegeOfHarmondale.lua:110
 Harmondale has fallen.\n\nThe alliance's banners fly over the castle, and Erathia and AvLee celebrate a victory that will be sung of for years. The war is lost.\n\nFinal score: Dark side %d, alliance %d.	
 
-# General/MMMWE_SiegeOfHarmondale.lua:105
+# General/MMMWE_SiegeOfHarmondale.lua:111
 The war for Harmondale: Dark side %d, alliance %d. Wave %d of %d.%s	
 
-# General/MMMWE_SiegeOfHarmondale.lua:106
+# General/MMMWE_SiegeOfHarmondale.lua:112
  The next army is expected in %d days.	
 
-# General/MMMWE_SiegeOfHarmondale.lua:107
+# General/MMMWE_SiegeOfHarmondale.lua:113
  An army stands at Castle Harmondale: %d days left to destroy it.	
 
-# General/MMMWE_SiegeOfHarmondale.lua:108
+# General/MMMWE_SiegeOfHarmondale.lua:114
 A war party of the alliance!	
 
-# General/MMMWE_SiegeOfHarmondale.lua:109
+# General/MMMWE_SiegeOfHarmondale.lua:115
 The War	
 
-# General/MMMWE_SiegeOfHarmondale.lua:110
+# General/MMMWE_SiegeOfHarmondale.lua:116
 Every army they send is weaker than the last one they lost - or so I tell my officers. Keep Harmondale, and keep it fast: an army left standing for a week is a victory they will boast of.\n\n%s	
 
-# General/MMMWE_SiegeOfHarmondale.lua:111
+# General/MMMWE_SiegeOfHarmondale.lua:117
 We won. The alliance will lick its wounds for a generation. Final score: Dark side %d, alliance %d.	
 
-# General/MMMWE_SiegeOfHarmondale.lua:112
+# General/MMMWE_SiegeOfHarmondale.lua:118
 Harmondale is lost, and the Forge with it soon enough, if they press on. Final score: Dark side %d, alliance %d.	
 
 # General/MMMWE_SpellBookInfo.lua:28
@@ -2993,89 +3019,410 @@ Threat %d%%
 # General/MMMWE_UnarmedGM.lua:127
 %s strikes again!	
 
-# General/MMMWE_WildMagic.lua:168
+# General/MMMWE_WeaponReinforce.lua:263
+Heavy	
+
+# General/MMMWE_WeaponReinforce.lua:264
+Sharp	
+
+# General/MMMWE_WeaponReinforce.lua:265
+Arcane	
+
+# General/MMMWE_WeaponReinforce.lua:266
+Raw	
+
+# General/MMMWE_WeaponReinforce.lua:267
+Refined	
+
+# General/MMMWE_WeaponReinforce.lua:458
+Might, Intellect or Personality	
+
+# General/MMMWE_WeaponReinforce.lua:459
+Staff	
+
+# General/MMMWE_WeaponReinforce.lua:459
+Sword	
+
+# General/MMMWE_WeaponReinforce.lua:459
+Dagger	
+
+# General/MMMWE_WeaponReinforce.lua:460
+Axe	
+
+# General/MMMWE_WeaponReinforce.lua:460
+Spear	
+
+# General/MMMWE_WeaponReinforce.lua:460
+Bow	
+
+# General/MMMWE_WeaponReinforce.lua:460
+Mace	
+
+# General/MMMWE_WeaponReinforce.lua:482
+Intellect/Personality	
+
+# General/MMMWE_WeaponReinforce.lua:483
+Scaling: %s	
+
+# General/MMMWE_WeaponReinforce.lua:483
+Scaling: none	
+
+# General/MMMWE_WeaponReinforce.lua:485
+\nReinforced: +%d/%d	
+
+# General/MMMWE_WeaponReinforce.lua:487
+ (attack +%d)	
+
+# General/MMMWE_WeaponReinforce.lua:489
+\nInfusion: %s	
+
+# General/MMMWE_WeaponReinforce.lua:490
+\nRequires: %s\n%s	
+
+# General/MMMWE_WeaponReinforce.lua:573
+Iron	
+
+# General/MMMWE_WeaponReinforce.lua:573
+Siertal	
+
+# General/MMMWE_WeaponReinforce.lua:573
+Phylt	
+
+# General/MMMWE_WeaponReinforce.lua:573
+Kergar	
+
+# General/MMMWE_WeaponReinforce.lua:573
+Erudine	
+
+# General/MMMWE_WeaponReinforce.lua:573
+Stalt	
+
+# General/MMMWE_WeaponReinforce.lua:585
+Hold the weapon to reinforce (Shift: the bow).	
+
+# General/MMMWE_WeaponReinforce.lua:585
+No weapon in hand	
+
+# General/MMMWE_WeaponReinforce.lua:588, General/MMMWE_WeaponReinforce.lua:688
+The weapon must be identified first.	
+
+# General/MMMWE_WeaponReinforce.lua:588
+Not identified	
+
+# General/MMMWE_WeaponReinforce.lua:589, General/MMMWE_WeaponReinforce.lua:689
+The weapon is broken.	
+
+# General/MMMWE_WeaponReinforce.lua:589
+Broken	
+
+# General/MMMWE_WeaponReinforce.lua:591
+This weapon can't be reinforced.	
+
+# General/MMMWE_WeaponReinforce.lua:591
+Can't be reinforced	
+
+# General/MMMWE_WeaponReinforce.lua:593
+%s is fully reinforced.	
+
+# General/MMMWE_WeaponReinforce.lua:593
+Fully reinforced	
+
+# General/MMMWE_WeaponReinforce.lua:600, General/MMMWE_WeaponReinforce.lua:607
+Only a master smith can reinforce this weapon.	
+
+# General/MMMWE_WeaponReinforce.lua:600, General/MMMWE_WeaponReinforce.lua:607
+Master smiths only	
+
+# General/MMMWE_WeaponReinforce.lua:602
+This smith can reinforce up to +%d; a master smith goes further.	
+
+# General/MMMWE_WeaponReinforce.lua:603
+Up to +%d here	
+
+# General/MMMWE_WeaponReinforce.lua:621
+The smith reinforces %s to +%d for %d gold.	
+
+# General/MMMWE_WeaponReinforce.lua:623
+%s reinforces %s to +%d.	
+
+# General/MMMWE_WeaponReinforce.lua:636
++%d needs %d piece(s) of %s ore.	
+
+# General/MMMWE_WeaponReinforce.lua:638, General/MMMWE_WeaponReinforce.lua:824
+The smith asks %d gold for +%d.	
+
+# General/MMMWE_WeaponReinforce.lua:642
++%d needs %d pieces of %s ore (%d more in %s's backpack).	
+
+# General/MMMWE_WeaponReinforce.lua:678
+warm	
+
+# General/MMMWE_WeaponReinforce.lua:678
+blue	
+
+# General/MMMWE_WeaponReinforce.lua:678
+purple	
+
+# General/MMMWE_WeaponReinforce.lua:678
+green	
+
+# General/MMMWE_WeaponReinforce.lua:678
+diamond	
+
+# General/MMMWE_WeaponReinforce.lua:685
+Hold the weapon to infuse.	
+
+# General/MMMWE_WeaponReinforce.lua:690
+Famous weapons keep their own nature: they can't be infused.	
+
+# General/MMMWE_WeaponReinforce.lua:691
+A crossbow takes only a Raw infusion.	
+
+# General/MMMWE_WeaponReinforce.lua:692
+This weapon can't be infused.	
+
+# General/MMMWE_WeaponReinforce.lua:693
+%s is %s already.	
+
+# General/MMMWE_WeaponReinforce.lua:696
+That gem doesn't fit this infusion.	
+
+# General/MMMWE_WeaponReinforce.lua:698
+This weapon wants a gem worth at least %d gold.	
+
+# General/MMMWE_WeaponReinforce.lua:703
+%s needs a %s gem worth at least %d gold in %s's backpack.	
+
+# General/MMMWE_WeaponReinforce.lua:716
+The infusion costs %d gold.	
+
+# General/MMMWE_WeaponReinforce.lua:717
+The gem is gone.	
+
+# General/MMMWE_WeaponReinforce.lua:721
+%s is infused: %s (%s, %d gold).	
+
+# General/MMMWE_WeaponReinforce.lua:735
+The weapon in hand has no infusion.	
+
+# General/MMMWE_WeaponReinforce.lua:736
+Taking the infusion out costs %d gold.	
+
+# General/MMMWE_WeaponReinforce.lua:740
+%s is a standard weapon again.	
+
+# General/MMMWE_WeaponReinforce.lua:754
+Infusing a weapon in the field needs Repair at Master; a weapon shop's apprentice does it for gold.	
+
+# General/MMMWE_WeaponReinforce.lua:760
+%s infuses %s: %s.	
+
+# General/MMMWE_WeaponReinforce.lua:795, General/MMMWE_WeaponReinforce.lua:816
+Reinforce	
+
+# General/MMMWE_WeaponReinforce.lua:812
+Reinforce to +%d\n%s, %d gold	
+
+# General/MMMWE_WeaponReinforce.lua:823
+Nothing to reinforce.	
+
+# General/MMMWE_WeaponReinforce.lua:827
++%d needs %d pieces of %s ore in %s's backpack.	
+
+# General/MMMWE_Werewolves.lua:204
+The full moon rises over Blackshire... and the howling begins.	
+
+# General/MMMWE_Werewolves.lua:289
+%s is free of the werewolf's curse	
+
+# General/MMMWE_Werewolves.lua:308
+%s has been bitten by a werewolf... the wound burns strangely.	
+
+# General/MMMWE_Werewolves.lua:350
+%s can only snarl: no spells under the full moon	
+
+# General/MMMWE_Werewolves.lua:400
+%s howls at the full moon!	
+
+# General/MMMWE_Werewolves.lua:402
+The beast in %s sleeps until the next full moon	
+
+# General/MMMWE_WildMagic.lua:180
 Sparks and colours burst from %s's hands	
 
-# General/MMMWE_WildMagic.lua:179
+# General/MMMWE_WildMagic.lua:191
 %s's spell rebounds on %s! (%d damage)	
 
-# General/MMMWE_WildMagic.lua:183
+# General/MMMWE_WildMagic.lua:195
 %s feels strangely tipsy	
 
-# General/MMMWE_WildMagic.lua:187
+# General/MMMWE_WildMagic.lua:199
 %s falls into a magical slumber	
 
-# General/MMMWE_WildMagic.lua:191
+# General/MMMWE_WildMagic.lua:203
 %s ages a year in an instant	
 
-# General/MMMWE_WildMagic.lua:197
+# General/MMMWE_WildMagic.lua:209
 Gold coins rain on the party! (+%d)	
 
-# General/MMMWE_WildMagic.lua:201
+# General/MMMWE_WildMagic.lua:213
 Some of the party's gold vanishes! (-%d)	
 
-# General/MMMWE_WildMagic.lua:206
+# General/MMMWE_WildMagic.lua:218
 %s's spell points well up	
 
-# General/MMMWE_WildMagic.lua:215
+# General/MMMWE_WildMagic.lua:227
 %s's spell tears open a rift!	
 
-# General/MMMWE_WildMagic.lua:220
+# General/MMMWE_WildMagic.lua:232
 Some of the party's food turns to dust	
 
-# General/MMMWE_WildMagic.lua:243
+# General/MMMWE_WildMagic.lua:255
 Wild magic! %s loses control of the spell	
 
-# General/MMMWE_WildMagic.lua:251
+# General/MMMWE_WildMagic.lua:263
 %s's spell backfires! (%d damage)	
 
-# General/MMMWE_WildMagic.lua:254
+# General/MMMWE_WildMagic.lua:266
 %s's spell backfires! (cursed for %d minutes)	
 
-# General/MMMWE_WildMagic.lua:257
+# General/MMMWE_WildMagic.lua:269
 %s's spell backfires! (%s for %d minutes)	
 
-# General/MMMWE_WildMagic.lua:257
+# General/MMMWE_WildMagic.lua:269
 insane	
 
-# General/MMMWE_WildMagic.lua:257
+# General/MMMWE_WildMagic.lua:269
 afraid	
 
-# General/MMMWE_WildMagic.lua:262
+# General/MMMWE_WildMagic.lua:274
 %s's spell backfires! (-%d spell points)	
 
-# General/MMMWE_WildMagic.lua:266
+# General/MMMWE_WildMagic.lua:278
 %s's spell backfires! (%d damage, -%d Luck for %d minutes)	
 
-# General/MMMWE_WildMagic.lua:283
+# General/MMMWE_WildMagic.lua:295
 %s's spell surges with wild magic! (+%d spell points back)	
 
-# General/MMMWE_WildMagic.lua:287, General/MMMWE_WildMagic.lua:406
+# General/MMMWE_WildMagic.lua:299, General/MMMWE_WildMagic.lua:418
 %s's spell surges with wild magic! (skill %d -> %d)	
 
-# General/MMMWE_WildMagic.lua:343
+# General/MMMWE_WildMagic.lua:355
 %s burns out its magic	
 
-# General/MMMWE_WildMagic.lua:354
+# General/MMMWE_WildMagic.lua:366
 %s's spell rebounds on its allies	
 
-# General/MMMWE_WildMagic.lua:358
+# General/MMMWE_WildMagic.lua:370
 %s wanders off in a daze	
 
-# General/MMMWE_WildMagic.lua:362
+# General/MMMWE_WildMagic.lua:374
 %s draws strength from the wild magic	
 
-# General/MMMWE_WildMagic.lua:366
+# General/MMMWE_WildMagic.lua:378
 %s is healed by the wild magic	
 
-# General/MMMWE_WildMagic.lua:369
+# General/MMMWE_WildMagic.lua:381
 %s's spell bursts into harmless sparks	
 
-# General/MMMWE_WildMagic.lua:378
+# General/MMMWE_WildMagic.lua:390
 %s's spell backfires!	
 
-# General/MMMWE_WildMagic.lua:417
+# General/MMMWE_WildMagic.lua:429
 %s's spell fizzles	
+
+# Global/MMMWE_BankLoans.lua:136
+[The clerk counts out %d gold] Sign here. You owe the bank %d gold, due by %s. Repay at any of our banks. A word of advice: the bank always collects.	
+
+# Global/MMMWE_BankLoans.lua:146
+You owe %d gold, and you have only %d with you and %d in your account.	
+
+# Global/MMMWE_BankLoans.lua:154, Global/MMMWE_BankLoans.lua:166
+The loan is repaid in full: %d gold. It is a pleasure to do business with you.	
+
+# Global/MMMWE_BankLoans.lua:168
+%d gold paid. You still owe %d gold.	
+
+# Global/MMMWE_BankLoans.lua:182
+You already have %d deposits with us. Wait until one of them ends.	
+
+# Global/MMMWE_BankLoans.lua:190
+%d gold deposited for %d month(s). On %s, %d gold will go into your account.	
+
+# Global/MMMWE_BankLoans.lua:207
+%d deposit(s) closed before their term: %d gold back, without interest.	
+
+# Global/MMMWE_BankLoans.lua:219
+Our terms for you here: loans up to %d gold for %d months at %s%% a year; term deposits at %s%% (1 month), %s%% (3), %s%% (6), %s%% (12) a year.	
+
+# Global/MMMWE_BankLoans.lua:222
+With your reputation hereabouts, the bank lends you nothing.	
+
+# Global/MMMWE_BankLoans.lua:227
+Your loan is OVERDUE: %d gold, and it grows every week.	
+
+# Global/MMMWE_BankLoans.lua:228
+Your loan: %d gold, due by %s.	
+
+# Global/MMMWE_BankLoans.lua:232
+Deposit: %d gold for %d month(s), %d gold on %s.	
+
+# Global/MMMWE_BankLoans.lua:242
+Loans and term deposits, at your service. Every bank of ours keeps the same books.	
+
+# Global/MMMWE_BankLoans.lua:256
+Loans	
+
+# Global/MMMWE_BankLoans.lua:257
+Term deposits	
+
+# Global/MMMWE_BankLoans.lua:258
+Our terms and your accounts	
+
+# Global/MMMWE_BankLoans.lua:265
+Borrow %d gold	
+
+# Global/MMMWE_BankLoans.lua:271
+Ask for a loan	
+
+# Global/MMMWE_BankLoans.lua:272
+I am sorry. With your reputation hereabouts, the bank cannot lend you anything.	
+
+# Global/MMMWE_BankLoans.lua:276
+Repay everything (%d gold)	
+
+# Global/MMMWE_BankLoans.lua:281
+Pay what I carry (%d gold)	
+
+# Global/MMMWE_BankLoans.lua:284, Global/MMMWE_BankLoans.lua:298, Global/MMMWE_BankLoans.lua:313, Global/MMMWE_SmithApprentice.lua:174
+Back	
+
+# Global/MMMWE_BankLoans.lua:289
+%d month(s) at %s%% a year	
+
+# Global/MMMWE_BankLoans.lua:295
+Close my deposits early	
+
+# Global/MMMWE_BankLoans.lua:304
+Deposit %d gold	
+
+# Global/MMMWE_BankLoans.lua:310
+Deposit all my gold (%d)	
+
+# Global/MMMWE_BankLoans.lua:320
+Bank Clerk	
+
+# Global/MMMWE_BankLoans.lua:401
+A term deposit has ended: %d gold went into your bank account.	
+
+# Global/MMMWE_BankLoans.lua:410
+Your loan fell due: the bank took %d gold from your savings.	
+
+# Global/MMMWE_BankLoans.lua:415
+Your loan is overdue! The bank took %d gold from your savings; %d gold is still owed.	
+
+# Global/MMMWE_BankLoans.lua:497
+Debt collectors from the bank are after you: you owe %d gold!	
 
 # Global/MMMWE_BlackMarket.lua:118 plural, English plural: No questions asked: %d gold for %d items, %s.
 No questions asked: %d gold for %d item, %s.	
@@ -3089,14 +3436,401 @@ You carry nothing I'd call merchandise, %s.
 # Global/MMMWE_BlackMarket.lua:134
 Sell stolen goods	
 
-# Global/MMMWE_CombatLog.lua:232
+# Global/MMMWE_BossQuests.lua:76
+Speaker for the Dead	
+
+# Global/MMMWE_BossQuests.lua:77
+There is one more thing, my lords, and I hardly know how to put it. Since the goblins took the castle, a woman in black has been seen on the highest battlements at night. The villagers call her the Speaker for the Dead.\n\nShe talks to the old lords of Harmondale who lie beneath the keep, and on some nights they answer her. And walk. The goblins won't go up there, and neither will anyone with sense. A castle whose dead won't stay buried is a poor gift for its new lords. If you could see her off the battlements, for good...	
+
+# Global/MMMWE_BossQuests.lua:78
+She is still up there. On a still night you can hear her calling the old lords by name. Please, before all of them answer.	
+
+# Global/MMMWE_BossQuests.lua:79
+The tower is quiet! The first quiet night in years, the villagers say, and the old lords of Harmondale can rest at last. This was set aside for the castle's repairs, but I can think of no better use for it.	
+
+# Global/MMMWE_BossQuests.lua:80
+Not a sound from the tower since you went up there, my lords. Not a single one.	
+
+# Global/MMMWE_BossQuests.lua:81
+Slay the Speaker for the Dead atop Castle Harmondale and return to the Butler.	
+
+# Global/MMMWE_BossQuests.lua:82
+Laid the dead of Castle Harmondale to rest	
+
+# Global/MMMWE_BossQuests.lua:98
+The Mega-Dragon	
+
+# Global/MMMWE_BossQuests.lua:99
+You want to know why they call me the Slayer? I've killed every kind of beast there is but one. In the Land of the Giants lives a dragon older and bigger than any other: the Mega-Dragon. I went after it when I was young and foolish, and I came back with half my company.\n\nI've trained Grand Masters since, but none who could finish what I started. Kill it, and I'll show you what lies beyond Grand Master in Armsmaster, years before any other teacher would let you near it.	
+
+# Global/MMMWE_BossQuests.lua:100
+The Mega-Dragon still lives. I'd know if it didn't: every warrior in Antagarich would be talking of nothing else.	
+
+# Global/MMMWE_BossQuests.lua:101
+You did it. You actually did it! Then you've earned the Slayer's Way. Any of you who is a Grand Master of Armsmaster can learn it from me, whatever your rank or your years. Ask me about it.	
+
+# Global/MMMWE_BossQuests.lua:102
+The Mega-Dragon is dead. I'm still getting used to the thought.	
+
+# Global/MMMWE_BossQuests.lua:103
+Slay the Mega-Dragon in the Land of the Giants and return to Lasiter the Slayer.	
+
+# Global/MMMWE_BossQuests.lua:104
+Slew the Mega-Dragon	
+
+# Global/MMMWE_BossQuests.lua:117
+%s, you walk the Slayer's Way already. I have nothing more to teach you.	
+
+# Global/MMMWE_BossQuests.lua:133
+The Slayer's Way isn't open to you yet, %s: %s.	
+
+# Global/MMMWE_BossQuests.lua:138, Global/MMMWE_LegendaryTeachers.lua:55
+%s is now %s in %s.%s	
+
+# Global/MMMWE_BossQuests.lua:146
+The Slayer's Way	
+
+# Global/MMMWE_BossQuests.lua:177
+Morcarack	
+
+# Global/MMMWE_BossQuests.lua:178
+Our ship sails from Nighon to Emerald Island, for what the island grows and what its people will sell to anyone who pays. Or it did, until Morcarack the Pitiless burned it to the waterline.\n\nThe islanders love that red dragon, you know. It keeps the pirates off their shores, they say. I say a dragon that burns ships doesn't ask whose they are. Kill it, and the sea to Emerald Island is ours. If the pirates come back after that, the islanders will learn who their real friends are.	
+
+# Global/MMMWE_BossQuests.lua:179
+Morcarack still lives in its cave on Emerald Island, and our captains still refuse to sail there. I can't say I blame them.	
+
+# Global/MMMWE_BossQuests.lua:180
+Morcarack is dead! The ship sails again on the next tide. My warlocks will want a word with you about the dragon's blood, but that can wait. Take this, for now.	
+
+# Global/MMMWE_BossQuests.lua:181
+The ship is back on the Emerald Island route. Funny thing: the islanders have started asking us for protection.	
+
+# Global/MMMWE_BossQuests.lua:182
+Slay Morcarack the Pitiless in its cave on Emerald Island and return to Tor Anwyn in Mount Nighon.	
+
+# Global/MMMWE_BossQuests.lua:183
+Slew Morcarack the Pitiless	
+
+# Global/MMMWE_BossQuests.lua:201
+The renegades	
+
+# Global/MMMWE_BossQuests.lua:202
+You have proven yourselves friends of our kind, so hear this. Ilsingore, Yaardrake and Old Loeb have turned their backs on us. They think they can save our race by scattering across Jadame and raising tribes of their own. All they will do is give Quixote's butchers three easy targets, and teach them where the rest of us sleep.\n\nI will not have it. Find the three of them and end it. It is a dragon's task, but I would rather not spill the blood of my own kind myself.	
+
+# Global/MMMWE_BossQuests.lua:203
+The renegades still live. Every day they do, the hunters learn a little more about us.	
+
+# Global/MMMWE_BossQuests.lua:204
+So it is done: Ilsingore, Yaardrake and Old Loeb are no more. It is a sad day for dragonkind, and a necessary one. Take this, and my thanks, for what they are worth from one who grieves.	
+
+# Global/MMMWE_BossQuests.lua:205
+We are fewer now, but we are one.	
+
+# Global/MMMWE_BossQuests.lua:206
+Slay the renegade dragons Ilsingore, Yaardrake and Old Loeb and return to Deftclaw Redreaver in Garrote Gorge.	
+
+# Global/MMMWE_BossQuests.lua:207
+Ended the renegade dragons for Deftclaw Redreaver	
+
+# Global/MMMWE_BossQuests.lua:220
+Lone dragons	
+
+# Global/MMMWE_BossQuests.lua:221
+Good news, my friends: the dragons are quarrelling among themselves. Three of them, Ilsingore, Yaardrake and Old Loeb, have left Deftclaw's protection to make lairs of their own across Jadame. Alone, out of reach of their kin. Fair game, I'd say!\n\nBring them down, all three, and the Dragon Hunters will pay you as we pay our very best.	
+
+# Global/MMMWE_BossQuests.lua:222
+Three lone dragons, and not one of them hunted yet? My men are starting to talk.	
+
+# Global/MMMWE_BossQuests.lua:223
+All three! Ilsingore, Yaardrake and Old Loeb! The camp will be drinking to your names for a month. Here is your pay, every coin of it.	
+
+# Global/MMMWE_BossQuests.lua:224
+Deftclaw's brood is smaller by three, and quieter for it.	
+
+# Global/MMMWE_BossQuests.lua:225
+Slay the dragons Ilsingore, Yaardrake and Old Loeb and return to Sir Charles Quixote in Garrote Gorge.	
+
+# Global/MMMWE_BossQuests.lua:226
+Hunted down three dragons for Sir Charles Quixote	
+
+# Global/MMMWE_BossQuests.lua:242
+The Devil of Baa	
+
+# Global/MMMWE_BossQuests.lua:243
+The High Priest of Baa is only a voice. The cult prays to something, and that something has answered them: among the cultists in their temple in AvLee there are devils, and one of them they call the Devil of Baa and worship as their god made flesh.\n\nKill the priest, and the cult loses its voice. Leave the devil, and it will rise again, as weeds rise from a root. Destroy it.	
+
+# Global/MMMWE_BossQuests.lua:244
+The Devil of Baa still walks. I feel it in my meditations, like a stone in a shoe.	
+
+# Global/MMMWE_BossQuests.lua:245
+The Devil of Baa is destroyed? Then the cult has lost its root as well as its voice. You have done what generations of my order could not. Accept this, with my deepest respect.	
+
+# Global/MMMWE_BossQuests.lua:246
+My meditations are clear again. Thank you.	
+
+# Global/MMMWE_BossQuests.lua:247
+Destroy the Devil of Baa in the Temple of Baa in AvLee and return to Bartholomew Hume in Harmondale.	
+
+# Global/MMMWE_BossQuests.lua:248
+Destroyed the Devil of Baa	
+
+# Global/MMMWE_BossQuests.lua:258
+My researchers have been reading the wreck's logs. VARN didn't only carry colonists: it carried Sentinels, guardians built to hold the ship's vaults should the crew be lost. One of them still keeps its watch, and as long as it does, half of what the Ancients left us stays out of reach.\n\nIt will not stop, and it will not listen. Put an end to its watch.	
+
+# Global/MMMWE_BossQuests.lua:259
+The Sentinel of Varn still keeps its watch. A thousand years of patience. We have less.	
+
+# Global/MMMWE_BossQuests.lua:260
+The Sentinel has fallen? Then its watch is over, and the vaults are ours to study. Well done. You will find the reward worthy of the work.	
+
+# Global/MMMWE_BossQuests.lua:261
+The Sentinel's vaults keep my researchers busy day and night.	
+
+# Global/MMMWE_BossQuests.lua:262
+Destroy the Sentinel of Varn.	
+
+# Global/MMMWE_BossQuests.lua:263
+Ended the watch of the Sentinel of Varn	
+
+# Global/MMMWE_BossQuests.lua:267
+The Sentinel of Varn	
+
+# Global/MMMWE_BossQuests.lua:310
+The admirals	
+
+# Global/MMMWE_BossQuests.lua:311
+Regna has more admirals than it has ships these days, and every one of them thinks he should be the one giving the orders. Admiral Nelson, Admiral Clausewitz and Captain Zyrain are off Dagger Wound Island right now, on their ships, sending raiders against the lizardfolk villages. Lizards! There's no plunder in that, only glory for them and orders for me.\n\nThey get in my way, they take my cut, and they don't know when to keep their mouths shut. Send the three of them to the bottom, and there's a share of the Regnan treasury in it for you. A large share. Pirate's honour.	
+
+# Global/MMMWE_BossQuests.lua:312
+I still hear those three admirals giving orders. Loudly. Do something about it.	
+
+# Global/MMMWE_BossQuests.lua:313
+All three of them! Regna has learned some manners at last. Here's your share, counted twice. Don't spend it all in one port.	
+
+# Global/MMMWE_BossQuests.lua:314
+Business has never been better. Funny, that.	
+
+# Global/MMMWE_BossQuests.lua:315
+Slay Admiral Nelson, Admiral Clausewitz and Captain Zyrain on their ships off Dagger Wound Island and return to Dread Pirate Stanley in Regna.	
+
+# Global/MMMWE_BossQuests.lua:316
+Sank Regna's admirals for Dread Pirate Stanley	
+
+# Global/MMMWE_BossQuests.lua:330
+The Wasp Queen	
+
+# Global/MMMWE_BossQuests.lua:331
+Royal jelly from the workers' cells is good. The Queen's own is better than anything you've ever tasted, and worth more than its jar in gold. Every few years someone goes into the nest for it. You may have seen the last ones: their camp still stands in the canyon south of the hive, and nobody has come back to it.\n\nThe Queen is the problem. As long as she lives, the nest defends itself like an army. Kill her, and I'll pay you better than any of those poor souls would have earned.	
+
+# Global/MMMWE_BossQuests.lua:332
+The Queen still lives. The hum from the nest carries all the way to town on a quiet night.	
+
+# Global/MMMWE_BossQuests.lua:333
+The Queen is dead? Then the nest is ours to harvest for years! Here's your pay, and more, for I'm in a generous mood today.	
+
+# Global/MMMWE_BossQuests.lua:334
+Business is sweet, my friends. Very sweet.	
+
+# Global/MMMWE_BossQuests.lua:335
+Slay the Wasp Queen in the Wasp Nest near Alvar and return to Schmecker in Alvar.	
+
+# Global/MMMWE_BossQuests.lua:336
+Slew the Wasp Queen of Alvar	
+
+# Global/MMMWE_BossQuests.lua:350
+The Pack Master	
+
+# Global/MMMWE_BossQuests.lua:351
+Kill all the dire wolves you like: the packs will keep coming as long as the Pack Master lives. It's the biggest wolf I've ever tracked, and the cleverest. It keeps to the Dire Wolf Den near here and sends the young ones out to hunt.\n\nBring it down, and the roads around Ravenshore will be safe for a generation.	
+
+# Global/MMMWE_BossQuests.lua:352
+The Pack Master still rules the den. I can hear it howling on still nights.	
+
+# Global/MMMWE_BossQuests.lua:353
+The Pack Master, dead! I'll believe it when I see the tracks stop... no, I believe you. Here, you've earned every coin.	
+
+# Global/MMMWE_BossQuests.lua:354
+The packs are scattering. Without the old one, they're just wolves again.	
+
+# Global/MMMWE_BossQuests.lua:355
+Slay the Pack Master in the Dire Wolf Den and return to Maddigan the Tracker in Ravenshore.	
+
+# Global/MMMWE_BossQuests.lua:356
+Slew the Pack Master of the Dire Wolf Den	
+
+# Global/MMMWE_BossQuests.lua:382
+Grognard the Great	
+
+# Global/MMMWE_BossQuests.lua:383
+A letter to Hairbaugh? Hairbaugh, of all people! He has lived in Harmondale for years... and he has been a goblin spy all along, waiting for the signal fires.\n\nThis Grognard the Great is the chief who drove the goblins into the castle in the first place. If the fires are lit, he will come in person, with his whole tribe. Should that happen, my lords, the chief himself must fall, or the goblins will never leave these lands.	
+
+# Global/MMMWE_BossQuests.lua:384
+Grognard the Great still lives. Every goblin in the hills knows it, and so do the villagers.	
+
+# Global/MMMWE_BossQuests.lua:385
+Grognard is dead! Without him the tribe will scatter. Harmondale owes you, my lords - again.	
+
+# Global/MMMWE_BossQuests.lua:386
+Not a goblin on the roads this week. I could get used to it.	
+
+# Global/MMMWE_BossQuests.lua:387
+Slay Grognard the Great, the goblin chief, and return to the Butler in Harmondale.	
+
+# Global/MMMWE_BossQuests.lua:388
+Slew Grognard the Great	
+
+# Global/MMMWE_BossQuests.lua:402
+The Druid Circlet	
+
+# Global/MMMWE_BossQuests.lua:403
+The stonehenges of Antagarich are not the only ones. Across the sea, in the Murmurwoods of Jadame, stands another circle, older than ours. Our oldest songs say the druids of that land kept a hall beneath it, and in it the Circlet of Power, worn by the first Grand Druid.\n\nNobody has sung of that land's druids for centuries. If the hall still stands, the Circlet may still be there. Find it and bring it to me: it belongs to the circle, not to the dark.	
+
+# Global/MMMWE_BossQuests.lua:404
+The circle in the Murmurwoods guards its hall well. Look closely at the stones themselves.	
+
+# Global/MMMWE_BossQuests.lua:405
+The Circlet of Power... I can feel the old songs in it. The circle will keep it safe now, as it should have been kept all along. Accept the circle's thanks, and this.	
+
+# Global/MMMWE_BossQuests.lua:406
+The Circlet rests with the circle. On quiet nights, I swear the stones sing.	
+
+# Global/MMMWE_BossQuests.lua:407
+Find the Druid Circlet of Power beneath the stonehenge in the Murmurwoods of Jadame and bring it to Anthony Green in the Tularean Forest.	
+
+# Global/MMMWE_BossQuests.lua:408
+Returned the Druid Circlet of Power to the circle	
+
+# Global/MMMWE_BossQuests.lua:450
+The Dragon Riders	
+
+# Global/MMMWE_BossQuests.lua:451
+The Dragon Towers keep the dragons off our towns, and someone wants them dark. The Dragon Riders: brigands who have tamed what should never be tamed, and who live in caves north-west of here. They raided our towns before the towers stood, and they mean to raid them again. They've already bought themselves a keep in the south to do it, and the keys to turn the towers off.\n\nGo to their caves and break them, every last rider. The Frozen Highlands will pay you well.	
+
+# Global/MMMWE_BossQuests.lua:452
+The Dragon Riders still hold their caves. As long as they do, the towers are only as safe as their keys.	
+
+# Global/MMMWE_BossQuests.lua:453
+The Dragon Riders are broken! The towns can sleep again, and the towers can do their work. Take this, with the thanks of the Frozen Highlands.	
+
+# Global/MMMWE_BossQuests.lua:454
+Not a rider seen in the sky since. The towers stand, and so do we.	
+
+# Global/MMMWE_BossQuests.lua:455
+Clear out the Caves of the Dragon Riders and return to Erik von Stromgard in Castle Stromgard.	
+
+# Global/MMMWE_BossQuests.lua:456
+Broke the Dragon Riders for Erik von Stromgard	
+
+# Global/MMMWE_BossQuests.lua:476
+The false Prince	
+
+# Global/MMMWE_BossQuests.lua:477
+One more thing about this Prince of Thieves. My agents say the rogues keep a man in their hideout who calls himself the Prince, wears his colours and gives his orders. A decoy, no doubt, while the real one hides elsewhere.\n\nBut a decoy who gives orders long enough becomes a leader. Should the real Prince fall, that one would simply take his place. Deal with him as well, and the rogues will have nobody left to follow.	
+
+# Global/MMMWE_BossQuests.lua:478
+The false Prince still holds the rogues' hideout. While he does, they have a leader in waiting.	
+
+# Global/MMMWE_BossQuests.lua:479
+The impostor is dead? Good. Now when the real Prince falls, there will be no one to pick up his crown. Here, for your thoroughness.	
+
+# Global/MMMWE_BossQuests.lua:480
+The rogues are quarrelling among themselves over who gives orders now. Exactly as it should be.	
+
+# Global/MMMWE_BossQuests.lua:481
+Defeat the false Prince of Thieves in the rogues' hideout in the Frozen Highlands and return to Lord Anthony Stone at Castle Stone.	
+
+# Global/MMMWE_BossQuests.lua:482
+Unmasked and defeated the false Prince of Thieves	
+
+# Global/MMMWE_CombatLog.lua:250
 %s hits %s for %s damage	
 
-# Global/MMMWE_CombatLog.lua:234
+# Global/MMMWE_CombatLog.lua:252
 %s hits %s for %d damage (%s)	
 
-# Global/MMMWE_CombatLog.lua:776
+# Global/MMMWE_CombatLog.lua:891
 Combat Log 	
+
+# Global/MMMWE_Crime.lua:144
+Watch it! We're on your side!	
+
+# Global/MMMWE_Crime.lua:144
+Careful! Hit me again and you'll answer for it!	
+
+# Global/MMMWE_Crime.lua:145
+Hey! I'm not one of them!	
+
+# Global/MMMWE_Crime.lua:145
+Ow! Watch where you swing that!	
+
+# Global/MMMWE_Crime.lua:146
+*yelps and backs away*	
+
+# Global/MMMWE_Crime.lua:146
+*hisses at you*	
+
+# Global/MMMWE_Crime.lua:194
+Assault on %s! Bounty: %d gold	
+
+# Global/MMMWE_Crime.lua:233
+You killed %s! Bounty: %d gold	
+
+# Global/MMMWE_Crime.lua:236
+Murder of %s! Bounty: %d gold	
+
+# Global/MMMWE_Crime.lua:275
+Jadame	
+
+# Global/MMMWE_Crime.lua:275
+Antagarich	
+
+# Global/MMMWE_Crime.lua:275
+Enroth	
+
+# Global/MMMWE_Crime.lua:275
+this land	
+
+# Global/MMMWE_Crime.lua:283
+"Move along."	
+
+# Global/MMMWE_Crime.lua:284
+"Stop right there! You have committed crimes against the people of %s. Pay the court a fine of %d gold, or serve your sentence."	
+
+# Global/MMMWE_Crime.lua:294
+Pay the fine (%d gold)	
+
+# Global/MMMWE_Crime.lua:298
+"You don't have %d gold. Then it's the jail for you, or worse."	
+
+# Global/MMMWE_Crime.lua:305
+"Good. Your fine is paid. Now go, and keep out of trouble."	
+
+# Global/MMMWE_Crime.lua:315
+Go to jail (%d days)	
+
+# Global/MMMWE_Crime.lua:322
+[You spend %d days behind bars, on bread and water. Then the door swings open.] "Your debt to the people is paid. Don't let me see you here again."	
+
+# Global/MMMWE_Crime.lua:337
+Talk your way out	
+
+# Global/MMMWE_Crime.lua:348
+[%s explains, apologises and explains again.] "...Fine. A misunderstanding, then. Off with you, and no more of it."	
+
+# Global/MMMWE_Crime.lua:350
+[%s argues your case.] "You talk well, I'll give you that. %d gold, then, and not a coin less."	
+
+# Global/MMMWE_Crime.lua:354
+[%s tries to talk the guard round.] "Save it for the magistrate. Pay, or come quietly."	
+
+# Global/MMMWE_Crime.lua:365
+Resist arrest	
+
+# Global/MMMWE_Crime.lua:372
+"Then pay with your blood!"	
+
+# Global/MMMWE_Crime.lua:399
+Guard	
 
 # Global/MMMWE_CustomClassPromotions.lua:40
 you have brought me the witness from the Ironsand Desert	
@@ -3170,235 +3904,313 @@ The Grandmaster of the Dodging Skill, Sila Daewon, can be found in the town of K
 # Global/MMMWE_DodgingUnarmedTeachers.lua:43
 The Grandmaster of Unarmed Combat, Ian Trom, can be found in Dragonsand.	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:40
+# Global/MMMWE_ExtraSkillTeachers.lua:47
 Training halls and the mercenary guilds teach it.	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:41
+# Global/MMMWE_ExtraSkillTeachers.lua:48
 Temples and the guilds of magic teach it.	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:42
+# Global/MMMWE_ExtraSkillTeachers.lua:49
 The guilds of magic teach it.	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:51
-Aznog Black in the city of Ravenshore	
-
-# Global/MMMWE_ExtraSkillTeachers.lua:52
-Brand Featherwind in Alvar	
-
-# Global/MMMWE_ExtraSkillTeachers.lua:53
-Pirate Paul in Regna	
-
-# Global/MMMWE_ExtraSkillTeachers.lua:54
-Jillian Applebee in the city of Ravenshore	
-
-# Global/MMMWE_ExtraSkillTeachers.lua:55
-Myles Greydawn in Alvar	
-
-# Global/MMMWE_ExtraSkillTeachers.lua:56
-Yoel Wargreen in Shadowspire	
-
-# Global/MMMWE_ExtraSkillTeachers.lua:58
-Brahein Kadarr in Harmondale	
+# Global/MMMWE_ExtraSkillTeachers.lua:50
+Taverns teach it.	
 
 # Global/MMMWE_ExtraSkillTeachers.lua:59
-Matthias Bearheart in Steadwick, Erathia	
+Aznog Black in the city of Ravenshore	
 
 # Global/MMMWE_ExtraSkillTeachers.lua:60
-Claes Mogren in Deyja	
+Brand Featherwind in Alvar	
 
 # Global/MMMWE_ExtraSkillTeachers.lua:61
-Tanya Kirklynn in Harmondale	
+Pirate Paul in Regna	
 
 # Global/MMMWE_ExtraSkillTeachers.lua:62
-Mireille Warlin in the Tularean Forest	
+Jillian Applebee in the city of Ravenshore	
 
 # Global/MMMWE_ExtraSkillTeachers.lua:63
-Alashandra Reese in the Bracada Desert	
+Myles Greydawn in Alvar	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:65
-Miriam Boyer in the town of Free Haven	
+# Global/MMMWE_ExtraSkillTeachers.lua:64
+Yoel Wargreen in Shadowspire	
 
 # Global/MMMWE_ExtraSkillTeachers.lua:66
-Selena Stipe on the Misty Islands	
+Brahein Kadarr in Harmondale	
 
 # Global/MMMWE_ExtraSkillTeachers.lua:67
-Darth Cartwright in Dragonsand	
+Matthias Bearheart in Steadwick, Erathia	
 
 # Global/MMMWE_ExtraSkillTeachers.lua:68
-Orville Corvair in New Sorpigal	
+Claes Mogren in Deyja	
 
 # Global/MMMWE_ExtraSkillTeachers.lua:69
-Svetlanta Irktusk in Bootleg Bay	
+Tanya Kirklynn in Harmondale	
 
 # Global/MMMWE_ExtraSkillTeachers.lua:70
-Jo Handlebaum in Dragonsand	
+Mireille Warlin in the Tularean Forest	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:72
-Lathius in the city of Ravenshore	
+# Global/MMMWE_ExtraSkillTeachers.lua:71
+Alashandra Reese in the Bracada Desert	
 
 # Global/MMMWE_ExtraSkillTeachers.lua:73
-Xavier Havest in Alvar	
+Miriam Boyer in the town of Free Haven	
 
 # Global/MMMWE_ExtraSkillTeachers.lua:74
-Whisper in Shadowspire	
+Selena Stipe on the Misty Islands	
 
 # Global/MMMWE_ExtraSkillTeachers.lua:75
-Torrent in Harmondale	
+Darth Cartwright in Dragonsand	
 
 # Global/MMMWE_ExtraSkillTeachers.lua:76
-Sethrik Windsong in the Tularean Forest	
+Orville Corvair in New Sorpigal	
 
 # Global/MMMWE_ExtraSkillTeachers.lua:77
-Ethan Lightsworn in the Bracada Desert	
+Svetlanta Irktusk in Bootleg Bay	
 
 # Global/MMMWE_ExtraSkillTeachers.lua:78
-Isao Magistrus in New Sorpigal	
-
-# Global/MMMWE_ExtraSkillTeachers.lua:79
-Zoltan Phelps in the town of Free Haven	
+Jo Handlebaum in Dragonsand	
 
 # Global/MMMWE_ExtraSkillTeachers.lua:80
+Lathius in the city of Ravenshore	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:81
+Xavier Havest in Alvar	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:82
+Whisper in Shadowspire	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:83
+Torrent in Harmondale	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:84
+Sethrik Windsong in the Tularean Forest	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:85
+Ethan Lightsworn in the Bracada Desert	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:86
+Isao Magistrus in New Sorpigal	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:87
+Zoltan Phelps in the town of Free Haven	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:88
 Leon Lazaru in Castle Ironfist	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:100
+# Global/MMMWE_ExtraSkillTeachers.lua:90
+Elsie Apple in the city of Ravenshore	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:91
+Dekian Farswell in Alvar	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:92
+Fenella Ferne in Regna	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:93
+Peni Pretty in Steadwick, Erathia	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:94
+Kelly Garnet in Tatalia	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:95
+Karzon Skyefyre in the Tularean Forest	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:96
+Walter Hargreaves in Castle Ironfist	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:97
+Sylvester Moor in the town of Free Haven	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:98
+Jacques Kohl in the Frozen Highlands	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:99
+Lyle Roma in the town of Free Haven	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:119
 You must first learn %s, %s. %s	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:104
+# Global/MMMWE_ExtraSkillTeachers.lua:123
 You already know all I can teach you of %s, %s.	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:108
+# Global/MMMWE_ExtraSkillTeachers.lua:127
 You must be %s in %s before I can teach you more, %s.	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:109
+# Global/MMMWE_ExtraSkillTeachers.lua:128
 an Expert	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:109
+# Global/MMMWE_ExtraSkillTeachers.lua:128
 a Master	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:114
+# Global/MMMWE_ExtraSkillTeachers.lua:133
 %s is not for one of your calling, %s.	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:116
+# Global/MMMWE_ExtraSkillTeachers.lua:135
 Your calling takes %s no further than %s, %s.	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:121
+# Global/MMMWE_ExtraSkillTeachers.lua:140
 You need %s at %d to become %s %s, %s.	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:122, Global/MMMWE_ExtraSkillTeachers.lua:133
+# Global/MMMWE_ExtraSkillTeachers.lua:141, Global/MMMWE_ExtraSkillTeachers.lua:152
 a Grand Master of	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:122, Global/MMMWE_ExtraSkillTeachers.lua:133
+# Global/MMMWE_ExtraSkillTeachers.lua:141, Global/MMMWE_ExtraSkillTeachers.lua:152
 a Master of	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:122, Global/MMMWE_ExtraSkillTeachers.lua:133
+# Global/MMMWE_ExtraSkillTeachers.lua:141, Global/MMMWE_ExtraSkillTeachers.lua:152
 an Expert in	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:127
+# Global/MMMWE_ExtraSkillTeachers.lua:146
 %s %s costs %d gold, %s.	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:132
+# Global/MMMWE_ExtraSkillTeachers.lua:151
 %s is now %s %s.	
 
-# Global/MMMWE_ExtraSkillTeachers.lua:145
+# Global/MMMWE_ExtraSkillTeachers.lua:164
 %s %s is taught by %s.	
 
-# Global/MMMWE_HPSPDisplay.lua:129
-Mild Poison	
-
 # Global/MMMWE_HPSPDisplay.lua:130
-Mild Disease	
+Curse	
 
 # Global/MMMWE_HPSPDisplay.lua:131
-Poison	
+Weakness	
 
 # Global/MMMWE_HPSPDisplay.lua:132
-Disease	
+Sleep	
 
 # Global/MMMWE_HPSPDisplay.lua:133
-Deadly Poison	
+Fear	
 
 # Global/MMMWE_HPSPDisplay.lua:134
-Wasting Disease	
+Inebriation	
+
+# Global/MMMWE_HPSPDisplay.lua:135
+Insanity	
+
+# Global/MMMWE_HPSPDisplay.lua:136
+Mild Poison	
 
 # Global/MMMWE_HPSPDisplay.lua:137
+Mild Disease	
+
+# Global/MMMWE_HPSPDisplay.lua:138
+Poison	
+
+# Global/MMMWE_HPSPDisplay.lua:139
+Disease	
+
+# Global/MMMWE_HPSPDisplay.lua:140
+Deadly Poison	
+
+# Global/MMMWE_HPSPDisplay.lua:141
+Wasting Disease	
+
+# Global/MMMWE_HPSPDisplay.lua:142
+Paralysis	
+
+# Global/MMMWE_HPSPDisplay.lua:143
+Unconscious	
+
+# Global/MMMWE_HPSPDisplay.lua:144
 Decay	
 
 # Global/MMMWE_HPSPDisplay.lua:145
+Petrified	
+
+# Global/MMMWE_HPSPDisplay.lua:147
+Zombie	
+
+# Global/MMMWE_HPSPDisplay.lua:162
 Morbid Transform	
 
-# Global/MMMWE_HPSPDisplay.lua:149
+# Global/MMMWE_HPSPDisplay.lua:166
 Might Drain	
 
-# Global/MMMWE_HPSPDisplay.lua:150
+# Global/MMMWE_HPSPDisplay.lua:167
 Int. Drain	
 
-# Global/MMMWE_HPSPDisplay.lua:151
+# Global/MMMWE_HPSPDisplay.lua:168
 Pers. Drain	
 
-# Global/MMMWE_HPSPDisplay.lua:152
+# Global/MMMWE_HPSPDisplay.lua:169
 End. Drain	
 
-# Global/MMMWE_HPSPDisplay.lua:153
+# Global/MMMWE_HPSPDisplay.lua:170
 Acc. Drain	
 
-# Global/MMMWE_HPSPDisplay.lua:154
+# Global/MMMWE_HPSPDisplay.lua:171
 Speed Drain	
 
-# Global/MMMWE_HPSPDisplay.lua:155
+# Global/MMMWE_HPSPDisplay.lua:172
 Luck Drain	
 
-# Global/MMMWE_HPSPDisplay.lua:156
+# Global/MMMWE_HPSPDisplay.lua:173
 Armor Corrosion	
 
-# Global/MMMWE_HPSPDisplay.lua:157
+# Global/MMMWE_HPSPDisplay.lua:174
 Fire Res Drain	
 
-# Global/MMMWE_HPSPDisplay.lua:158
+# Global/MMMWE_HPSPDisplay.lua:175
 Air Res Drain	
 
-# Global/MMMWE_HPSPDisplay.lua:159
+# Global/MMMWE_HPSPDisplay.lua:176
 Water Res Drain	
 
-# Global/MMMWE_HPSPDisplay.lua:160
+# Global/MMMWE_HPSPDisplay.lua:177
 Earth Res Drain	
 
-# Global/MMMWE_HPSPDisplay.lua:161
+# Global/MMMWE_HPSPDisplay.lua:178
 Light Res Drain	
 
-# Global/MMMWE_HPSPDisplay.lua:166
+# Global/MMMWE_HPSPDisplay.lua:179
+Lycanthropy	
+
+# Global/MMMWE_HPSPDisplay.lua:180
+Ill Luck	
+
+# Global/MMMWE_HPSPDisplay.lua:185
 Spirit Res	
 
-# Global/MMMWE_HPSPDisplay.lua:167
+# Global/MMMWE_HPSPDisplay.lua:186
 Light Res	
 
-# Global/MMMWE_HPSPDisplay.lua:168
+# Global/MMMWE_HPSPDisplay.lua:187
 Dark Res	
 
-# Global/MMMWE_HPSPDisplay.lua:169
+# Global/MMMWE_HPSPDisplay.lua:188
 Magic Ward	
 
-# Global/MMMWE_HPSPDisplay.lua:170
+# Global/MMMWE_HPSPDisplay.lua:189
 Restore HP	
 
-# Global/MMMWE_HPSPDisplay.lua:171
+# Global/MMMWE_HPSPDisplay.lua:190
 Restore SP	
 
-# Global/MMMWE_HPSPDisplay.lua:248, Global/MMMWE_HPSPDisplay.lua:626
+# Global/MMMWE_HPSPDisplay.lua:267, Global/MMMWE_HPSPDisplay.lua:699
 Party Buff 	
 
-# Global/MMMWE_HPSPDisplay.lua:259, Global/MMMWE_HPSPDisplay.lua:690
+# Global/MMMWE_HPSPDisplay.lua:278, Global/MMMWE_HPSPDisplay.lua:763
 Party Debuff 	
 
-# Global/MMMWE_HPSPDisplay.lua:1242
+# Global/MMMWE_HPSPDisplay.lua:1445
 Cell %d%% / %d%%	
 
-# Global/MMMWE_HPSPDisplay.lua:1243
+# Global/MMMWE_HPSPDisplay.lua:1446
 Cell %d%%	
 
-# Global/MMMWE_HPSPDisplay.lua:1252
+# Global/MMMWE_HPSPDisplay.lua:1455
 Shield %d%%	
 
-# Global/MMMWE_HPSPDisplay.lua:1482
+# Global/MMMWE_HPSPDisplay.lua:1463
+Wand %d/%d	
+
+# Global/MMMWE_HPSPDisplay.lua:1592
+Speed %d%%	
+
+# Global/MMMWE_HPSPDisplay.lua:1593
+(slowed)	
+
+# Global/MMMWE_HPSPDisplay.lua:1716
 HP/SP overlay 	
 
 # Global/MMMWE_HardcoreMode.lua:108
@@ -3431,278 +4243,188 @@ And it can be walked in one skill only.
 # Global/MMMWE_LegendaryTeachers.lua:48
 The %s path in %s costs %d gold. Come back when you have it.	
 
-# Global/MMMWE_LegendaryTeachers.lua:55
-%s is now %s in %s.%s	
-The full moon rises over Blackshire... and the howling begins.	
-%s is free of the werewolf's curse	
-%s has been bitten by a werewolf... the wound burns strangely.	
-%s can only snarl: no spells under the full moon	
-%s howls at the full moon!	
-The beast in %s sleeps until the next full moon	
-Lycanthropy	
-Wand %d/%d	
+# Global/MMMWE_RepHerald.lua:55
+Town Herald	
 
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Curse	
+# Global/MMMWE_RepHerald.lua:119
+Herald's House	
 
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Weakness	
+# Global/MMMWE_RepHerald.lua:163
+"Hear ye! What this town says of you, it says to me first."	
 
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Sleep	
+# Global/MMMWE_RepHerald.lua:166
+The town still talks of your crimes here (%d).	
 
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Fear	
+# Global/MMMWE_RepHerald.lua:169
+Standing on this continent: %d. Alignment: %s (%d).	
 
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Inebriation	
+# Global/MMMWE_RepHerald.lua:185
+Make amends (%d gold)	
 
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Insanity	
+# Global/MMMWE_RepHerald.lua:189
+"Amends cost %d gold, friend, and you don't have it."	
 
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Paralysis	
+# Global/MMMWE_RepHerald.lua:197
+[%s pays the injured, says the right words in the right ears.] "Consider it forgotten. This town, at least, will."	
 
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Unconscious	
+# Global/MMMWE_RepHerald.lua:197
+Your diplomat	
 
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Petrified	
+# Global/MMMWE_RepHerald.lua:211
+A public apology (%d gold)	
 
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Zombie	
+# Global/MMMWE_RepHerald.lua:216
+"Proclamations cost %d gold to cry in every square, and you don't have it."	
 
-# General/MMMWE_Conditions.lua (soul fatigue)
-%s's soul grows weary: after another death the body decays %dx faster	
+# Global/MMMWE_RepHerald.lua:223
+[The herald cries %s's apology and the party's gifts in every town of the land.] "They'll be talking of your good grace for a month, mark me."	
 
-# General/MMMWE_Conditions.lua (soul fatigue)
-%s's soul is eased: the weariness of one death is lifted	
+# Global/MMMWE_RepHerald.lua:223
+your diplomat	
 
-# General/MMMWE_SeasonalTrees.lua (apple trees)
-You pick an apple.	
+# Global/MMMWE_SmithApprentice.lua:38
+Blacksmith's Apprentice	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_SmithApprentice.lua:39
+%s the Apprentice	
+
+# Global/MMMWE_SmithApprentice.lua:100
+"Master's busy at the anvil, but I can tell you how the work goes. Ask away, and mind the sparks."	
+
+# Global/MMMWE_SmithApprentice.lua:116
+Reinforcing a weapon	
+
+# Global/MMMWE_SmithApprentice.lua:118
+"Hold the weapon you want worked and ask the master: Reinforce, at the bottom of his list. Every level makes the blade's own blow a tenth stronger and adds to your aim: +1 a level, +2 on the famous weapons. Common weapons go to +%d, artifacts, relics and the like to +%d.\n\nEach level wants ore and gold. Iron for +1 and +2, Siertal for +3 and +4, Phylt for +5 and +6, Kergar for +7 and +8, two Erudine for +9 and a single Stalt for +10. The even levels take two pieces. The gold is a tenth of the weapon's price for every level it reaches.\n\nMy master works up to +%d. Past that, and on the famous weapons, only a master smith will do. Hold Shift when you ask, and he works on your bow instead.\n\nIf you know the Repair craft yourself, use the ore on the one holding the weapon and do the work in the field, no gold, common weapons only. Hold Ctrl, and the ore is smelted instead."	
+
+# Global/MMMWE_SmithApprentice.lua:122
+Ore	
+
+# Global/MMMWE_SmithApprentice.lua:122
+"Six grades of ore there are: Iron, Siertal, Phylt, Kergar, Erudine and Stalt, each rarer than the one before. We keep some in stock, the common grades most of all; a shop selling better weapons gets better ore. The rest you dig out of the rocks and the mines, or find on those who did.\n\nTwo pieces of one grade can be smelted into one of the next, if your hands know Repair well enough: Siertal wants a Novice at 3, Stalt a Grand Master at 15. Use the ore on someone with Ctrl held down."	
+
+# Global/MMMWE_SmithApprentice.lua:124
+Requirements and scaling	
+
+# Global/MMMWE_SmithApprentice.lua:124
+"A weapon asks something of the one who swings it: strength or a sure eye, and practice with it. The finer the weapon, the more it asks. Only what is truly yours counts there: no spell, potion or ring makes you worthy of a blade. A staff is happy with strength, a sharp mind or a strong spirit, whichever you have most of.\n\nFall short and the weapon fights you: half its bite, none of its aim, fewer parries, slower swings, fewer telling blows, and a famous weapon keeps its gifts to itself.\n\nMeet it, and the weapon grows with you. Heavy blades and hammers draw on Might, light blades, spears and bows on Accuracy, staves on the mind or the spirit as well. Look at a weapon's card to see what it asks and what it draws on. Reinforcing it sharpens that too, at +4 and again at +8. Crossbows take nothing from you: they hit as hard as they are built to."	
+
+# Global/MMMWE_SmithApprentice.lua:126
+Master smiths	
+
+# Global/MMMWE_SmithApprentice.lua:126
+"Master smiths work past +6 and on the famous weapons. In Enroth there's the one in Paradise Valley. In Antagarich, Celeste has one and so does the Pit, if you're welcome there. Here in Jadame, the Island of Regna has one, and the smiths of Garrote Gorge and Balthazar's Lair will take your work once they count you as allies."	
+
+# Global/MMMWE_SmithApprentice.lua:128
+About infusion	
+
+# Global/MMMWE_SmithApprentice.lua:128
+"That's my part of the trade: setting a gem into a common weapon so it suits the one who swings it. The reinforcing stays as it was.\n\nA warm gem makes it Heavy: it draws far more on Might and nothing on the eye. A blue one makes it Sharp: the other way round. A purple one, Arcane: it draws on the mind or the spirit, like a staff, for those who think more than they lift. A green one, Raw: hits harder at once, grows little with you, and asks a third less. A diamond, Refined: a bit more of both Might and Accuracy, but a lighter blow.\n\nThe gem must be worth at least half the weapon's price, and I ask a quarter of it in gold. A new gem replaces the old infusion; taking one out costs the same gold. Famous weapons I won't touch, and a crossbow takes only Raw. If your hands know Repair as a Master, set the gem yourself: use it on the one holding the weapon."	
+
+# Global/MMMWE_SmithApprentice.lua:139
+Infusing a weapon	
+
+# Global/MMMWE_SmithApprentice.lua:154
+Take out %s (%d gold)	
+
+# Global/MMMWE_SmithApprentice.lua:157
+%s: %s, %d gold	
+
+# Global/MMMWE_SmithApprentice.lua:158
+%s (can't)	
+
+# Global/MMMWE_WarlockPeace.lua:76
 You brought Haldar home from the Maze to his brother.	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:79
 One of you wears the robes of a Warlock.	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:82
 You slew Morcarack, who burned our ship to the waterline.	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:85
+And your speaker knows how to talk to the masters.	
+
+# Global/MMMWE_WarlockPeace.lua:101
 Sealed Offer of the Pit	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:101
 A letter under Maximus's seal, offering the Warlocks of Thunderfist Mountain a deal for their soul jars.	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:126
 Archibald would rather we didn't start a war with Nighon over a few jars, and for once I agree with him: dead warlocks make no jars. Take this letter to Thunderfist Mountain. It carries my seal and my terms. The warlocks watch their caves; show it at the entrances near their town and someone will come out to talk.\n\nThey won't deal with just anyone, mind. If they turn you away, you know what to do.	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:129
 You lost my letter? Here's another. Try to keep this one until it reaches the warlocks.	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:131
 You still have my letter. Thunderfist Mountain, the caves near the warlocks' town. Go.	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:133
 The warlocks have named their price? Then pay it, one way or another. I want those jars, not a report on the haggling.	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:136
 Peace with the Warlocks	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:160
 [The envoy hands you a heavy case] The jars, as agreed. Tell Maximus the price will not be this low again. And tell him the warlocks keep their word as long as others keep theirs. You may walk in Thunderfist Mountain in peace.	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-A figure in dark robes steps out of the cave mouth, eyes glowing red under the hood. \"You carry the seal of the Pit. Speak your business, and be quick.\"	
+# Global/MMMWE_WarlockPeace.lua:169
+A figure in dark robes steps out of the cave mouth, eyes glowing red under the hood. "You carry the seal of the Pit. Speak your business, and be quick."	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-\"Back again. Have you brought the price?\"	
+# Global/MMMWE_WarlockPeace.lua:171
+"Back again. Have you brought the price?"	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-\"The Eyes no longer stir in the deep halls. We felt it. The masters are pleased.\"	
+# Global/MMMWE_WarlockPeace.lua:173
+"The Eyes no longer stir in the deep halls. We felt it. The masters are pleased."	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-\"The masters have nothing more to say to you.\"	
+# Global/MMMWE_WarlockPeace.lua:175
+"You again. The masters gave their answer." The envoy turns to go, but waits a moment, as if curious what you might say.	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:177
+"The masters have nothing more to say to you."	
+
+# Global/MMMWE_WarlockPeace.lua:192
 [The envoy reads the letter and tears it in two] The Pit sends strangers to beg for our jars, and offers nothing but gold. The masters don't know you, and you have done nothing for them. There will be no deal. Go home, or come and take the jars, if you dare.	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:196
 [The envoy breaks the seal and reads in silence] Maximus. Last year he called us thieves, and now he wants our jars again. Still, the masters know your names. %s\n\nFor that alone they are willing to deal. A case of soul jars for %d gold. Or for a favour: the Eyes have crept into the deep halls of Thunderfist and spoil our work there. Clear them out, and the jars are yours. While you do it, no warlock will raise a hand against you.	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:199
 The sealed offer	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:211
+[Your diplomat speaks at length: of the Pit's need, of the warlocks' pride, of what a fight in Thunderfist would cost both sides. The envoy listens, and at last nods] You speak better than Maximus writes. Very well, the masters will hear the offer again. A case of soul jars for %d gold. Or for a favour: the Eyes have crept into the deep halls of Thunderfist and spoil our work there. Clear them out, and the jars are yours. While you do it, no warlock will raise a hand against you.	
+
+# Global/MMMWE_WarlockPeace.lua:213
+Speak for peace	
+
+# Global/MMMWE_WarlockPeace.lua:222
 Pay %d gold	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-\"That is not %d gold. Come back when you have it.\"	
+# Global/MMMWE_WarlockPeace.lua:225
+"That is not %d gold. Come back when you have it."	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:229
 [The envoy counts the gold slowly, coin by coin] It is all here.	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-\"Good. The Eyes nest in the deep halls under the mountain. Kill every one you find in Thunderfist and come back to me. Until then the masters' word protects you, as long as you don't raise a hand against us.\"	
+# Global/MMMWE_WarlockPeace.lua:242
+"Good. The Eyes nest in the deep halls under the mountain. Kill every one you find in Thunderfist and come back to me. Until then the masters' word protects you, as long as you don't raise a hand against us."	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-\"Not one Eye left. The masters did not think you could do it.\"	
+# Global/MMMWE_WarlockPeace.lua:244
+"Not one Eye left. The masters did not think you could do it."	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-\"The Eyes still float in the deep halls. Kill them all, then come back.\"	
+# Global/MMMWE_WarlockPeace.lua:246
+"The Eyes still float in the deep halls. Kill them all, then come back."	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:249
 A favour	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:260
 Warlock Envoy	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:298
 The deep halls are clear of the Eyes. Return to the warlock envoy.	
 
-# Global/MMMWE_WarlockPeace.lua (peace talks)
+# Global/MMMWE_WarlockPeace.lua:321
 You attacked the warlocks: the peace with Thunderfist Mountain is broken!	
-
-# General/MMMWE_HerbShrubs.lua (herb shrubs)
-Widowsweep bush	
-
-# General/MMMWE_HerbShrubs.lua (herb shrubs)
-Phirna plant	
-
-# General/MMMWE_HerbShrubs.lua (herb shrubs)
-Poppysnaps	
-
-# General/MMMWE_HerbShrubs.lua (herb shrubs)
-The shrub is bare: nothing grows in winter.	
-
-# General/MMMWE_HerbShrubs.lua (herb shrubs)
-This shrub has been picked already.	
-
-# General/MMMWE_HerbShrubs.lua (herb shrubs)
-You pick %s (%d).	
-
-# General/MMMWE_HerbShrubs.lua (herb shrubs)
-You pick %s.	
-
-# Global/MMMWE_BankLoans.lua (bank)
-[The clerk counts out %d gold] Sign here. You owe the bank %d gold, due by %s. Repay at any of our banks. A word of advice: the bank always collects.	
-
-# Global/MMMWE_BankLoans.lua (bank)
-You owe %d gold, and you have only %d with you and %d in your account.	
-
-# Global/MMMWE_BankLoans.lua (bank)
-The loan is repaid in full: %d gold. It is a pleasure to do business with you.	
-
-# Global/MMMWE_BankLoans.lua (bank)
-%d gold paid. You still owe %d gold.	
-
-# Global/MMMWE_BankLoans.lua (bank)
-You already have %d deposits with us. Wait until one of them ends.	
-
-# Global/MMMWE_BankLoans.lua (bank)
-%d gold deposited for %d month(s). On %s, %d gold will go into your account.	
-
-# Global/MMMWE_BankLoans.lua (bank)
-%d deposit(s) closed before their term: %d gold back, without interest.	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Our terms for you here: loans up to %d gold for %d months at %s%% a year; term deposits at %s%% (1 month), %s%% (3), %s%% (6), %s%% (12) a year.	
-
-# Global/MMMWE_BankLoans.lua (bank)
-With your reputation hereabouts, the bank lends you nothing.	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Your loan is OVERDUE: %d gold, and it grows every week.	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Your loan: %d gold, due by %s.	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Deposit: %d gold for %d month(s), %d gold on %s.	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Loans and term deposits, at your service. Every bank of ours keeps the same books.	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Loans	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Term deposits	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Our terms and your accounts	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Borrow %d gold	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Ask for a loan	
-
-# Global/MMMWE_BankLoans.lua (bank)
-I am sorry. With your reputation hereabouts, the bank cannot lend you anything.	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Repay everything (%d gold)	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Pay what I carry (%d gold)	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Back	
-
-# Global/MMMWE_BankLoans.lua (bank)
-%d month(s) at %s%% a year	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Close my deposits early	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Deposit %d gold	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Deposit all my gold (%d)	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Bank Clerk	
-
-# Global/MMMWE_BankLoans.lua (bank)
-A term deposit has ended: %d gold went into your bank account.	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Your loan fell due: the bank took %d gold from your savings.	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Your loan is overdue! The bank took %d gold from your savings; %d gold is still owed.	
-
-# Global/MMMWE_BankLoans.lua (bank)
-Debt collectors from the bank are after you: you owe %d gold!	
-
-# Global/MMMWE_HPSPDisplay.lua (debuff: a backfired Dark spell)
-Ill Luck	
-
-# General/MMMWE_ItemDurability.lua (breaks)
-%s's %s has broken! It will survive %d more break(s).	
-
-# General/MMMWE_ItemDurability.lua (breaks)
-%s's %s has broken! The next break will destroy it.	
-
-# General/MMMWE_ItemDurability.lua (breaks)
-%s's %s breaks beyond repair and is lost!	
-
-# General/MMMWE_Main.lua (durability tooltip)
-%s, breaks %d/%d	
-
-# Global/MMMWE_HPSPDisplay.lua (party speed)
-Speed %d%%	
-
-# Global/MMMWE_HPSPDisplay.lua (party speed)
-(slowed)	
-
-# General/MMMWE_MonsterAbilities.lua (ability)
-Slow	
-
-# General/MMMWE_MonsterAbilities.lua (ability)
-%s slows the party down!	
-

@@ -2261,6 +2261,16 @@ Item #	Pic File	1	2	3	4	5	6
 2257	nwyrm	0	0	0	0	0	1	Nightwyrm Staff
 2258	archhat	0	0	0	0	0	1	Hat of the Archmagus
 2259	7item234	0	0	0	0	0	0	Leathers of the Road Warrior
+2260	dfsword	0	0	0	0	0	0	Red Dragon Flame Tongue
+2261	dfshield	0	0	0	0	0	0	Dragon Scale Shield
+2262	7item245	0	0	0	0	0	0	Dragon Scale Armor
+2263	dfeyeq	0	0	0	0	0	0	Quiet Eye of the Dragon
+2264	dfcrown	0	0	0	0	0	0	Crown of Dragontooth
+2265	dfneck	0	0	0	0	0	0	Necklace of Dragonteeth
+2266	item260	0	0	0	0	0	0	Dragon Wing Tabard
+2267	dfboots	0	0	0	0	0	0	Dragonbone Greaves
+2268	dfeyes	0	0	0	0	0	0	Still Eye of the Dragon
+2269	dfglove	0	0	0	0	0	0	Dragon Ruby Gauntlet
 								
 								
 								

@@ -91,6 +91,9 @@ local NativeQuestControlledItems = {
 	-- the Ancients' gear (MMMWE_AncientArtifacts.lua), not in the loot yet
 	[2214] = true, [2215] = true, [2216] = true, [2217] = true, [2218] = true, [2219] = true,
 	[2221] = true, [2222] = true, [2223] = true, [2224] = true,
+	-- the Power of the Dragon Father's ten parts (MMMWE_DragonFather.lua), each placed once
+	[2260] = true, [2261] = true, [2262] = true, [2263] = true, [2264] = true,
+	[2265] = true, [2266] = true, [2267] = true, [2268] = true, [2269] = true,
 }
 
 -- quest items: available until the quest is done (award numbers of the Waffel Edition's
@@ -1012,6 +1015,11 @@ StoreEffects = function(player_index, postpone_gc)
 			if not Item.Broken then
 
 				Mod = ArtifactBonuses[Item.Number]
+				-- (02.12.26) the parts of a fused set give way to the set's own bonuses
+				-- (MMMWE_DragonFather.lua)
+				if Mod and MF.ItemBonusSuppressed and MF.ItemBonusSuppressed(player_index, Item.Number) then
+					Mod = nil
+				end
 				if Mod then
 					-- Stats
 					-- (01.12.26) a weapon whose requirements its wielder misses gives none of its
@@ -1643,6 +1651,24 @@ GetBonusList(2258).Stats = {	[const.Stats.Intellect] = 20, [const.Stats.Personal
 								[const.Stats.MindResistance] = 20}
 -- Leathers of the Road Warrior (artifact of 17.11.26; the damage cut and the Tomb of VARN: MMMWE_RoadWarrior.lua)
 GetBonusList(2259).Stats = {	[const.Stats.ArmorClass] = 15, [const.Stats.Endurance] = 20, [const.Stats.Speed] = 15}
+-- Power of the Dragon Father (02.12.26): the parts' own bonuses; the set bonuses, the crown's spell
+-- points and the fused set are in MMMWE_DragonFather.lua (fused, these give way to the set's)
+do
+	local S = const.Stats
+	GetBonusList(2260).Stats = {[S.Might] = 10, [S.Endurance] = 10}                   -- Red Dragon Flame Tongue
+	GetBonusList(2261).Stats = {[S.Might] = 15, [S.Endurance] = 15, [S.FireResistance] = 30}  -- Dragon Scale Shield
+	GetBonusList(2262).Stats = {[S.Might] = 20, [S.Endurance] = 20, [S.FireResistance] = 15,  -- Dragon Scale Armor (relic)
+		[S.AirResistance] = 15, [S.WaterResistance] = 15, [S.EarthResistance] = 15, [S.Speed] = -15}
+	GetBonusList(2263).Stats = {[S.Might] = 5, [S.Endurance] = 5, [S.Accuracy] = 5}    -- Quiet Eye of the Dragon
+	GetBonusList(2264).Stats = {[S.Intellect] = 20, [S.Personality] = 20, [S.Luck] = -15}  -- Crown of Dragontooth (relic)
+	GetBonusList(2265).Stats = {[S.Intellect] = 15, [S.Personality] = 15, [S.MindResistance] = 20}  -- Necklace of Dragonteeth
+	GetBonusList(2266).Stats = {[S.Intellect] = 10, [S.Personality] = 10, [S.AirResistance] = 20}   -- Dragon Wing Tabard
+	GetBonusList(2266).PartyBuffs = {ReqMastery = 0, Buff = {[const.PartyBuff.FeatherFall] = JoinSkill(10, 4)}}
+	GetBonusList(2267).Stats = {[S.Intellect] = 5, [S.Personality] = 5, [S.Speed] = 10}  -- Dragonbone Greaves
+	GetBonusList(2268).Stats = {[S.Luck] = 10}                                         -- Still Eye of the Dragon
+	GetBonusList(2268).EffectImmunities = {[const.MonsterBonus.Afraid] = true}
+	GetBonusList(2269).Stats = {[S.Might] = 5, [S.Endurance] = 5, [S.FireResistance] = 10}  -- Dragon Ruby Gauntlet
+end
 -- Warhammers and the Warscythe of 07.11.26 (their on-hit effects are at the end)
 -- Rimefall
 GetBonusList(2225).Stats = {	[const.Stats.Endurance] = 25, [const.Stats.WaterResistance] = 30}
@@ -1976,6 +2002,8 @@ ItemSpcBonuses[545] = {16}
 
 -- Elsenrail
 ItemSpcBonuses[500] = {87}
+-- Red Dragon Flame Tongue: of Infernos, 3-18 Fire (MMMWE_DragonFather.lua)
+ItemSpcBonuses[2260] = {12}
 -- Glomenthal
 ItemSpcBonuses[501] = {88}
 -- Judicious Measure

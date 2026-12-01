@@ -112,10 +112,10 @@ The stake of %d gold is returned	Ставка в %d золота возвращена
 # General/MMMWE_ArcomageBets.lua:168
 You lose the bet of %d gold	Ставка в %d золота проиграна
 
-# General/MMMWE_ArmorEffects.lua:109
+# General/MMMWE_ArmorEffects.lua:129
 %s's chain mail turns the blow aside	Кольчуга (%s) отводит удар
 
-# General/MMMWE_ArmorEffects.lua:136
+# General/MMMWE_ArmorEffects.lua:259
 dodge %+.1f%%, recovery %+d, shrug off %.1f%%, plate HR x%.1f	уклонение %+.1f%%, восстановление %+d, стойкость %.1f%%, стойкость лат x%.1f
 
 # General/MMMWE_ArtifactRestrictions.lua:44, General/MMMWE_Resources.lua:458
@@ -301,217 +301,223 @@ Female	Женщина
 # General/MMMWE_ArtifactRestrictions.lua:309
  The undead suffer no loss of resistance.	 Нежить не теряет сопротивлений.
 
-# General/MMMWE_Blasters.lua:76
+# General/MMMWE_Blasters.lua:77
 Emitter	Излучатель
 
-# General/MMMWE_Blasters.lua:76
+# General/MMMWE_Blasters.lua:77
 Capacitor	Конденсатор
 
-# General/MMMWE_Blasters.lua:76
+# General/MMMWE_Blasters.lua:77
 Disruptor	Разрядник
 
-# General/MMMWE_Blasters.lua:76, General/MMMWE_Blasters.lua:1103
+# General/MMMWE_Blasters.lua:77, General/MMMWE_Blasters.lua:1130
 Power cell	Энергоячейка
 
-# General/MMMWE_Blasters.lua:79
+# General/MMMWE_Blasters.lua:80
 Nova	Нова
 
-# General/MMMWE_Blasters.lua:79
+# General/MMMWE_Blasters.lua:80
 Recharge rate	Скорость подзарядки
 
-# General/MMMWE_Blasters.lua:79
+# General/MMMWE_Blasters.lua:80
 Recharge delay	Задержка подзарядки
 
-# General/MMMWE_Blasters.lua:79
+# General/MMMWE_Blasters.lua:80
 Capacity	Ёмкость
 
-# General/MMMWE_Blasters.lua:253
+# General/MMMWE_Blasters.lua:255
 energy shield	энергощит
 
-# General/MMMWE_Blasters.lua:354
+# General/MMMWE_Blasters.lua:356
 %s %s  %s %s\n%s %s  %s %s\nUpgrades: %d/%d   Work: %d%%%%\nCharge: %d%%%%	%s %s  %s %s\n%s %s  %s %s\nУлучшения: %d/%d   Работа: %d%%%%\nЗаряд: %d%%%%
 
-# General/MMMWE_Blasters.lua:358
+# General/MMMWE_Blasters.lua:360
 \nDisruptor: double damage against constructs	\nДизраптор: двойной урон по конструктам
 
-# General/MMMWE_Blasters.lua:381
+# General/MMMWE_Blasters.lua:383
 %s %s  %s %s\n%s %s  %s %s\nUpgrades: %d/%d   Work: %d%%%%\nCharge: %d%%%%%s	%s %s  %s %s\n%s %s  %s %s\nУлучшения: %d/%d   Работа: %d%%%%\nЗаряд: %d%%%%%s
 
-# General/MMMWE_Blasters.lua:388
+# General/MMMWE_Blasters.lua:390
 Board: empty	Плата: пусто
 
-# General/MMMWE_Blasters.lua:390
+# General/MMMWE_Blasters.lua:392
 Board: %s %d, %s %d, %s %d, %s %d   Work: %d%%%%	Плата: %s %d, %s %d, %s %d, %s %d   Работа: %d%%%%
 
-# General/MMMWE_Blasters.lua:434
+# General/MMMWE_Blasters.lua:436
 Stalt can't be refined any further.	Стальт нельзя очистить ещё сильнее.
 
-# General/MMMWE_Blasters.lua:438
+# General/MMMWE_Blasters.lua:440
 Smelting %s needs Repair %d (%s), %s has %d (%s).	Плавка (%s) требует Ремонта %d (%s), у %s — %d (%s).
 
-# General/MMMWE_Blasters.lua:439, General/MMMWE_Blasters.lua:440, General/MMMWE_Blasters.lua:476, General/MMMWE_Blasters.lua:519, General/MMMWE_Blasters.lua:552, General/MMMWE_Blasters.lua:609, General/MMMWE_CustomClassEditor.lua:570, General/MMMWE_CustomClasses.lua:145, General/MMMWE_CustomClasses.lua:575, General/MMMWE_SpellBookInfo.lua:19, Global/MMMWE_ExtraSkillTeachers.lua:45
+# General/MMMWE_Blasters.lua:441, General/MMMWE_Blasters.lua:442, General/MMMWE_Blasters.lua:460, General/MMMWE_Blasters.lua:496, General/MMMWE_Blasters.lua:546, General/MMMWE_Blasters.lua:579, General/MMMWE_Blasters.lua:636, General/MMMWE_CustomClassEditor.lua:570, General/MMMWE_CustomClasses.lua:145, General/MMMWE_CustomClasses.lua:575, General/MMMWE_SpellBookInfo.lua:19, Global/MMMWE_ExtraSkillTeachers.lua:53
 Novice	Новичок
 
-# General/MMMWE_Blasters.lua:439, General/MMMWE_Blasters.lua:440, General/MMMWE_Blasters.lua:476, General/MMMWE_Blasters.lua:519, General/MMMWE_Blasters.lua:552, General/MMMWE_Blasters.lua:609, General/MMMWE_CustomClassEditor.lua:570, General/MMMWE_CustomClasses.lua:145, General/MMMWE_CustomClasses.lua:575, General/MMMWE_SpellBookInfo.lua:19, Global/MMMWE_ExtraSkillTeachers.lua:45, Global/MMMWE_ExtraSkillTeachers.lua:46
+# General/MMMWE_Blasters.lua:441, General/MMMWE_Blasters.lua:442, General/MMMWE_Blasters.lua:460, General/MMMWE_Blasters.lua:496, General/MMMWE_Blasters.lua:546, General/MMMWE_Blasters.lua:579, General/MMMWE_Blasters.lua:636, General/MMMWE_CustomClassEditor.lua:570, General/MMMWE_CustomClasses.lua:145, General/MMMWE_CustomClasses.lua:575, General/MMMWE_SpellBookInfo.lua:19, Global/MMMWE_ExtraSkillTeachers.lua:53, Global/MMMWE_ExtraSkillTeachers.lua:54
 Expert	Эксперт
 
-# General/MMMWE_Blasters.lua:439, General/MMMWE_Blasters.lua:440, General/MMMWE_Blasters.lua:476, General/MMMWE_Blasters.lua:519, General/MMMWE_Blasters.lua:552, General/MMMWE_Blasters.lua:609, General/MMMWE_CustomClassEditor.lua:570, General/MMMWE_CustomClasses.lua:145, General/MMMWE_CustomClasses.lua:575, General/MMMWE_SpellBookInfo.lua:19, Global/MMMWE_ExtraSkillTeachers.lua:45, Global/MMMWE_ExtraSkillTeachers.lua:46
+# General/MMMWE_Blasters.lua:441, General/MMMWE_Blasters.lua:442, General/MMMWE_Blasters.lua:460, General/MMMWE_Blasters.lua:496, General/MMMWE_Blasters.lua:546, General/MMMWE_Blasters.lua:579, General/MMMWE_Blasters.lua:636, General/MMMWE_CustomClassEditor.lua:570, General/MMMWE_CustomClasses.lua:145, General/MMMWE_CustomClasses.lua:575, General/MMMWE_SpellBookInfo.lua:19, Global/MMMWE_ExtraSkillTeachers.lua:53, Global/MMMWE_ExtraSkillTeachers.lua:54
 Master	Мастер
 
-# General/MMMWE_Blasters.lua:439, General/MMMWE_Blasters.lua:440, General/MMMWE_Blasters.lua:476, General/MMMWE_Blasters.lua:519, General/MMMWE_Blasters.lua:552, General/MMMWE_Blasters.lua:609, General/MMMWE_CustomClassEditor.lua:570, General/MMMWE_CustomClasses.lua:145, General/MMMWE_CustomClasses.lua:575, General/MMMWE_SpellBookInfo.lua:19, Global/MMMWE_ExtraSkillTeachers.lua:45, Global/MMMWE_ExtraSkillTeachers.lua:46
+# General/MMMWE_Blasters.lua:441, General/MMMWE_Blasters.lua:442, General/MMMWE_Blasters.lua:460, General/MMMWE_Blasters.lua:496, General/MMMWE_Blasters.lua:546, General/MMMWE_Blasters.lua:579, General/MMMWE_Blasters.lua:636, General/MMMWE_CustomClassEditor.lua:570, General/MMMWE_CustomClasses.lua:145, General/MMMWE_CustomClasses.lua:575, General/MMMWE_SpellBookInfo.lua:19, Global/MMMWE_ExtraSkillTeachers.lua:53, Global/MMMWE_ExtraSkillTeachers.lua:54
 Grand Master	Грандмастер
 
-# General/MMMWE_Blasters.lua:440, General/MMMWE_CustomClassEditor.lua:761
+# General/MMMWE_Blasters.lua:442, General/MMMWE_CustomClassEditor.lua:761
 none	нет
 
-# General/MMMWE_Blasters.lua:445
+# General/MMMWE_Blasters.lua:447
 Smelting needs a second piece of %s ore in %s's backpack.	Для плавки нужен второй кусок руды (%s) в рюкзаке: %s.
 
-# General/MMMWE_Blasters.lua:449
+# General/MMMWE_Blasters.lua:451
 %s smelts two pieces into %s ore.	%s сплавляет два куска в руду: %s.
 
-# General/MMMWE_Blasters.lua:458, General/MMMWE_Blasters.lua:496
-Its board was sealed by the Heavenly Forge: it can't be upgraded.	Её плата запечатана Небесной кузней: улучшить нельзя.
-
-# General/MMMWE_Blasters.lua:459, General/MMMWE_Blasters.lua:498
-The blaster is broken.	Бластер сломан.
-
-# General/MMMWE_Blasters.lua:464
-This blaster is fully upgraded.	Этот бластер улучшен полностью.
-
-# General/MMMWE_Blasters.lua:466
-%s's Blaster mastery allows %d upgrades on a gun.	Владение бластером (%s) позволяет %d улучшений на оружии.
-
-# General/MMMWE_Blasters.lua:468
-The work is done. Install a gem to finish the upgrade.	Работа закончена. Вставьте самоцвет, чтобы завершить улучшение.
-
-# General/MMMWE_Blasters.lua:471
-This upgrade needs %s ore or better.	Для этого улучшения нужна руда не хуже: %s.
-
-# General/MMMWE_Blasters.lua:475
+# General/MMMWE_Blasters.lua:459, General/MMMWE_Blasters.lua:495
 Working %s ore needs Repair %d (%s).	Обработка руды (%s) требует Ремонта %d (%s).
 
-# General/MMMWE_Blasters.lua:482
-Work on the %s: %d%%	Работа над: %s — %d%%
+# General/MMMWE_Blasters.lua:478, General/MMMWE_Blasters.lua:516
+Its board was sealed by the Heavenly Forge: it can't be upgraded.	Её плата запечатана Небесной кузней: улучшить нельзя.
 
-# General/MMMWE_Blasters.lua:497
-Hold a blaster in the main hand or wear an energy shield to install a gem.	Возьмите бластер в правую руку или наденьте энергощит, чтобы вставить самоцвет.
+# General/MMMWE_Blasters.lua:479, General/MMMWE_Blasters.lua:525
+The blaster is broken.	Бластер сломан.
+
+# General/MMMWE_Blasters.lua:484
+This blaster is fully upgraded.	Этот бластер улучшен полностью.
+
+# General/MMMWE_Blasters.lua:486
+%s's Blaster mastery allows %d upgrades on a gun.	Владение бластером (%s) позволяет %d улучшений на оружии.
+
+# General/MMMWE_Blasters.lua:488
+The work is done. Install a gem to finish the upgrade.	Работа закончена. Вставьте самоцвет, чтобы завершить улучшение.
+
+# General/MMMWE_Blasters.lua:491
+This upgrade needs %s ore or better.	Для этого улучшения нужна руда не хуже: %s.
 
 # General/MMMWE_Blasters.lua:502
+Work on the %s: %d%%	Работа над: %s — %d%%
+
+# General/MMMWE_Blasters.lua:523
+Hold a blaster in the main hand or wear an energy shield to install a gem.	Возьмите бластер в правую руку или наденьте энергощит, чтобы вставить самоцвет.
+
+# General/MMMWE_Blasters.lua:529
 This %s is fully upgraded.	Это устройство (%s) улучшено полностью.
 
-# General/MMMWE_Blasters.lua:504
+# General/MMMWE_Blasters.lua:531
 %s's Blaster mastery allows %d upgrades on a %s.	Владение бластером (%s) позволяет %d улучшений: %s.
 
-# General/MMMWE_Blasters.lua:508
+# General/MMMWE_Blasters.lua:535
 %s is already at tier 4.	%s уже на 4-м уровне.
 
-# General/MMMWE_Blasters.lua:510
+# General/MMMWE_Blasters.lua:537
 Work on the %s first: %d/100 (use ore).	Сначала работа над: %s — %d/100 (используйте руду).
 
-# General/MMMWE_Blasters.lua:514
+# General/MMMWE_Blasters.lua:541
 %s tier %d needs a gem worth %d or more.	%s уровня %d требует самоцвета ценой от %d.
 
-# General/MMMWE_Blasters.lua:518
+# General/MMMWE_Blasters.lua:545
 %s tier %d needs Repair at %s.	%s уровня %d требует Ремонта: %s.
 
-# General/MMMWE_Blasters.lua:528
+# General/MMMWE_Blasters.lua:555
 %s tier %d installed%s	%s уровня %d установлен%s
 
-# General/MMMWE_Blasters.lua:528
+# General/MMMWE_Blasters.lua:555
  - Fine work!	 — Отличная работа!
 
-# General/MMMWE_Blasters.lua:542
+# General/MMMWE_Blasters.lua:569
 Hold a blaster in the main hand (or wear an energy shield) to use the toolkit.	Возьмите бластер в правую руку (или наденьте энергощит), чтобы пользоваться набором инструментов.
 
-# General/MMMWE_Blasters.lua:543
+# General/MMMWE_Blasters.lua:570
 Its board was sealed by the Heavenly Forge: the toolkit can't open it.	Её плата запечатана Небесной кузней: набор инструментов её не откроет.
 
-# General/MMMWE_Blasters.lua:547
+# General/MMMWE_Blasters.lua:574
 There is no upgrade to remove.	Снимать нечего: улучшений нет.
 
-# General/MMMWE_Blasters.lua:551
+# General/MMMWE_Blasters.lua:578
 Removing %s tier %d needs Repair at %s.	Снятие (%s, уровень %d) требует Ремонта: %s.
 
-# General/MMMWE_Blasters.lua:558
+# General/MMMWE_Blasters.lua:585
 %s tier %d removed. The gem is lost.	%s уровня %d снят. Самоцвет утрачен.
 
-# General/MMMWE_Blasters.lua:562
+# General/MMMWE_Blasters.lua:589
 The toolkit moves boards between blasters only (Ctrl: remove the shield's last upgrade).	Набор инструментов переносит платы только между бластерами (Ctrl: снять последнее улучшение щита).
 
-# General/MMMWE_Blasters.lua:565
+# General/MMMWE_Blasters.lua:592
 The toolkit already holds a board.	В наборе инструментов уже есть плата.
 
-# General/MMMWE_Blasters.lua:570
+# General/MMMWE_Blasters.lua:597
 The upgrades are dismounted into the toolkit.	Улучшения сняты в набор инструментов.
 
-# General/MMMWE_Blasters.lua:579
+# General/MMMWE_Blasters.lua:606
 The upgrades are mounted onto the blaster.	Улучшения установлены на бластер.
 
-# General/MMMWE_Blasters.lua:582
+# General/MMMWE_Blasters.lua:609
 Neither the blaster nor the toolkit holds any upgrades.	Ни на бластере, ни в наборе нет улучшений.
 
-# General/MMMWE_Blasters.lua:600
+# General/MMMWE_Blasters.lua:627
 \n\nBlaster or shield upgrade: any spec up to tier %d (no key Emitter / Nova, Shift Capacitor / Recharge rate, Ctrl Disruptor / Recharge delay, Ctrl+Shift Power cell / Capacity).	\n\nУлучшение бластера или щита: любой параметр до уровня %d (без клавиши — Излучатель / Нова, Shift — Конденсатор / Скорость подзарядки, Ctrl — Разрядник / Задержка подзарядки, Ctrl+Shift — Энергоячейка / Ёмкость).
 
-# General/MMMWE_Blasters.lua:603
+# General/MMMWE_Blasters.lua:630
 \n\nUpgrade up to tier %d: %s on a blaster, %s on an energy shield.	\n\nУлучшение до уровня %d: %s на бластере, %s на энергощите.
 
-# General/MMMWE_Blasters.lua:608
+# General/MMMWE_Blasters.lua:635
 \n\nBlaster and shield upgrade work (needs Repair %d, %s).	\n\nРабота над улучшением бластера или щита (нужен Ремонт %d, %s).
 
-# General/MMMWE_Blasters.lua:610
+# General/MMMWE_Blasters.lua:637
  Two pieces can be smelted into %s ore.	 Два куска можно сплавить в руду: %s.
 
-# General/MMMWE_Blasters.lua:686
+# General/MMMWE_Blasters.lua:713
 %s's %s: power cell low (%d%%)	%s, %s: энергоячейка почти пуста (%d%%)
 
-# General/MMMWE_Blasters.lua:688
+# General/MMMWE_Blasters.lua:715
 %s's %s: power cell empty	%s, %s: энергоячейка пуста
 
-# General/MMMWE_Blasters.lua:846
+# General/MMMWE_Blasters.lua:873
 %s puts the left-hand blaster into the backpack	%s убирает бластер из левой руки в рюкзак
 
-# General/MMMWE_Blasters.lua:849
+# General/MMMWE_Blasters.lua:876
 %s has no room in the backpack for the left-hand blaster	У %s нет места в рюкзаке для бластера из левой руки
 
-# General/MMMWE_Blasters.lua:1004
+# General/MMMWE_Blasters.lua:1031
 %s's blaster is out of power - %s bashes with it	Бластер (%s) разряжен — %s бьёт им
 
-# General/MMMWE_Blasters.lua:1006
+# General/MMMWE_Blasters.lua:1033
 %s's blaster is out of power	Бластер (%s) разряжен
 
-# General/MMMWE_Blasters.lua:1022
+# General/MMMWE_Blasters.lua:1049
 right-hand blaster	бластер в правой руке
 
-# General/MMMWE_Blasters.lua:1030
+# General/MMMWE_Blasters.lua:1057
 left-hand blaster	бластер в левой руке
 
-# General/MMMWE_Blasters.lua:1103
+# General/MMMWE_Blasters.lua:1130
 Shield charge	Заряд щита
 
-# General/MMMWE_Blasters.lua:1213
+# General/MMMWE_Blasters.lua:1260
 %s put in stock (place %d of %d)	%s — в продаже (место %d из %d)
 
-# General/MMMWE_Blasters.lua:1240
+# General/MMMWE_Blasters.lua:1287
 Shop refilled: house %s, type %s	Лавка пополнена: дом %s, тип %s
 
-# General/MMMWE_Blasters.lua:1255
+# General/MMMWE_Blasters.lua:1302
 Weapon shop refilled: house %d, stock %s (%d changed)	Оружейная лавка пополнена: дом %d, товар %s (изменено %d)
 
-# General/MMMWE_Blasters.lua:1278
+# General/MMMWE_Blasters.lua:1325
 shop ore test off	проверка руды в лавках выключена
 
-# General/MMMWE_Blasters.lua:1283
+# General/MMMWE_Blasters.lua:1330
 shop ore test on: enter a blacksmith	проверка руды в лавках включена: зайдите к кузнецу
 
-# General/MMMWE_Blasters.lua:1290
+# General/MMMWE_Blasters.lua:1337
 no blaster in the main hand	в правой руке нет бластера
 
-# General/MMMWE_Blasters.lua:1294
+# General/MMMWE_Blasters.lua:1341
 %s: E%d C%d D%d P%d (levels %.1f/%.1f/%.1f/%.1f), order %s, work %d, cell %.1f%%, recovery %d, shots per cell %d	%s: E%d C%d D%d P%d (уровни %.1f/%.1f/%.1f/%.1f), порядок %s, работа %d, ячейка %.1f%%, восстановление %d, выстрелов на ячейку %d
 
-# General/MMMWE_Chests.lua:114 plural, English plural: %s spots %d hidden items!
+# General/MMMWE_Bosses.lua:68
+Veyla the Speaker	Вейла Говорящая
+
+# General/MMMWE_Bosses.lua:137
+The old wound tears open!	Старая рана открылась!
+
+# General/MMMWE_Chests.lua:142 plural, English plural: %s spots %d hidden items!
 %s spots %d hidden item!	%s замечает %d спрятанный предмет!|%s замечает %d спрятанных предмета!|%s замечает %d спрятанных предметов!
 
 # General/MMMWE_ConcurrentEnchantments.lua:695
@@ -520,46 +526,52 @@ Enchantment	Чары
 # General/MMMWE_ConcurrentEnchantments.lua:702
 Temp. %s:	Врем. %s:
 
-# General/MMMWE_Conditions.lua:190
+# General/MMMWE_Conditions.lua:198
 %s has shaken off the poison	%s: яд выветрился
 
-# General/MMMWE_Conditions.lua:198
+# General/MMMWE_Conditions.lua:206
 %s has recovered from the disease	%s: болезнь отступила
 
-# General/MMMWE_Conditions.lua:201
+# General/MMMWE_Conditions.lua:209
 %s's disease is getting worse	%s: болезнь усиливается
 
-# General/MMMWE_Conditions.lua:265
+# General/MMMWE_Conditions.lua:273
 %s feels better after the rest	%s: после отдыха полегчало
 
-# General/MMMWE_Conditions.lua:369, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:2996
+# General/MMMWE_Conditions.lua:379, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047, General/MMMWE_WeaponReinforce.lua:458
 Might	Сила
 
-# General/MMMWE_Conditions.lua:369, General/MMMWE_CustomClassEditor.lua:774, General/MMMWE_CustomClasses.lua:583, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:2996
+# General/MMMWE_Conditions.lua:379, General/MMMWE_CustomClassEditor.lua:774, General/MMMWE_CustomClasses.lua:583, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047
 Intellect	Интеллект
 
-# General/MMMWE_Conditions.lua:369, General/MMMWE_CustomClassEditor.lua:774, General/MMMWE_CustomClasses.lua:583, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:2996
+# General/MMMWE_Conditions.lua:379, General/MMMWE_CustomClassEditor.lua:774, General/MMMWE_CustomClasses.lua:583, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047
 Personality	Сила духа
 
-# General/MMMWE_Conditions.lua:370, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:2996
+# General/MMMWE_Conditions.lua:380, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047
 Endurance	Выносливость
 
-# General/MMMWE_Conditions.lua:370, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:2996
+# General/MMMWE_Conditions.lua:380, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047, General/MMMWE_WeaponReinforce.lua:458
 Accuracy	Меткость
 
-# General/MMMWE_Conditions.lua:370, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:2996
+# General/MMMWE_Conditions.lua:380, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047
 Speed	Скорость
 
-# General/MMMWE_Conditions.lua:391
+# General/MMMWE_Conditions.lua:397
+%s's soul is eased: the weariness of one death is lifted	Душа %s облегчена: усталость одной смерти снята
+
+# General/MMMWE_Conditions.lua:402
+%s's soul grows weary: after another death the body decays %dx faster	Душа %s утомлена: после новой смерти тело разлагается быстрее (x%d)
+
+# General/MMMWE_Conditions.lua:432
 %s loses %d %s from being %s	%s теряет %d (%s): %s
 
-# General/MMMWE_Conditions.lua:391, General/MMMWE_Conditions.lua:396
+# General/MMMWE_Conditions.lua:432, General/MMMWE_Conditions.lua:437, Global/MMMWE_HPSPDisplay.lua:146
 Eradicated	уничтожен
 
-# General/MMMWE_Conditions.lua:391, General/MMMWE_Conditions.lua:396
+# General/MMMWE_Conditions.lua:432, General/MMMWE_Conditions.lua:437
 Dead	мёртв
 
-# General/MMMWE_Conditions.lua:396
+# General/MMMWE_Conditions.lua:437
 %s has lost %d stat points from being %s	%s теряет %d очк. характеристик: %s
 
 # General/MMMWE_Containers.lua:82
@@ -730,10 +742,10 @@ Bodybuilding	Телосложение
 # General/MMMWE_CustomClassEditor.lua:809, General/MMMWE_CustomClasses.lua:739
 Repair Item	Ремонт
 
-# General/MMMWE_CustomClassEditor.lua:809, General/MMMWE_CustomClasses.lua:558, General/MMMWE_ExtraSkills.lua:52
+# General/MMMWE_CustomClassEditor.lua:809, General/MMMWE_CustomClasses.lua:558, General/MMMWE_ExtraSkills.lua:55
 Dual-Wield	Парное оружие
 
-# General/MMMWE_CustomClassEditor.lua:809, General/MMMWE_ExtraSkills.lua:54
+# General/MMMWE_CustomClassEditor.lua:809, General/MMMWE_ExtraSkills.lua:57
 Enchanting	Зачарование
 
 # General/MMMWE_CustomClassEditor.lua:829
@@ -799,7 +811,7 @@ Construction	Детали
 # General/MMMWE_CustomClasses.lua:261, General/MMMWE_CustomClasses.lua:268, General/MMMWE_CustomClasses.lua:274
 %s needs %s	%s: нужен навык %s
 
-# General/MMMWE_CustomClasses.lua:261, General/MMMWE_ExtraSkills.lua:53
+# General/MMMWE_CustomClasses.lua:261, General/MMMWE_ExtraSkills.lua:56
 Robe	Мантия
 
 # General/MMMWE_CustomClasses.lua:280
@@ -973,31 +985,76 @@ can't read 	не удаётся прочитать
 # General/MMMWE_DamageKinds.lua:209
 Sla %d%%\nPie %d%%\nBlu %d%%	Руб %d%%\nКол %d%%\nДроб %d%%
 
-# General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:2996
+# General/MMMWE_Diplomacy.lua:250
+%s won't listen to that again today.	
+
+# General/MMMWE_Diplomacy.lua:255
+%s wants %d gold, and you don't have it.	
+
+# General/MMMWE_Diplomacy.lua:265
+All right, all right. What do you want?	
+
+# General/MMMWE_Diplomacy.lua:273
+I don't think so. Leave me alone.	
+
+# General/MMMWE_DragonFather.lua:145
+The Dragon's Ward turns the spell aside	Драконья защита отводит заклинание
+
+# General/MMMWE_DragonFather.lua:182
+%s parts the Power of the Dragon Father	%s разделяет Силу Отца драконов
+
+# General/MMMWE_DragonFather.lua:187
+The Power of the Dragon Father needs all %d parts worn (%d of %d)	Для Силы Отца драконов нужно надеть все %d частей (%d из %d)
+
+# General/MMMWE_DragonFather.lua:194
+The parts fuse: %s bears the Power of the Dragon Father!	Части сливаются воедино: %s несёт Силу Отца драконов!
+
+# General/MMMWE_DragonFather.lua:218
+The Power of the Dragon Father falls apart on %s	Сила Отца драконов распадается на части у %s
+
+# General/MMMWE_DragonFather.lua:242
+Power of the Dragon Father: fused	Сила Отца драконов: части слиты воедино
+
+# General/MMMWE_DragonFather.lua:243
++%d to all seven stats, Fire, Air, Water and Earth Resistance +%d. Dragon's Ward: monster spells of the first %d of each school don't touch the party. Ctrl + right-click a part to unfuse.	+%d ко всем семи характеристикам, сопротивление огню, воздуху, воде и земле +%d. Драконья защита: заклинания монстров первых %d кругов каждой школы не действуют на отряд. Ctrl + правый щелчок по части разделяет набор.
+
+# General/MMMWE_DragonFather.lua:246
+Power of the Dragon Father: %d of %d parts worn	Сила Отца драконов: надето %d из %d частей
+
+# General/MMMWE_DragonFather.lua:247
+%d parts: +%d to all seven stats	%d части: +%d ко всем семи характеристикам
+
+# General/MMMWE_DragonFather.lua:248
+%d parts: immune to Afraid, Asleep and Paralyzed	%d частей: невосприимчивость к страху, сну и параличу
+
+# General/MMMWE_DragonFather.lua:249
+%d parts: +%d to all resistances; Ctrl + right-click a part to fuse them	%d частей: +%d ко всем сопротивлениям; Ctrl + правый щелчок по части сливает их воедино
+
+# General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047
 Luck	Удача
 
-# General/MMMWE_Drains.lua:168
+# General/MMMWE_Drains.lua:182
 armor is corroded	броня разъедена
 
-# General/MMMWE_Drains.lua:168
+# General/MMMWE_Drains.lua:182
 Fire resistance is drained	сопротивление огню ослаблено
 
-# General/MMMWE_Drains.lua:169
+# General/MMMWE_Drains.lua:183
 Air resistance is drained	сопротивление воздуху ослаблено
 
-# General/MMMWE_Drains.lua:169
+# General/MMMWE_Drains.lua:183
 Water resistance is drained	сопротивление воде ослаблено
 
-# General/MMMWE_Drains.lua:170
+# General/MMMWE_Drains.lua:184
 Earth resistance is drained	сопротивление земле ослаблено
 
-# General/MMMWE_Drains.lua:170
+# General/MMMWE_Drains.lua:184
 Light resistance is drained	сопротивление свету ослаблено
 
-# General/MMMWE_Drains.lua:227
+# General/MMMWE_Drains.lua:242
 %s's %s!	%s: %s!
 
-# General/MMMWE_Drains.lua:228
+# General/MMMWE_Drains.lua:243
 %s is drained	%s: ослаблено
 
 # General/MMMWE_EnchantItem.lua:266
@@ -1063,97 +1120,115 @@ no energy shield worn	энергощит не надет
 # General/MMMWE_EnergyShield.lua:346
 %s: charge %.1f / %.1f, Nova %d Rate %d Delay %d Capacity %d, delay %.2f min%s, recharge %.1f/min	%s: заряд %.1f / %.1f, Нова %d Скорость %d Задержка %d Ёмкость %d, задержка %.2f мин%s, подзарядка %.1f/мин
 
-# General/MMMWE_ExtraSkills.lua:57
+# General/MMMWE_ExtraSkills.lua:58
+Diplomacy	
+
+# General/MMMWE_ExtraSkills.lua:61
 Fighting with a weapon in each hand. Any weapon in the off hand needs this skill (the Blaster skill still rules a second blaster pistol). With a weapon in each hand the skill adds to Attack: -10 plus 1 per point of skill. Below Master the off hand hits weaker and the attacks are slower; a Master wields two weapons as one would a single weapon; a Grand Master can hold a two-handed weapon in each hand.	Бой с оружием в каждой руке. Любое оружие в левой руке требует этого навыка (второй бластерный пистолет по-прежнему зависит от навыка Бластер). С оружием в каждой руке навык прибавляет к Атаке: -10 плюс 1 за очко навыка. Ниже Мастера левая рука бьёт слабее, а атаки медленнее; Мастер владеет двумя клинками так же, как одним; Грандмастер может держать двуручное оружие в каждой руке.
 
-# General/MMMWE_ExtraSkills.lua:58
+# General/MMMWE_ExtraSkills.lua:62
 The art of fighting and casting in robes and plain clothes instead of armor. Works while no body armor is worn, or a robe; robes can only be worn with this skill. Robes give little armor of their own but carry spell points and the casters' stats. Worn with no other armor (a hat, a crown, a cloak or a shield are fine), a robe makes Stone Skin half again as strong.	Искусство сражаться и колдовать в мантии и простой одежде вместо доспехов. Действует, пока не надета броня или надета мантия; мантии можно носить только с этим навыком. Мантии дают мало брони, зато несут ману и характеристики заклинателей. Без иных доспехов (шляпа, корона, плащ или щит не в счёт) мантия делает Каменную кожу в полтора раза сильнее.
 
-# General/MMMWE_ExtraSkills.lua:59
+# General/MMMWE_ExtraSkills.lua:63
 The craft of binding spells into wands, a caster's sidearm for when the spell points run out. Wands cast their spells at the Enchanting skill and rank of the one who uses them (the game's own wands: skill 8, Novice). A gem right-clicked on a wand refills it; a gem right-clicked on a blank wand sets it in, and a spell scroll right-clicked on a blank wand with a gem makes a wand of that spell: the dearer the gem, the more charges. Wands of spells cast on characters (healing, cures, flight and the like) are used by clicking a portrait with the wand.	Искусство заключать заклинания в жезлы — запасное оружие заклинателя на случай, когда кончилась мана. Жезлы творят свои заклинания с навыком и рангом Зачарования того, кто ими пользуется (жезлы самой игры: навык 8, Новичок). Самоцвет, щёлкнутый правой кнопкой по жезлу, заряжает его; самоцвет, щёлкнутый по заготовке жезла, вставляется в неё, а свиток заклинания, щёлкнутый по заготовке с самоцветом, делает жезл этого заклинания: чем дороже самоцвет, тем больше зарядов. Жезлами заклинаний для персонажей (лечение, исцеления, полёт и подобное) пользуются, щёлкая жезлом по портрету.
 
-# General/MMMWE_ExtraSkills.lua:62
-Weapons of any kind in the off hand. Off-hand damage halved, recovery +20%	Любое оружие в левой руке. Урон левой рукой вдвое меньше, восстановление +20%
-
-# General/MMMWE_ExtraSkills.lua:63
-+1 AC per skill point (Master: 1.5, Grand Master: 2)	+1 КБ за очко навыка (Мастер: 1,5, Грандмастер: 2)
-
 # General/MMMWE_ExtraSkills.lua:64
-Wands cast at the Enchanting skill (at least 8), Novice rank	Жезлы творят заклинания с навыком Зачарования (не меньше 8), ранг Новичка
+The art of getting along with people, even those who would rather not deal with you. With it, townsfolk who turn the party away can be begged, threatened or bribed into talking (the speaker's Diplomacy, Personality - Might for threats - and the townsman's nature decide), fines shrink, crimes cost less Standing, a good name lasts longer while a bad one fades sooner, and the other side - Light or Dark - holds the party's Alignment against it less. The town herald takes amends and public apologies from a diplomat. The reputation effects use the best diplomat among the conscious characters. Counselors and Negotiators in the party add 4 points and Barristers 8 to those who know the skill.	
 
 # General/MMMWE_ExtraSkills.lua:67
-Off-hand damage 75%, recovery +10%	Урон левой рукой 75%, восстановление +10%
+Weapons of any kind in the off hand. Off-hand damage halved, recovery +20%	Любое оружие в левой руке. Урон левой рукой вдвое меньше, восстановление +20%
 
 # General/MMMWE_ExtraSkills.lua:68
-Spell recovery 1% faster per skill point	Восстановление после заклинаний на 1% быстрее за очко навыка
++1 AC per skill point (Master: 1.5, Grand Master: 2)	+1 КБ за очко навыка (Мастер: 1,5, Грандмастер: 2)
 
 # General/MMMWE_ExtraSkills.lua:69
-Wands cast at Expert rank; a gem refills a wand, which loses a fifth of its most charges	Жезлы творят заклинания с рангом Эксперта; самоцвет заряжает жезл, а наибольшее число его зарядов уменьшается на пятую часть
+Wands cast at the Enchanting skill (at least 8), Novice rank	Жезлы творят заклинания с навыком Зачарования (не меньше 8), ранг Новичка
 
-# General/MMMWE_ExtraSkills.lua:72
-No penalties	Без штрафов
+# General/MMMWE_ExtraSkills.lua:70
+Beg, Threat and Bribe: +2% chance per skill point; fines 2% lower per skill point (at most half); Make amends at the town herald, 5% cheaper per skill point	
 
 # General/MMMWE_ExtraSkills.lua:73
-Spells cost 10% less SP	Заклинания стоят на 10% меньше маны
+Off-hand damage 75%, recovery +10%	Урон левой рукой 75%, восстановление +10%
 
 # General/MMMWE_ExtraSkills.lua:74
-Wands cast at Master rank; wands are made from blank wands, gems and spell scrolls; refilling loses a tenth	Жезлы творят заклинания с рангом Мастера; жезлы делаются из заготовок, самоцветов и свитков; при зарядке теряется десятая часть
+Spell recovery 1% faster per skill point	Восстановление после заклинаний на 1% быстрее за очко навыка
 
-# General/MMMWE_ExtraSkills.lua:77
-A two-handed weapon may be held in each hand; two of them: off-hand damage 75%, recovery +20%	Двуручное оружие можно держать в каждой руке; с двумя такими: урон левой рукой 75%, восстановление +20%
+# General/MMMWE_ExtraSkills.lua:75
+Wands cast at Expert rank; a gem refills a wand, which loses a fifth of its most charges	Жезлы творят заклинания с рангом Эксперта; самоцвет заряжает жезл, а наибольшее число его зарядов уменьшается на пятую часть
 
-# General/MMMWE_ExtraSkills.lua:78
-+1 to all magic resistances per skill point	+1 ко всем сопротивлениям магии за очко навыка
+# General/MMMWE_ExtraSkills.lua:76
+Beg, Threat and Bribe: +3% per point; Standing lost to crimes and failed pleas 2% less per skill point (at most half); the other side's maps hold the Alignment a quarter less against the party	
 
 # General/MMMWE_ExtraSkills.lua:79
+No penalties	Без штрафов
+
+# General/MMMWE_ExtraSkills.lua:80
+Spells cost 10% less SP	Заклинания стоят на 10% меньше маны
+
+# General/MMMWE_ExtraSkills.lua:81
+Wands cast at Master rank; wands are made from blank wands, gems and spell scrolls; refilling loses a tenth	Жезлы творят заклинания с рангом Мастера; жезлы делаются из заготовок, самоцветов и свитков; при зарядке теряется десятая часть
+
+# General/MMMWE_ExtraSkills.lua:82
+Beg, Threat and Bribe: +4% per point; good Standing fades 5% slower and bad 5% faster per skill point; the other side's maps hold the Alignment half as much, and its hirelings, temples and guilds deal with the party (temples and guilds at double the price). The warlocks of Thunderfist will hear a Master diplomat	
+
+# General/MMMWE_ExtraSkills.lua:85
+A two-handed weapon may be held in each hand; two of them: off-hand damage 75%, recovery +20%	Двуручное оружие можно держать в каждой руке; с двумя такими: урон левой рукой 75%, восстановление +20%
+
+# General/MMMWE_ExtraSkills.lua:86
++1 to all magic resistances per skill point	+1 ко всем сопротивлениям магии за очко навыка
+
+# General/MMMWE_ExtraSkills.lua:87
 Wands cast at Grand Master rank; a use costs no charge one time in four; refilling loses nothing	Жезлы творят заклинания с рангом Грандмастера; каждое четвёртое применение не тратит заряда; при зарядке ничего не теряется
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:156
+# General/MMMWE_ExtraSkills.lua:88
+Beg, Threat and Bribe: +5% per point; good Standing no longer fades, a failed plea costs nothing, the other side's maps hold no Alignment against the party, and once a month a public apology at the town herald buys back Standing	
+
+# General/MMMWE_ExtraSkillsEnchanting.lua:170
 The wand has no charges left	В жезле не осталось зарядов
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:168
+# General/MMMWE_ExtraSkillsEnchanting.lua:183, General/MMMWE_ExtraSkillsEnchanting.lua:499
 The wand crumbles to dust	Жезл рассыпается в прах
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:232, General/MMMWE_ExtraSkillsEnchanting.lua:257
+# General/MMMWE_ExtraSkillsEnchanting.lua:247, General/MMMWE_ExtraSkillsEnchanting.lua:272
 Making wands takes a Master of Enchanting	Чтобы делать жезлы, нужен Мастер зачарования
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:233
+# General/MMMWE_ExtraSkillsEnchanting.lua:248
 The blank wand has a gem already	В заготовке жезла уже есть самоцвет
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:237
+# General/MMMWE_ExtraSkillsEnchanting.lua:252
 %s sets the %s in the blank wand	%s вставляет «%s» в заготовку жезла
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:243
+# General/MMMWE_ExtraSkillsEnchanting.lua:258
 Refilling wands takes an Expert in Enchanting	Чтобы заряжать жезлы, нужен Эксперт зачарования
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:246
+# General/MMMWE_ExtraSkillsEnchanting.lua:261
 The wand is full	Жезл заряжен полностью
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:251
+# General/MMMWE_ExtraSkillsEnchanting.lua:266
 %s refills the %s: %d charges	%s заряжает «%s»: зарядов — %d
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:260
+# General/MMMWE_ExtraSkillsEnchanting.lua:275
 Set a gem in the blank wand first	Сначала вставьте в заготовку жезла самоцвет
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:263
+# General/MMMWE_ExtraSkillsEnchanting.lua:278
 This spell can't be bound into a wand	Это заклинание нельзя заключить в жезл
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:272
+# General/MMMWE_ExtraSkillsEnchanting.lua:287
 %s makes a %s with %d charges	%s делает «%s» с зарядами: %d
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:383
+# General/MMMWE_ExtraSkillsEnchanting.lua:418
 %s has no wand in the quickslot	%s: в ячейке для жезла пусто
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:396
+# General/MMMWE_ExtraSkillsEnchanting.lua:431
 %s has no charged %s	%s: нет заряженного предмета «%s»
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:492
+# General/MMMWE_ExtraSkillsEnchanting.lua:533
 %s: %s in the wand quickslot	%s: «%s» в ячейке для жезла
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:495
+# General/MMMWE_ExtraSkillsEnchanting.lua:536
 %s: the wand quickslot is empty	%s: ячейка для жезла очищена
 
-# General/MMMWE_ExtraSkillsEnchanting.lua:497
+# General/MMMWE_ExtraSkillsEnchanting.lua:538
 Only a wand goes into the wand quickslot	В ячейку для жезла кладётся только жезл
 
 # General/MMMWE_ForgeStory.lua:47
@@ -1282,6 +1357,27 @@ Confirm	Подтвердить
 # General/MMMWE_HardcoreSettings.lua:502
 Cancel	Отмена
 
+# General/MMMWE_HerbShrubs.lua:51
+Widowsweep bush	Куст вдовьих ягод
+
+# General/MMMWE_HerbShrubs.lua:52
+Phirna plant	Корень фирны
+
+# General/MMMWE_HerbShrubs.lua:53
+Poppysnaps	Маки
+
+# General/MMMWE_HerbShrubs.lua:181
+The shrub is bare: nothing grows in winter.	Куст голый: зимой ничего не растёт.
+
+# General/MMMWE_HerbShrubs.lua:185
+This shrub has been picked already.	С этого куста уже всё собрано.
+
+# General/MMMWE_HerbShrubs.lua:195
+You pick %s (%d).	Вы собираете: %s (%d).
+
+# General/MMMWE_HerbShrubs.lua:196
+You pick %s.	Вы собираете: %s.
+
 # General/MMMWE_InventorySort.lua:494 plural, English plural: Party gathered: %d items moved
 Party gathered: %d item moved	Отряд собран: перемещён %d предмет|Отряд собран: перемещено %d предмета|Отряд собран: перемещено %d предметов
 
@@ -1342,31 +1438,40 @@ Take gold	Взять золото
 # General/MMMWE_InventorySort.lua:720
 Take valued	Взять ценное
 
-# General/MMMWE_ItemDurability.lua:335
+# General/MMMWE_ItemDurability.lua:369
+%s's %s has broken! It will survive %d more break(s).	%s: %s ломается! Выдержит ещё поломок: %d.
+
+# General/MMMWE_ItemDurability.lua:370
+%s's %s has broken! The next break will destroy it.	%s: %s ломается! Следующая поломка его уничтожит.
+
+# General/MMMWE_ItemDurability.lua:378
+%s's %s breaks beyond repair and is lost!	%s: %s ломается безвозвратно и пропадает!
+
+# General/MMMWE_ItemDurability.lua:417
 %s's %s has broken!	%s: %s — сломано!
 
-# General/MMMWE_ItemDurability.lua:337
+# General/MMMWE_ItemDurability.lua:419
 %s's %s is badly damaged!	%s: %s — сильно повреждено!
 
-# General/MMMWE_ItemDurability.lua:339
+# General/MMMWE_ItemDurability.lua:421
 %s's %s is showing wear.	%s: %s — изнашивается.
 
-# General/MMMWE_ItemDurability.lua:610
+# General/MMMWE_ItemDurability.lua:698
 No Repair skill	Нет навыка Ремонт
 
-# General/MMMWE_ItemDurability.lua:620
+# General/MMMWE_ItemDurability.lua:708
 Nothing to repair	Чинить нечего
 
-# General/MMMWE_ItemDurability.lua:623
+# General/MMMWE_ItemDurability.lua:711
 Not enough gold (%d needed)	Не хватает золота (нужно %d)
 
-# General/MMMWE_ItemDurability.lua:626
+# General/MMMWE_ItemDurability.lua:714
 Repaired %d of %d items for %d gold - out of gold	Починено %d из %d предметов за %d золота — золото кончилось
 
-# General/MMMWE_ItemDurability.lua:630
+# General/MMMWE_ItemDurability.lua:718
 Repaired %d item(s) for free	Починено бесплатно: %d
 
-# General/MMMWE_ItemDurability.lua:632
+# General/MMMWE_ItemDurability.lua:720
 Repaired %d item(s) for %d gold	Починено предметов: %d за %d золота
 
 # General/MMMWE_LegendaryMastery.lua:39
@@ -1375,16 +1480,16 @@ Legend	Легенда
 # General/MMMWE_LegendaryMastery.lua:40
 Legendary	Легендарный
 
-# General/MMMWE_LegendaryMastery.lua:97
+# General/MMMWE_LegendaryMastery.lua:97, Global/MMMWE_BossQuests.lua:123
 already %s in %s, and only one skill can be	уже %s в навыке %s, а так можно лишь в одном навыке
 
 # General/MMMWE_LegendaryMastery.lua:101
 not of a second promotion class	класс не второго повышения
 
-# General/MMMWE_LegendaryMastery.lua:105
+# General/MMMWE_LegendaryMastery.lua:105, Global/MMMWE_BossQuests.lua:128
 not a Grand Master of 	не Грандмастер в навыке 
 
-# General/MMMWE_LegendaryMastery.lua:107
+# General/MMMWE_LegendaryMastery.lua:107, Global/MMMWE_BossQuests.lua:130
 %s at %d of %d	%s: %d из %d
 
 # General/MMMWE_LegendaryMastery.lua:110
@@ -1408,7 +1513,7 @@ Assassin	Убийца
 # General/MMMWE_LegendaryPassives.lua:109
 with a dagger in hand, double critical chance; critical hits ignore physical resistance	с кинжалом в руке шанс критического удара удвоен; критические удары игнорируют физическое сопротивление
 
-# General/MMMWE_LegendaryPassives.lua:110, General/MMMWE_MonsterAbilities.lua:60
+# General/MMMWE_LegendaryPassives.lua:110, General/MMMWE_MonsterAbilities.lua:62
 Cleave	Рассечение
 
 # General/MMMWE_LegendaryPassives.lua:110
@@ -1669,308 +1774,214 @@ the whole party gains 10% more experience	весь отряд получает на 10% больше опыт
 # General/MMMWE_LegendaryPassives.lua:724
 %s refuses to fall!	%s не желает падать!
 
-# General/MMMWE_Main.lua:2513 plural, English plural: Holds %d items
+# General/MMMWE_Main.lua:2548 plural, English plural: Holds %d items
 Holds %d item	Внутри %d предмет|Внутри %d предмета|Внутри %d предметов
 
-# General/MMMWE_Main.lua:683
+# General/MMMWE_Main.lua:691
 melee %d, ranged %d, armor %+d%%	ближний бой %d, дальний %d, броня %+d%%
 
-# General/MMMWE_Main.lua:1404
+# General/MMMWE_Main.lua:1446
 %s eradicates %s	%s стирает в прах: %s
 
-# General/MMMWE_Main.lua:1608
+# General/MMMWE_Main.lua:1635
 %s dodges and strikes back!	%s уклоняется и бьёт в ответ!
 
-# General/MMMWE_Main.lua:1880
+# General/MMMWE_Main.lua:1910
 %s's shadow clone takes the blow!	Теневой двойник (%s) принимает удар!
 
-# General/MMMWE_Main.lua:1882
+# General/MMMWE_Main.lua:1912
 %s evades the attack!	%s уклоняется от атаки!
 
-# General/MMMWE_Main.lua:2063
+# General/MMMWE_Main.lua:2066
 %s dodges the attack!	%s увёртывается от атаки!
 
-# General/MMMWE_Main.lua:2066
+# General/MMMWE_Main.lua:2069
 %s takes %d %s damage (%d negated, %.1f%%)	%s получает %d урона (%s) (поглощено %d, %.1f%%)
 
-# General/MMMWE_Main.lua:2435, General/MMMWE_Main.lua:2440
+# General/MMMWE_Main.lua:2439
+%s, breaks %d/%d	%s, поломки %d/%d
+
+# General/MMMWE_Main.lua:2467, General/MMMWE_Main.lua:2472
 Type: %s \nDurability: %s	Тип: %s \nПрочность: %s
 
-# General/MMMWE_Main.lua:2442
+# General/MMMWE_Main.lua:2474
 Type: %s	Тип: %s
 
-# General/MMMWE_Main.lua:2448, General/MMMWE_Main.lua:2454
+# General/MMMWE_Main.lua:2480, General/MMMWE_Main.lua:2486
 %s: +%lu	%s: +%lu
 
-# General/MMMWE_Main.lua:2463
+# General/MMMWE_Main.lua:2495
 Armor: +%d   Block Power: %d%s (%s)	Броня: +%d   Сила блока: %d%s (%s)
 
-# General/MMMWE_Main.lua:2486
-\nParry Power: %d%s	\nСила парирования: %d%s
-
-# General/MMMWE_Main.lua:2489, General/MMMWE_Main.lua:2573, General/MMMWE_Main.lua:2575, General/MMMWE_Main.lua:2579
+# General/MMMWE_Main.lua:2510, General/MMMWE_Main.lua:2524, General/MMMWE_Main.lua:2614, General/MMMWE_Main.lua:2616, General/MMMWE_Main.lua:2620
 %s: +%d   %s: %dd%d	%s: +%d   %s: %dd%d
 
-# General/MMMWE_Main.lua:2498, General/MMMWE_Main.lua:2532
+# General/MMMWE_Main.lua:2521
+\nParry Power: %d%s	\nСила парирования: %d%s
+
+# General/MMMWE_Main.lua:2533, General/MMMWE_Main.lua:2567
 %s: %lu	%s: %lu
 
-# General/MMMWE_Main.lua:2503
+# General/MMMWE_Main.lua:2538
 Steel: %d Siertal: %d Phylt: %d	Сталь: %d Сиертал: %d Филт: %d
 
-# General/MMMWE_Main.lua:2506
+# General/MMMWE_Main.lua:2541
 Kergar: %d Erudine: %d Stalt: %d	Кергар: %d Эрудин: %d Стальт: %d
 
-# General/MMMWE_Main.lua:2510
+# General/MMMWE_Main.lua:2545
 Bottles: %d	Бутылки: %d
 
-# General/MMMWE_Main.lua:2521
+# General/MMMWE_Main.lua:2556
 Ant: %d Jad: %d	Ант: %d Джад: %d
 
-# General/MMMWE_Main.lua:2524
+# General/MMMWE_Main.lua:2559
 Charges: %d of %d	Зарядов: %d из %d
 
-# General/MMMWE_Main.lua:2527
+# General/MMMWE_Main.lua:2562
 Gem: %s	Самоцвет: %s
 
-# General/MMMWE_Main.lua:2527
+# General/MMMWE_Main.lua:2562
 No gem set	Самоцвет не вставлен
 
-# General/MMMWE_Main.lua:2529
+# General/MMMWE_Main.lua:2564
 Enr: %d Ant: %d Jad: %d	Энр: %d Ант: %d Джад: %d
 
-# General/MMMWE_Main.lua:2548
+# General/MMMWE_Main.lua:2583
 Shoot: +%d    Damage: %d-%d	Стрельба: +%d    Урон: %d-%d
 
-# General/MMMWE_Main.lua:2756
+# General/MMMWE_Main.lua:2807
 Armor Class	Класс брони
 
-# General/MMMWE_Main.lua:2757
+# General/MMMWE_Main.lua:2808
 Condition (replaced by HR and Phys Res)	Состояние (заменено на HR и физ. сопр.)
 
-# General/MMMWE_Main.lua:2758
+# General/MMMWE_Main.lua:2809
 Quick spell (replaced by resistances and chances; 4 px higher for the Sla/Pie/Blu line)	Быстрое заклинание (заменено сопротивлениями и шансами; на 4 пикс. выше для строки Руб/Кол/Дроб)
 
-# General/MMMWE_Main.lua:2760
+# General/MMMWE_Main.lua:2811
 Melee damage	Урон в ближнем бою
 
-# General/MMMWE_Main.lua:2762
+# General/MMMWE_Main.lua:2813
 Ranged damage	Урон в дальнем бою
 
-# General/MMMWE_Main.lua:2765
+# General/MMMWE_Main.lua:2816
 Fire res	Сопр. огню
 
-# General/MMMWE_Main.lua:2766
+# General/MMMWE_Main.lua:2817
 Air res	Сопр. воздуху
 
-# General/MMMWE_Main.lua:2767
+# General/MMMWE_Main.lua:2818
 Water res	Сопр. воде
 
-# General/MMMWE_Main.lua:2768
+# General/MMMWE_Main.lua:2819
 Earth res	Сопр. земле
 
-# General/MMMWE_Main.lua:2769
+# General/MMMWE_Main.lua:2820
 Mind res	Сопр. разуму
 
-# General/MMMWE_Main.lua:2770
+# General/MMMWE_Main.lua:2821
 Body res	Сопр. телу
 
-# General/MMMWE_Main.lua:3521
+# General/MMMWE_Main.lua:3570
 Flight mode active. Remaining charge: %3.1f%%	Режим полёта включён. Остаток заряда: %3.1f%%
 
-# General/MMMWE_Main.lua:3525
+# General/MMMWE_Main.lua:3574
 WARNING! Low charge: %3.1f%%	ВНИМАНИЕ! Низкий заряд: %3.1f%%
 
-# General/MMMWE_Main.lua:3528
+# General/MMMWE_Main.lua:3577
 WARNING! Flight mode terminates in 5 minutes!	ВНИМАНИЕ! Режим полёта отключится через 5 минут!
 
-# General/MMMWE_Main.lua:3546
+# General/MMMWE_Main.lua:3595
 Tech mastery (%d/2) is insufficient to use this function	Владение техникой (%d/2) недостаточно для этой функции
 
-# General/MMMWE_Main.lua:3556
+# General/MMMWE_Main.lua:3605
 Remaining charge: %3.1f%%.	Остаток заряда: %3.1f%%.
 
-# General/MMMWE_Main.lua:3558, General/MMMWE_Main.lua:3582
+# General/MMMWE_Main.lua:3607, General/MMMWE_Main.lua:3631
 Device charge CRITICAL! Operation aborted	Заряд устройства КРИТИЧЕСКИЙ! Операция прервана
 
-# General/MMMWE_Main.lua:3576
+# General/MMMWE_Main.lua:3625
 Tech mastery (%d/3) is insufficient to use this function	Владение техникой (%d/3) недостаточно для этой функции
 
-# General/MMMWE_Main.lua:3594
+# General/MMMWE_Main.lua:3643
 Flight mode activated	Режим полёта включён
 
 # General/MMMWE_MonkBranches.lua:151
 %s seizes the opening!	%s пользуется брешью в защите!
 
-# General/MMMWE_MonsterAbilities.lua:52
+# General/MMMWE_MonsterAbilities.lua:54
 Regeneration	Регенерация
 
-# General/MMMWE_MonsterAbilities.lua:53
+# General/MMMWE_MonsterAbilities.lua:55
 Adaptation	Приспособление
 
-# General/MMMWE_MonsterAbilities.lua:54
+# General/MMMWE_MonsterAbilities.lua:56
 Thorns	Шипы
 
-# General/MMMWE_MonsterAbilities.lua:55
+# General/MMMWE_MonsterAbilities.lua:57
 Last Stand	Последний рубеж
 
-# General/MMMWE_MonsterAbilities.lua:56
+# General/MMMWE_MonsterAbilities.lua:58
 Juggernaut	Джаггернаут
 
-# General/MMMWE_MonsterAbilities.lua:57
+# General/MMMWE_MonsterAbilities.lua:59
 Enrage	Бешенство
 
-# General/MMMWE_MonsterAbilities.lua:58
+# General/MMMWE_MonsterAbilities.lua:60
 Sundering	Раскалывание
 
-# General/MMMWE_MonsterAbilities.lua:59
+# General/MMMWE_MonsterAbilities.lua:61
 Twin Strike	Двойной удар
 
-# General/MMMWE_MonsterAbilities.lua:61
+# General/MMMWE_MonsterAbilities.lua:63
 Concussion	Оглушение
 
-# General/MMMWE_MonsterAbilities.lua:62
+# General/MMMWE_MonsterAbilities.lua:64
 Mana Burn	Сожжение маны
 
-# General/MMMWE_MonsterAbilities.lua:63
+# General/MMMWE_MonsterAbilities.lua:65
 Hamstring	Подсечка
 
-# General/MMMWE_MonsterAbilities.lua:64
+# General/MMMWE_MonsterAbilities.lua:66
 Terror	Ужас
 
-# General/MMMWE_MonsterAbilities.lua:65
+# General/MMMWE_MonsterAbilities.lua:67
+Slow	Замедление
+
+# General/MMMWE_MonsterAbilities.lua:68
 Warlord	Военачальник
 
-# General/MMMWE_MonsterAbilities.lua:66
+# General/MMMWE_MonsterAbilities.lua:69
 Call for Help	Зов на помощь
 
-# General/MMMWE_MonsterAbilities.lua:218
+# General/MMMWE_MonsterAbilities.lua:71
+Old Wound	Старая рана
+
+# General/MMMWE_MonsterAbilities.lua:257
 %s makes a last stand!	%s стоит до последнего!
 
-# General/MMMWE_MonsterAbilities.lua:258
+# General/MMMWE_MonsterAbilities.lua:298
 %s strikes twice!	%s бьёт дважды!
 
-# General/MMMWE_MonsterAbilities.lua:276
+# General/MMMWE_MonsterAbilities.lua:316
 %s is knocked out!	%s теряет сознание от удара!
 
-# General/MMMWE_MonsterAbilities.lua:280
+# General/MMMWE_MonsterAbilities.lua:323
 %s is terrified!	%s в ужасе!
 
-# General/MMMWE_MonsterAbilities.lua:319
+# General/MMMWE_MonsterAbilities.lua:349
+%s slows the party down!	%s замедляет отряд!
+
+# General/MMMWE_MonsterAbilities.lua:373
 %s calls for help!	%s зовёт на помощь!
 
-# General/MMMWE_MonsterAbilities.lua:447
-Abilities (pack leader)	Способности (вожак)
+# General/MMMWE_MonsterAbilities.lua:493
 Abilities (boss)	Способности (босс)
-Old Wound	Старая рана
-The old wound tears open!	Старая рана открылась!
-Speaker for the Dead	Говорящая с мёртвыми
-There is one more thing, my lords, and I hardly know how to put it. Since the goblins took the castle, a woman in black has been seen on the highest battlements at night. The villagers call her the Speaker for the Dead.\n\nShe talks to the old lords of Harmondale who lie beneath the keep, and on some nights they answer her. And walk. The goblins won't go up there, and neither will anyone with sense. A castle whose dead won't stay buried is a poor gift for its new lords. If you could see her off the battlements, for good...	Есть ещё одно дело, господа, и я даже не знаю, как о нём сказать. С тех пор как замок заняли гоблины, по ночам на самой высокой стене видят женщину в чёрном. Селяне зовут её Говорящей с мёртвыми.\n\nОна беседует со старыми лордами Хармондейла, что покоятся под замком, и в иные ночи они ей отвечают. И встают. Гоблины туда не суются, как и любой здравомыслящий человек. Замок, чьи мертвецы не лежат в могилах, - скверный подарок новым хозяевам. Если бы вы прогнали её со стен, раз и навсегда...
-She is still up there. On a still night you can hear her calling the old lords by name. Please, before all of them answer.	Она всё ещё там. В тихую ночь слышно, как она зовёт старых лордов по именам. Прошу вас, пока не ответили все.
-The tower is quiet! The first quiet night in years, the villagers say, and the old lords of Harmondale can rest at last. This was set aside for the castle's repairs, but I can think of no better use for it.	На башне тихо! Первая спокойная ночь за многие годы, говорят селяне, и старые лорды Хармондейла наконец обрели покой. Эти деньги были отложены на ремонт замка, но лучшего применения им я не вижу.
-Not a sound from the tower since you went up there, my lords. Not a single one.	С тех пор как вы поднимались на башню, оттуда ни звука, господа. Ни единого.
-Slay the Speaker for the Dead atop Castle Harmondale and return to the Butler.	Убить Говорящую с мёртвыми на стенах замка Хармондейл и вернуться к дворецкому.
-Laid the dead of Castle Harmondale to rest	Упокоили мёртвых замка Хармондейл
-The Mega-Dragon	Мега-дракон
-You want to know why they call me the Slayer? I've killed every kind of beast there is but one. In the Land of the Giants lives a dragon older and bigger than any other: the Mega-Dragon. I went after it when I was young and foolish, and I came back with half my company.\n\nI've trained Grand Masters since, but none who could finish what I started. Kill it, and I'll show you what lies beyond Grand Master in Armsmaster, years before any other teacher would let you near it.	Хотите знать, почему меня зовут Убийцей? Я убивал всех тварей, какие есть на свете, кроме одной. В Земле великанов живёт дракон, древнее и больше всех прочих, - Мега-дракон. Я пошёл на него молодым и глупым и вернулся с половиной отряда.\n\nС тех пор я выучил немало грандмастеров, но ни один не смог закончить начатое мной. Убейте его, и я покажу вам, что лежит за пределом грандмастерства в Оружейном деле, на годы раньше, чем подпустил бы вас к этому любой другой учитель.
-The Mega-Dragon still lives. I'd know if it didn't: every warrior in Antagarich would be talking of nothing else.	Мега-дракон всё ещё жив. Я бы знал, если бы это было не так: все воины Антагарича только об этом бы и говорили.
-You did it. You actually did it! Then you've earned the Slayer's Way. Any of you who is a Grand Master of Armsmaster can learn it from me, whatever your rank or your years. Ask me about it.	Вы сделали это. Вы действительно это сделали! Значит, вы заслужили Путь Убийцы. Любой из вас, кто стал грандмастером Оружейного дела, может перенять его у меня, каким бы ни был его ранг и возраст. Спросите меня о нём.
-The Mega-Dragon is dead. I'm still getting used to the thought.	Мега-дракон мёртв. Я всё ещё привыкаю к этой мысли.
-Slay the Mega-Dragon in the Land of the Giants and return to Lasiter the Slayer.	Убить Мега-дракона в Земле великанов и вернуться к Ласитеру Убийце.
-Slew the Mega-Dragon	Убили Мега-дракона
-%s, you walk the Slayer's Way already. I have nothing more to teach you.	%s, ты уже идёшь Путём Убийцы. Мне больше нечему тебя учить.
-The Slayer's Way isn't open to you yet, %s: %s.	Путь Убийцы тебе пока закрыт, %s: %s.
-The Slayer's Way	Путь Убийцы
-Veyla the Speaker	Вейла Говорящая
-Morcarack	Моркарак
-Our ship sails from Nighon to Emerald Island, for what the island grows and what its people will sell to anyone who pays. Or it did, until Morcarack the Pitiless burned it to the waterline.\n\nThe islanders love that red dragon, you know. It keeps the pirates off their shores, they say. I say a dragon that burns ships doesn't ask whose they are. Kill it, and the sea to Emerald Island is ours. If the pirates come back after that, the islanders will learn who their real friends are.	Наш корабль ходит из Нигона на Изумрудный остров - за тем, что растёт на острове, и за тем, что его жители продадут любому, кто заплатит. Ходил, пока Моркарак Безжалостный не сжёг его до самой ватерлинии.\n\nОстровитяне любят этого красного дракона, знаете ли. Говорят, он отгоняет пиратов от их берегов. А я скажу, что дракон, который жжёт корабли, не спрашивает, чьи они. Убейте его, и море до Изумрудного острова станет нашим. А если потом вернутся пираты, островитяне узнают, кто их настоящие друзья.
-Morcarack still lives in its cave on Emerald Island, and our captains still refuse to sail there. I can't say I blame them.	Моркарак всё ещё живёт в своей пещере на Изумрудном острове, и наши капитаны по-прежнему отказываются туда плыть. Не могу их винить.
-Morcarack is dead! The ship sails again on the next tide. My warlocks will want a word with you about the dragon's blood, but that can wait. Take this, for now.	Моркарак мёртв! Корабль отплывает со следующим приливом. Мои чернокнижники захотят поговорить с вами о драконьей крови, но это подождёт. А пока возьмите это.
-The ship is back on the Emerald Island route. Funny thing: the islanders have started asking us for protection.	Корабль снова ходит на Изумрудный остров. Забавно: островитяне начали просить у нас защиты.
-Slay Morcarack the Pitiless in its cave on Emerald Island and return to Tor Anwyn in Mount Nighon.	Убить Моркарака Безжалостного в его пещере на Изумрудном острове и вернуться к Тору Анвину на гору Нигон.
-Slew Morcarack the Pitiless	Убили Моркарака Безжалостного
-The renegades	Отступники
-You have proven yourselves friends of our kind, so hear this. Ilsingore, Yaardrake and Old Loeb have turned their backs on us. They think they can save our race by scattering across Jadame and raising tribes of their own. All they will do is give Quixote's butchers three easy targets, and teach them where the rest of us sleep.\n\nI will not have it. Find the three of them and end it. It is a dragon's task, but I would rather not spill the blood of my own kind myself.	Вы доказали, что вы друзья нашего рода, так слушайте. Ильсингор, Яардрейк и Старый Лоэб отвернулись от нас. Они думают, что спасут наш род, рассеявшись по Джадаму и основав собственные племена. А на деле лишь подарят мясникам Кихота три лёгкие цели и научат их, где спят остальные из нас.\n\nЯ этого не допущу. Найдите всех троих и положите этому конец. Это дело драконов, но я не хочу сам проливать кровь сородичей.
-The renegades still live. Every day they do, the hunters learn a little more about us.	Отступники всё ещё живы. С каждым днём охотники узнают о нас чуть больше.
-So it is done: Ilsingore, Yaardrake and Old Loeb are no more. It is a sad day for dragonkind, and a necessary one. Take this, and my thanks, for what they are worth from one who grieves.	Итак, свершилось: Ильсингора, Яардрейка и Старого Лоэба больше нет. Печальный день для драконьего рода, но необходимый. Примите это и мою благодарность - сколько бы она ни стоила от того, кто скорбит.
-We are fewer now, but we are one.	Нас стало меньше, но мы едины.
-Slay the renegade dragons Ilsingore, Yaardrake and Old Loeb and return to Deftclaw Redreaver in Garrote Gorge.	Убить драконов-отступников Ильсингора, Яардрейка и Старого Лоэба и вернуться к Дефтклоу Редриверу в ущелье Гаррот.
-Ended the renegade dragons for Deftclaw Redreaver	Покончили с драконами-отступниками ради Дефтклоу Редривера
-Lone dragons	Драконы-одиночки
-Good news, my friends: the dragons are quarrelling among themselves. Three of them, Ilsingore, Yaardrake and Old Loeb, have left Deftclaw's protection to make lairs of their own across Jadame. Alone, out of reach of their kin. Fair game, I'd say!\n\nBring them down, all three, and the Dragon Hunters will pay you as we pay our very best.	Хорошие новости, друзья мои: драконы грызутся между собой. Трое из них, Ильсингор, Яардрейк и Старый Лоэб, ушли из-под защиты Дефтклоу, чтобы устроить собственные логова по всему Джадаму. Одни, вдали от сородичей. Честная добыча, я бы сказал!\n\nДобудьте всех троих, и Охотники на драконов заплатят вам, как платим лучшим из нас.
-Three lone dragons, and not one of them hunted yet? My men are starting to talk.	Три дракона-одиночки, и ни один ещё не добыт? Мои люди начинают шептаться.
-All three! Ilsingore, Yaardrake and Old Loeb! The camp will be drinking to your names for a month. Here is your pay, every coin of it.	Все трое! Ильсингор, Яардрейк и Старый Лоэб! Лагерь целый месяц будет пить за ваши имена. Вот ваша плата, до последней монеты.
-Deftclaw's brood is smaller by three, and quieter for it.	Выводок Дефтклоу стал меньше на троих и тише на столько же.
-Slay the dragons Ilsingore, Yaardrake and Old Loeb and return to Sir Charles Quixote in Garrote Gorge.	Убить драконов Ильсингора, Яардрейка и Старого Лоэба и вернуться к сэру Чарльзу Кихоту в ущелье Гаррот.
-Hunted down three dragons for Sir Charles Quixote	Добыли трёх драконов для сэра Чарльза Кихота
-The Devil of Baa	Дьявол Баа
-The Devil of Baa still walks. I feel it in my meditations, like a stone in a shoe.	Дьявол Баа всё ещё бродит по миру. Я чувствую его в медитациях, как камешек в башмаке.
-The Devil of Baa is destroyed? Then the cult has lost its root as well as its voice. You have done what generations of my order could not. Accept this, with my deepest respect.	Дьявол Баа уничтожен? Значит, культ лишился не только голоса, но и корня. Вы сделали то, что не удавалось поколениям моего ордена. Примите это с моим глубочайшим уважением.
-My meditations are clear again. Thank you.	Мои медитации снова ясны. Благодарю вас.
-Destroyed the Devil of Baa	Уничтожили Дьявола Баа
-My researchers have been reading the wreck's logs. VARN didn't only carry colonists: it carried Sentinels, guardians built to hold the ship's vaults should the crew be lost. One of them still keeps its watch, and as long as it does, half of what the Ancients left us stays out of reach.\n\nIt will not stop, and it will not listen. Put an end to its watch.	Мои исследователи читают журналы с обломков. ВАРН вёз не только колонистов: на нём были Стражи, машины, созданные охранять хранилища корабля, если экипаж погибнет. Один из них до сих пор несёт свою вахту, и пока он её несёт, половина наследия Древних остаётся для нас недосягаемой.\n\nОн не остановится и не станет слушать. Положите конец его вахте.
-The Sentinel of Varn still keeps its watch. A thousand years of patience. We have less.	Страж Варна всё ещё несёт вахту. Тысяча лет терпения. У нас его меньше.
-The Sentinel has fallen? Then its watch is over, and the vaults are ours to study. Well done. You will find the reward worthy of the work.	Страж пал? Значит, его вахта окончена, и хранилища наши. Отлично. Награда будет достойна этой работы.
-The Sentinel's vaults keep my researchers busy day and night.	Хранилища Стража не дают моим исследователям покоя ни днём, ни ночью.
-Destroy the Sentinel of Varn.	Уничтожить Стража Варна.
-Ended the watch of the Sentinel of Varn	Окончили вахту Стража Варна
-The Sentinel of Varn	Страж Варна
-The admirals	Адмиралы
-I still hear those three admirals giving orders. Loudly. Do something about it.	Я всё ещё слышу, как эти трое адмиралов раздают приказы. Громко. Сделайте что-нибудь.
-All three of them! Regna has learned some manners at last. Here's your share, counted twice. Don't spend it all in one port.	Все трое! Наконец-то Регна научилась хорошим манерам. Вот ваша доля, пересчитанная дважды. Не спустите всё в одном порту.
-Business has never been better. Funny, that.	Дела никогда не шли лучше. Забавно, правда?
-Sank Regna's admirals for Dread Pirate Stanley	Потопили адмиралов Регны ради Ужасного пирата Стэнли
-The High Priest of Baa is only a voice. The cult prays to something, and that something has answered them: among the cultists in their temple in AvLee there are devils, and one of them they call the Devil of Baa and worship as their god made flesh.\n\nKill the priest, and the cult loses its voice. Leave the devil, and it will rise again, as weeds rise from a root. Destroy it.	Верховный жрец Баа - всего лишь голос. Культ молится чему-то, и это что-то им ответило: среди культистов в их храме в Эвли есть дьяволы, и одного из них они зовут Дьяволом Баа и почитают как своего бога во плоти.\n\nУбейте жреца - и культ лишится голоса. Оставьте дьявола - и он возродится, как сорняк из корня. Уничтожьте его.
-Destroy the Devil of Baa in the Temple of Baa in AvLee and return to Bartholomew Hume in Harmondale.	Уничтожить Дьявола Баа в храме Баа в Эвли и вернуться к Бартоломью Хьюму в Хармондейл.
-Regna has more admirals than it has ships these days, and every one of them thinks he should be the one giving the orders. Admiral Nelson, Admiral Clausewitz and Captain Zyrain are off Dagger Wound Island right now, on their ships, sending raiders against the lizardfolk villages. Lizards! There's no plunder in that, only glory for them and orders for me.\n\nThey get in my way, they take my cut, and they don't know when to keep their mouths shut. Send the three of them to the bottom, and there's a share of the Regnan treasury in it for you. A large share. Pirate's honour.	В Регне нынче адмиралов больше, чем кораблей, и каждый уверен, что приказы должен отдавать именно он. Адмирал Нельсон, адмирал Клаузевиц и капитан Зайрин прямо сейчас стоят на своих кораблях у острова Кинжальной Раны и шлют налётчиков на деревни ящеролюдей. Ящеры! Добычи там никакой, только слава им и приказы мне.\n\nОни мешают мне, забирают мою долю и не умеют держать язык за зубами. Отправьте всех троих на дно, и вас ждёт доля регнанской казны. Большая доля. Слово пирата.
-Slay Admiral Nelson, Admiral Clausewitz and Captain Zyrain on their ships off Dagger Wound Island and return to Dread Pirate Stanley in Regna.	Убить адмирала Нельсона, адмирала Клаузевица и капитана Зайрина на их кораблях у острова Кинжальной Раны и вернуться к Ужасному пирату Стэнли в Регну.
-The Wasp Queen	Королева ос
-Royal jelly from the workers' cells is good. The Queen's own is better than anything you've ever tasted, and worth more than its jar in gold. Every few years someone goes into the nest for it. You may have seen the last ones: their camp still stands in the canyon south of the hive, and nobody has come back to it.\n\nThe Queen is the problem. As long as she lives, the nest defends itself like an army. Kill her, and I'll pay you better than any of those poor souls would have earned.	Маточное молочко из сот рабочих ос - это хорошо. А молочко самой Королевы лучше всего, что вы когда-либо пробовали, и стоит больше своей банки золотом. Раз в несколько лет кто-нибудь отправляется за ним в гнездо. Последних вы, может, и видели: их лагерь до сих пор стоит в каньоне к югу от улья, и никто туда так и не вернулся.\n\nВся беда в Королеве. Пока она жива, гнездо защищается, как целая армия. Убейте её, и я заплачу вам больше, чем получил бы любой из тех бедолаг.
-The Queen still lives. The hum from the nest carries all the way to town on a quiet night.	Королева всё ещё жива. В тихую ночь гул гнезда слышно даже в городе.
-The Queen is dead? Then the nest is ours to harvest for years! Here's your pay, and more, for I'm in a generous mood today.	Королева мертва? Значит, гнездо наше на долгие годы! Вот ваша плата, и сверх того - у меня сегодня щедрое настроение.
-Business is sweet, my friends. Very sweet.	Дела идут сладко, друзья мои. Очень сладко.
-Slay the Wasp Queen in the Wasp Nest near Alvar and return to Schmecker in Alvar.	Убить Королеву ос в Осином гнезде близ Алвара и вернуться к Шмекеру в Алвар.
-Slew the Wasp Queen of Alvar	Убили Королеву ос Алвара
-The Pack Master	Вожак стаи
-Kill all the dire wolves you like: the packs will keep coming as long as the Pack Master lives. It's the biggest wolf I've ever tracked, and the cleverest. It keeps to the Dire Wolf Den near here and sends the young ones out to hunt.\n\nBring it down, and the roads around Ravenshore will be safe for a generation.	Убивайте лютых волков сколько угодно: стаи будут приходить, пока жив Вожак. Это самый большой волк, которого я когда-либо выслеживал, и самый хитрый. Он держится в Логове лютых волков неподалёку и посылает молодняк охотиться.\n\nУбейте его, и дороги вокруг Рейвеншора будут безопасны на целое поколение.
-The Pack Master still rules the den. I can hear it howling on still nights.	Вожак всё ещё правит логовом. В тихие ночи я слышу его вой.
-The Pack Master, dead! I'll believe it when I see the tracks stop... no, I believe you. Here, you've earned every coin.	Вожак мёртв! Поверю, когда перестану находить следы... нет, я вам верю. Вот, вы заслужили каждую монету.
-The packs are scattering. Without the old one, they're just wolves again.	Стаи разбредаются. Без старого вожака они просто волки.
-Slay the Pack Master in the Dire Wolf Den and return to Maddigan the Tracker in Ravenshore.	Убить Вожака стаи в Логове лютых волков и вернуться к Мэддигану Следопыту в Рейвеншор.
-Slew the Pack Master of the Dire Wolf Den	Убили Вожака стаи из Логова лютых волков
-Grognard the Great	Грогнард Великий
-A letter to Hairbaugh? Hairbaugh, of all people! He has lived in Harmondale for years... and he has been a goblin spy all along, waiting for the signal fires.\n\nThis Grognard the Great is the chief who drove the goblins into the castle in the first place. If the fires are lit, he will come in person, with his whole tribe. Should that happen, my lords, the chief himself must fall, or the goblins will never leave these lands.	Письмо Хэйрбо? Хэйрбо, подумать только! Он столько лет живёт в Хармондейле... и всё это время был гоблинским шпионом, ждущим сигнальных огней.\n\nЭтот Грогнард Великий - тот самый вождь, что загнал гоблинов в замок. Если огни зажгут, он явится сам, со всем своим племенем. Если так случится, господа, сам вождь должен пасть, иначе гоблины никогда не уйдут с этих земель.
-Grognard the Great still lives. Every goblin in the hills knows it, and so do the villagers.	Грогнард Великий всё ещё жив. Это знает каждый гоблин в холмах, и селяне тоже.
-Grognard is dead! Without him the tribe will scatter. Harmondale owes you, my lords - again.	Грогнард мёртв! Без него племя разбежится. Хармондейл снова у вас в долгу, господа.
-Not a goblin on the roads this week. I could get used to it.	На дорогах целую неделю ни одного гоблина. К этому можно привыкнуть.
-Slay Grognard the Great, the goblin chief, and return to the Butler in Harmondale.	Убить Грогнарда Великого, вождя гоблинов, и вернуться к дворецкому в Хармондейл.
-Slew Grognard the Great	Убили Грогнарда Великого
-The Druid Circlet	Венец друидов
-The stonehenges of Antagarich are not the only ones. Across the sea, in the Murmurwoods of Jadame, stands another circle, older than ours. Our oldest songs say the druids of that land kept a hall beneath it, and in it the Circlet of Power, worn by the first Grand Druid.\n\nNobody has sung of that land's druids for centuries. If the hall still stands, the Circlet may still be there. Find it and bring it to me: it belongs to the circle, not to the dark.	Каменные круги Антагарича - не единственные. За морем, в Шепчущих лесах Джадама, стоит другой круг, старше наших. Наши древнейшие песни говорят, что друиды той земли держали под ним чертог, а в нём - Венец Силы, который носил первый Великий друид.\n\nО друидах той земли не поют уже много веков. Если чертог ещё стоит, Венец может быть всё ещё там. Найдите его и принесите мне: он принадлежит кругу, а не тьме.
-The circle in the Murmurwoods guards its hall well. Look closely at the stones themselves.	Круг в Шепчущих лесах хорошо стережёт свой чертог. Присмотритесь к самим камням.
-The Circlet of Power... I can feel the old songs in it. The circle will keep it safe now, as it should have been kept all along. Accept the circle's thanks, and this.	Венец Силы... Я слышу в нём древние песни. Теперь круг сохранит его, как и следовало с самого начала. Примите благодарность круга и вот это.
-The Circlet rests with the circle. On quiet nights, I swear the stones sing.	Венец покоится у круга. Клянусь, тихими ночами камни поют.
-Find the Druid Circlet of Power beneath the stonehenge in the Murmurwoods of Jadame and bring it to Anthony Green in the Tularean Forest.	Найти Венец Силы друидов под каменным кругом в Шепчущих лесах Джадама и принести его Энтони Грину в Тулерийский лес.
-Returned the Druid Circlet of Power to the circle	Вернули кругу Венец Силы друидов
-The Dragon Riders	Наездники драконов
-The Dragon Towers keep the dragons off our towns, and someone wants them dark. The Dragon Riders: brigands who have tamed what should never be tamed, and who live in caves north-west of here. They raided our towns before the towers stood, and they mean to raid them again. They've already bought themselves a keep in the south to do it, and the keys to turn the towers off.\n\nGo to their caves and break them, every last rider. The Frozen Highlands will pay you well.	Драконьи башни не подпускают драконов к нашим городам, а кто-то хочет их погасить. Наездники драконов - разбойники, приручившие то, что приручать нельзя, - живут в пещерах к северо-западу отсюда. Они грабили наши города, пока не встали башни, и собираются грабить снова. Они уже купили себе крепость на юге и ключи, чтобы выключить башни.\n\nСтупайте в их пещеры и сломите их, всех до последнего наездника. Морозное нагорье щедро вам заплатит.
-The Dragon Riders still hold their caves. As long as they do, the towers are only as safe as their keys.	Наездники драконов всё ещё держат свои пещеры. Пока это так, башни в безопасности ровно настолько, насколько надёжно спрятаны их ключи.
-The Dragon Riders are broken! The towns can sleep again, and the towers can do their work. Take this, with the thanks of the Frozen Highlands.	Наездники драконов сломлены! Города снова могут спать спокойно, а башни - делать своё дело. Примите это с благодарностью Морозного нагорья.
-Not a rider seen in the sky since. The towers stand, and so do we.	С тех пор в небе ни одного наездника. Башни стоят, и мы тоже.
-Clear out the Caves of the Dragon Riders and return to Erik von Stromgard in Castle Stromgard.	Очистить Пещеры наездников драконов и вернуться к Эрику фон Стромгарду в замок Стромгард.
-Broke the Dragon Riders for Erik von Stromgard	Сломили Наездников драконов ради Эрика фон Стромгарда
-The false Prince	Ложный Принц
-One more thing about this Prince of Thieves. My agents say the rogues keep a man in their hideout who calls himself the Prince, wears his colours and gives his orders. A decoy, no doubt, while the real one hides elsewhere.\n\nBut a decoy who gives orders long enough becomes a leader. Should the real Prince fall, that one would simply take his place. Deal with him as well, and the rogues will have nobody left to follow.	Ещё кое-что об этом Принце воров. Мои агенты говорят, что воры держат в своём логове человека, который называет себя Принцем, носит его цвета и отдаёт его приказы. Подставное лицо, не иначе, пока настоящий прячется где-то ещё.\n\nНо подставное лицо, которое достаточно долго отдаёт приказы, становится вожаком. Падёт настоящий Принц - и этот просто займёт его место. Разберитесь и с ним, и ворам некого будет больше слушаться.
-The false Prince still holds the rogues' hideout. While he does, they have a leader in waiting.	Ложный Принц всё ещё держит логово воров. Пока это так, у них есть вожак про запас.
-The impostor is dead? Good. Now when the real Prince falls, there will be no one to pick up his crown. Here, for your thoroughness.	Самозванец мёртв? Хорошо. Теперь, когда падёт настоящий Принц, некому будет подобрать его корону. Вот, за вашу основательность.
-The rogues are quarrelling among themselves over who gives orders now. Exactly as it should be.	Воры грызутся между собой, решая, кто теперь отдаёт приказы. Именно так и должно быть.
-Defeat the false Prince of Thieves in the rogues' hideout in the Frozen Highlands and return to Lord Anthony Stone at Castle Stone.	Одолеть ложного Принца воров в логове воров на Морозном нагорье и вернуться к лорду Энтони Стоуну в замок Стоун.
-Unmasked and defeated the false Prince of Thieves	Разоблачили и одолели ложного Принца воров
-Most Wanted: a band of %d renegades (%s) who have turned on their own and now prey on the roads near here. Reward for the whole band: %d gold.	Особо разыскиваемые: банда из %d отступников (%s), предавших своих и теперь грабящих на окрестных дорогах. Награда за всю банду: %d золотых.
-Most Wanted: the renegade band (%s) is no more. Here is the reward for the band: %d gold.	Особо разыскиваемые: банды отступников (%s) больше нет. Вот награда за банду: %d золотых.
-Most Wanted: no renegades are wanted here until next month.	Особо разыскиваемые: до следующего месяца отступники здесь не разыскиваются.
-The renegade band is destroyed! Claim the Most Wanted reward at the town hall.	Банда отступников уничтожена! Получите награду за особо разыскиваемых в ратуше.
 
-# General/MMMWE_MonsterAbilities.lua:447
+# General/MMMWE_MonsterAbilities.lua:493
+Abilities (pack leader)	Способности (вожак)
+
+# General/MMMWE_MonsterAbilities.lua:493
 Abilities	Способности
 
 # General/MMMWE_Moon.lua:305
@@ -2011,6 +2022,18 @@ below the horizon	за горизонтом
 
 # General/MMMWE_Moon.lua:316
 ; skyline %.1f degrees	; линия горизонта %.1f градусов
+
+# General/MMMWE_MostWanted.lua:64
+Most Wanted: a band of %d renegades (%s) who have turned on their own and now prey on the roads near here. Reward for the whole band: %d gold.	Особо разыскиваемые: банда из %d отступников (%s), предавших своих и теперь грабящих на окрестных дорогах. Награда за всю банду: %d золотых.
+
+# General/MMMWE_MostWanted.lua:65
+Most Wanted: the renegade band (%s) is no more. Here is the reward for the band: %d gold.	Особо разыскиваемые: банды отступников (%s) больше нет. Вот награда за банду: %d золотых.
+
+# General/MMMWE_MostWanted.lua:66
+Most Wanted: no renegades are wanted here until next month.	Особо разыскиваемые: до следующего месяца отступники здесь не разыскиваются.
+
+# General/MMMWE_MostWanted.lua:166
+The renegade band is destroyed! Claim the Most Wanted reward at the town hall.	Банда отступников уничтожена! Получите награду за особо разыскиваемых в ратуше.
 
 # General/MMMWE_NewEnchantments.lua:117
 %s banishes %s	%s изгоняет: %s
@@ -2804,6 +2827,9 @@ class %d: family kind %d, stage %d, spell points	класс %d: семейство %d, ступень
 # General/MMMWE_Resources.lua:2538
 %s family, stage %d%s%s: %s%s	семейство %s, ступень %d%s%s: %s%s
 
+# General/MMMWE_SeasonalTrees.lua:115
+You pick an apple.	Вы срываете яблоко.
+
 # General/MMMWE_Shields.lua:42
 Small	Малый
 
@@ -2831,49 +2857,49 @@ no shield	нет щита
 # General/MMMWE_Shields.lua:275
 %s shield: block %.1f%% (missiles %.1f%%), power %d%%, extra dodge/recovery penalty %d	Щит (%s): блок %.1f%% (снаряды %.1f%%), сила %d%%, доп. штраф уклонения/восстановления %d
 
-# General/MMMWE_SiegeOfHarmondale.lua:98
+# General/MMMWE_SiegeOfHarmondale.lua:104
 A rider in the black of Castle Gloaming reins in beside you, his horse lathered.\n\n"Word from Kastore, my lords! The elves of AvLee and the knights of Erathia have made common cause. Bracada's wizards ride with them, and there are angels from Celeste in the sky over their camps. Their army is marching on Harmondale!\n\nThe Forge is sending what it can, but the castle is yours to hold. Every army they send must be broken - and quickly, before the next one comes."	Всадник в чёрном замка Глоаминг осаживает рядом с вами взмыленного коня.\n\n«Весть от Касторе, милорды! Эльфы Авли и рыцари Эратии заключили союз. С ними едут волшебники Бракады, а над их лагерями в небе - ангелы из Селесты. Их армия идёт на Хармондейл!\n\nКузня пришлёт что сможет, но удержать замок - ваше дело. Каждую армию, что они пошлют, нужно разбить - и быстро, прежде чем придёт следующая.»
 
-# General/MMMWE_SiegeOfHarmondale.lua:99
+# General/MMMWE_SiegeOfHarmondale.lua:105
 The alliance's army has reached Castle Harmondale! (wave %d of %d, %d days to destroy it)	Армия союза подошла к замку Хармондейл! (волна %d из %d, %d дн. на её уничтожение)
 
-# General/MMMWE_SiegeOfHarmondale.lua:100
+# General/MMMWE_SiegeOfHarmondale.lua:106
 The final siege: the whole alliance stands before Castle Harmondale! (%d days to destroy it)	Последняя осада: весь союз стоит у стен замка Хармондейл! (%d дн. на её уничтожение)
 
-# General/MMMWE_SiegeOfHarmondale.lua:101
+# General/MMMWE_SiegeOfHarmondale.lua:107
 The alliance's army at Harmondale is destroyed! Score: Dark side %d, alliance %d	Армия союза у Хармондейла уничтожена! Счёт: Тёмная сторона %d, союз %d
 
-# General/MMMWE_SiegeOfHarmondale.lua:102
+# General/MMMWE_SiegeOfHarmondale.lua:108
 Too late: the alliance's army withdrew from Harmondale on its own terms. Score: Dark side %d, alliance %d	Слишком поздно: армия союза отступила от Хармондейла на своих условиях. Счёт: Тёмная сторона %d, союз %d
 
-# General/MMMWE_SiegeOfHarmondale.lua:103
+# General/MMMWE_SiegeOfHarmondale.lua:109
 The alliance is broken!\n\nTheir last army lies in ruins before Castle Harmondale, and the survivors flee back to Erathia and AvLee. Kastore's laughter rings through the halls of Castle Gloaming: the Forge, and Harmondale, are safe - and the Dark side holds Antagarich's heart.\n\nFinal score: Dark side %d, alliance %d.	Союз сломлен!\n\nЕго последняя армия лежит в руинах у стен замка Хармондейл, а уцелевшие бегут назад в Эратию и Авли. Смех Касторе разносится по залам замка Глоаминг: Кузня и Хармондейл в безопасности, а сердце Антагарича принадлежит Тёмной стороне.\n\nИтоговый счёт: Тёмная сторона %d, союз %d.
 
-# General/MMMWE_SiegeOfHarmondale.lua:104
+# General/MMMWE_SiegeOfHarmondale.lua:110
 Harmondale has fallen.\n\nThe alliance's banners fly over the castle, and Erathia and AvLee celebrate a victory that will be sung of for years. The war is lost.\n\nFinal score: Dark side %d, alliance %d.	Хармондейл пал.\n\nНад замком реют знамёна союза, а Эратия и Авли празднуют победу, о которой будут петь годами. Война проиграна.\n\nИтоговый счёт: Тёмная сторона %d, союз %d.
 
-# General/MMMWE_SiegeOfHarmondale.lua:105
+# General/MMMWE_SiegeOfHarmondale.lua:111
 The war for Harmondale: Dark side %d, alliance %d. Wave %d of %d.%s	Война за Хармондейл: Тёмная сторона %d, союз %d. Волна %d из %d.%s
 
-# General/MMMWE_SiegeOfHarmondale.lua:106
+# General/MMMWE_SiegeOfHarmondale.lua:112
  The next army is expected in %d days.	 Следующую армию ждут через %d дн.
 
-# General/MMMWE_SiegeOfHarmondale.lua:107
+# General/MMMWE_SiegeOfHarmondale.lua:113
  An army stands at Castle Harmondale: %d days left to destroy it.	 У замка Хармондейл стоит армия: осталось %d дн., чтобы её уничтожить.
 
-# General/MMMWE_SiegeOfHarmondale.lua:108
+# General/MMMWE_SiegeOfHarmondale.lua:114
 A war party of the alliance!	Боевой отряд союза!
 
-# General/MMMWE_SiegeOfHarmondale.lua:109
+# General/MMMWE_SiegeOfHarmondale.lua:115
 The War	Война
 
-# General/MMMWE_SiegeOfHarmondale.lua:110
+# General/MMMWE_SiegeOfHarmondale.lua:116
 Every army they send is weaker than the last one they lost - or so I tell my officers. Keep Harmondale, and keep it fast: an army left standing for a week is a victory they will boast of.\n\n%s	Каждая армия, что они шлют, слабее той, что они потеряли, - так я говорю своим офицерам. Держите Хармондейл, и держите быстро: армия, простоявшая неделю, - это победа, которой они будут хвастаться.\n\n%s
 
-# General/MMMWE_SiegeOfHarmondale.lua:111
+# General/MMMWE_SiegeOfHarmondale.lua:117
 We won. The alliance will lick its wounds for a generation. Final score: Dark side %d, alliance %d.	Мы победили. Союз будет зализывать раны целое поколение. Итоговый счёт: Тёмная сторона %d, союз %d.
 
-# General/MMMWE_SiegeOfHarmondale.lua:112
+# General/MMMWE_SiegeOfHarmondale.lua:118
 Harmondale is lost, and the Forge with it soon enough, if they press on. Final score: Dark side %d, alliance %d.	Хармондейл потерян, а вскоре и Кузня, если они не остановятся. Итоговый счёт: Тёмная сторона %d, союз %d.
 
 # General/MMMWE_SpellBookInfo.lua:28
@@ -2993,89 +3019,410 @@ Threat %d%%	Угроза %d%%
 # General/MMMWE_UnarmedGM.lua:127
 %s strikes again!	%s бьёт ещё раз!
 
-# General/MMMWE_WildMagic.lua:168
+# General/MMMWE_WeaponReinforce.lua:263
+Heavy	
+
+# General/MMMWE_WeaponReinforce.lua:264
+Sharp	
+
+# General/MMMWE_WeaponReinforce.lua:265
+Arcane	
+
+# General/MMMWE_WeaponReinforce.lua:266
+Raw	
+
+# General/MMMWE_WeaponReinforce.lua:267
+Refined	
+
+# General/MMMWE_WeaponReinforce.lua:458
+Might, Intellect or Personality	
+
+# General/MMMWE_WeaponReinforce.lua:459
+Staff	
+
+# General/MMMWE_WeaponReinforce.lua:459
+Sword	
+
+# General/MMMWE_WeaponReinforce.lua:459
+Dagger	
+
+# General/MMMWE_WeaponReinforce.lua:460
+Axe	
+
+# General/MMMWE_WeaponReinforce.lua:460
+Spear	
+
+# General/MMMWE_WeaponReinforce.lua:460
+Bow	
+
+# General/MMMWE_WeaponReinforce.lua:460
+Mace	
+
+# General/MMMWE_WeaponReinforce.lua:482
+Intellect/Personality	
+
+# General/MMMWE_WeaponReinforce.lua:483
+Scaling: %s	
+
+# General/MMMWE_WeaponReinforce.lua:483
+Scaling: none	
+
+# General/MMMWE_WeaponReinforce.lua:485
+\nReinforced: +%d/%d	
+
+# General/MMMWE_WeaponReinforce.lua:487
+ (attack +%d)	
+
+# General/MMMWE_WeaponReinforce.lua:489
+\nInfusion: %s	
+
+# General/MMMWE_WeaponReinforce.lua:490
+\nRequires: %s\n%s	
+
+# General/MMMWE_WeaponReinforce.lua:573
+Iron	
+
+# General/MMMWE_WeaponReinforce.lua:573
+Siertal	
+
+# General/MMMWE_WeaponReinforce.lua:573
+Phylt	
+
+# General/MMMWE_WeaponReinforce.lua:573
+Kergar	
+
+# General/MMMWE_WeaponReinforce.lua:573
+Erudine	
+
+# General/MMMWE_WeaponReinforce.lua:573
+Stalt	
+
+# General/MMMWE_WeaponReinforce.lua:585
+Hold the weapon to reinforce (Shift: the bow).	
+
+# General/MMMWE_WeaponReinforce.lua:585
+No weapon in hand	
+
+# General/MMMWE_WeaponReinforce.lua:588, General/MMMWE_WeaponReinforce.lua:688
+The weapon must be identified first.	
+
+# General/MMMWE_WeaponReinforce.lua:588
+Not identified	
+
+# General/MMMWE_WeaponReinforce.lua:589, General/MMMWE_WeaponReinforce.lua:689
+The weapon is broken.	
+
+# General/MMMWE_WeaponReinforce.lua:589
+Broken	
+
+# General/MMMWE_WeaponReinforce.lua:591
+This weapon can't be reinforced.	
+
+# General/MMMWE_WeaponReinforce.lua:591
+Can't be reinforced	
+
+# General/MMMWE_WeaponReinforce.lua:593
+%s is fully reinforced.	
+
+# General/MMMWE_WeaponReinforce.lua:593
+Fully reinforced	
+
+# General/MMMWE_WeaponReinforce.lua:600, General/MMMWE_WeaponReinforce.lua:607
+Only a master smith can reinforce this weapon.	
+
+# General/MMMWE_WeaponReinforce.lua:600, General/MMMWE_WeaponReinforce.lua:607
+Master smiths only	
+
+# General/MMMWE_WeaponReinforce.lua:602
+This smith can reinforce up to +%d; a master smith goes further.	
+
+# General/MMMWE_WeaponReinforce.lua:603
+Up to +%d here	
+
+# General/MMMWE_WeaponReinforce.lua:621
+The smith reinforces %s to +%d for %d gold.	
+
+# General/MMMWE_WeaponReinforce.lua:623
+%s reinforces %s to +%d.	
+
+# General/MMMWE_WeaponReinforce.lua:636
++%d needs %d piece(s) of %s ore.	
+
+# General/MMMWE_WeaponReinforce.lua:638, General/MMMWE_WeaponReinforce.lua:824
+The smith asks %d gold for +%d.	
+
+# General/MMMWE_WeaponReinforce.lua:642
++%d needs %d pieces of %s ore (%d more in %s's backpack).	
+
+# General/MMMWE_WeaponReinforce.lua:678
+warm	
+
+# General/MMMWE_WeaponReinforce.lua:678
+blue	
+
+# General/MMMWE_WeaponReinforce.lua:678
+purple	
+
+# General/MMMWE_WeaponReinforce.lua:678
+green	
+
+# General/MMMWE_WeaponReinforce.lua:678
+diamond	
+
+# General/MMMWE_WeaponReinforce.lua:685
+Hold the weapon to infuse.	
+
+# General/MMMWE_WeaponReinforce.lua:690
+Famous weapons keep their own nature: they can't be infused.	
+
+# General/MMMWE_WeaponReinforce.lua:691
+A crossbow takes only a Raw infusion.	
+
+# General/MMMWE_WeaponReinforce.lua:692
+This weapon can't be infused.	
+
+# General/MMMWE_WeaponReinforce.lua:693
+%s is %s already.	
+
+# General/MMMWE_WeaponReinforce.lua:696
+That gem doesn't fit this infusion.	
+
+# General/MMMWE_WeaponReinforce.lua:698
+This weapon wants a gem worth at least %d gold.	
+
+# General/MMMWE_WeaponReinforce.lua:703
+%s needs a %s gem worth at least %d gold in %s's backpack.	
+
+# General/MMMWE_WeaponReinforce.lua:716
+The infusion costs %d gold.	
+
+# General/MMMWE_WeaponReinforce.lua:717
+The gem is gone.	
+
+# General/MMMWE_WeaponReinforce.lua:721
+%s is infused: %s (%s, %d gold).	
+
+# General/MMMWE_WeaponReinforce.lua:735
+The weapon in hand has no infusion.	
+
+# General/MMMWE_WeaponReinforce.lua:736
+Taking the infusion out costs %d gold.	
+
+# General/MMMWE_WeaponReinforce.lua:740
+%s is a standard weapon again.	
+
+# General/MMMWE_WeaponReinforce.lua:754
+Infusing a weapon in the field needs Repair at Master; a weapon shop's apprentice does it for gold.	
+
+# General/MMMWE_WeaponReinforce.lua:760
+%s infuses %s: %s.	
+
+# General/MMMWE_WeaponReinforce.lua:795, General/MMMWE_WeaponReinforce.lua:816
+Reinforce	
+
+# General/MMMWE_WeaponReinforce.lua:812
+Reinforce to +%d\n%s, %d gold	
+
+# General/MMMWE_WeaponReinforce.lua:823
+Nothing to reinforce.	
+
+# General/MMMWE_WeaponReinforce.lua:827
++%d needs %d pieces of %s ore in %s's backpack.	
+
+# General/MMMWE_Werewolves.lua:204
+The full moon rises over Blackshire... and the howling begins.	Над Блэкширом восходит полная луна... и начинается вой.
+
+# General/MMMWE_Werewolves.lua:289
+%s is free of the werewolf's curse	%s свободен от проклятия оборотня
+
+# General/MMMWE_Werewolves.lua:308
+%s has been bitten by a werewolf... the wound burns strangely.	%s укушен оборотнем... рана странно жжёт.
+
+# General/MMMWE_Werewolves.lua:350
+%s can only snarl: no spells under the full moon	%s может лишь рычать: под полной луной не до заклинаний
+
+# General/MMMWE_Werewolves.lua:400
+%s howls at the full moon!	%s воет на полную луну!
+
+# General/MMMWE_Werewolves.lua:402
+The beast in %s sleeps until the next full moon	Зверь в душе %s спит до следующего полнолуния
+
+# General/MMMWE_WildMagic.lua:180
 Sparks and colours burst from %s's hands	%s: с рук срываются разноцветные искры
 
-# General/MMMWE_WildMagic.lua:179
+# General/MMMWE_WildMagic.lua:191
 %s's spell rebounds on %s! (%d damage)	%s: заклинание отражается и бьёт по союзнику (%s)! (%d урона)
 
-# General/MMMWE_WildMagic.lua:183
+# General/MMMWE_WildMagic.lua:195
 %s feels strangely tipsy	%s: странное опьянение
 
-# General/MMMWE_WildMagic.lua:187
+# General/MMMWE_WildMagic.lua:199
 %s falls into a magical slumber	%s: магический сон
 
-# General/MMMWE_WildMagic.lua:191
+# General/MMMWE_WildMagic.lua:203
 %s ages a year in an instant	%s: мгновенно стареет на год
 
-# General/MMMWE_WildMagic.lua:197
+# General/MMMWE_WildMagic.lua:209
 Gold coins rain on the party! (+%d)	На отряд сыплется золото! (+%d)
 
-# General/MMMWE_WildMagic.lua:201
+# General/MMMWE_WildMagic.lua:213
 Some of the party's gold vanishes! (-%d)	Часть золота отряда исчезает! (-%d)
 
-# General/MMMWE_WildMagic.lua:206
+# General/MMMWE_WildMagic.lua:218
 %s's spell points well up	%s: мана восполняется до предела
 
-# General/MMMWE_WildMagic.lua:215
+# General/MMMWE_WildMagic.lua:227
 %s's spell tears open a rift!	%s: заклинание открывает разлом!
 
-# General/MMMWE_WildMagic.lua:220
+# General/MMMWE_WildMagic.lua:232
 Some of the party's food turns to dust	Часть еды отряда обращается в прах
 
-# General/MMMWE_WildMagic.lua:243
+# General/MMMWE_WildMagic.lua:255
 Wild magic! %s loses control of the spell	Дикая магия! %s: заклинание выходит из-под контроля
 
-# General/MMMWE_WildMagic.lua:251
+# General/MMMWE_WildMagic.lua:263
 %s's spell backfires! (%d damage)	%s: заклинание обращается против мага! (%d урона)
 
-# General/MMMWE_WildMagic.lua:254
+# General/MMMWE_WildMagic.lua:266
 %s's spell backfires! (cursed for %d minutes)	%s: заклинание обращается против мага! (проклятие на %d мин.)
 
-# General/MMMWE_WildMagic.lua:257
+# General/MMMWE_WildMagic.lua:269
 %s's spell backfires! (%s for %d minutes)	%s: заклинание обращается против мага! (%s на %d мин.)
 
-# General/MMMWE_WildMagic.lua:257
+# General/MMMWE_WildMagic.lua:269
 insane	безумие
 
-# General/MMMWE_WildMagic.lua:257
+# General/MMMWE_WildMagic.lua:269
 afraid	страх
 
-# General/MMMWE_WildMagic.lua:262
+# General/MMMWE_WildMagic.lua:274
 %s's spell backfires! (-%d spell points)	%s: заклинание обращается против мага! (-%d маны)
 
-# General/MMMWE_WildMagic.lua:266
+# General/MMMWE_WildMagic.lua:278
 %s's spell backfires! (%d damage, -%d Luck for %d minutes)	%s: заклинание обращается против мага! (%d урона, -%d Удачи на %d мин.)
 
-# General/MMMWE_WildMagic.lua:283
+# General/MMMWE_WildMagic.lua:295
 %s's spell surges with wild magic! (+%d spell points back)	%s: всплеск дикой магии усиливает заклинание! (+%d маны возвращено)
 
-# General/MMMWE_WildMagic.lua:287, General/MMMWE_WildMagic.lua:406
+# General/MMMWE_WildMagic.lua:299, General/MMMWE_WildMagic.lua:418
 %s's spell surges with wild magic! (skill %d -> %d)	%s: всплеск дикой магии усиливает заклинание! (навык %d -> %d)
 
-# General/MMMWE_WildMagic.lua:343
+# General/MMMWE_WildMagic.lua:355
 %s burns out its magic	%s: магия выгорает
 
-# General/MMMWE_WildMagic.lua:354
+# General/MMMWE_WildMagic.lua:366
 %s's spell rebounds on its allies	%s: заклинание бьёт по своим
 
-# General/MMMWE_WildMagic.lua:358
+# General/MMMWE_WildMagic.lua:370
 %s wanders off in a daze	%s: бродит в замешательстве
 
-# General/MMMWE_WildMagic.lua:362
+# General/MMMWE_WildMagic.lua:374
 %s draws strength from the wild magic	%s: черпает силы из дикой магии
 
-# General/MMMWE_WildMagic.lua:366
+# General/MMMWE_WildMagic.lua:378
 %s is healed by the wild magic	%s: дикая магия исцеляет раны
 
-# General/MMMWE_WildMagic.lua:369
+# General/MMMWE_WildMagic.lua:381
 %s's spell bursts into harmless sparks	%s: заклинание рассыпается безвредными искрами
 
-# General/MMMWE_WildMagic.lua:378
+# General/MMMWE_WildMagic.lua:390
 %s's spell backfires!	%s: заклинание обращается против мага!
 
-# General/MMMWE_WildMagic.lua:417
+# General/MMMWE_WildMagic.lua:429
 %s's spell fizzles	%s: заклинание срывается
+
+# Global/MMMWE_BankLoans.lua:136
+[The clerk counts out %d gold] Sign here. You owe the bank %d gold, due by %s. Repay at any of our banks. A word of advice: the bank always collects.	[Служащий отсчитывает %d золотых] Подпишите здесь. Вы должны банку %d золотых, срок - до %s. Вернуть можно в любом нашем банке. И совет: банк всегда своё получает.
+
+# Global/MMMWE_BankLoans.lua:146
+You owe %d gold, and you have only %d with you and %d in your account.	Вы должны %d золотых, а у вас с собой только %d и на счету %d.
+
+# Global/MMMWE_BankLoans.lua:154, Global/MMMWE_BankLoans.lua:166
+The loan is repaid in full: %d gold. It is a pleasure to do business with you.	Ссуда погашена полностью: %d золотых. Приятно иметь с вами дело.
+
+# Global/MMMWE_BankLoans.lua:168
+%d gold paid. You still owe %d gold.	Уплачено %d золотых. Вы ещё должны %d золотых.
+
+# Global/MMMWE_BankLoans.lua:182
+You already have %d deposits with us. Wait until one of them ends.	У вас уже %d вкладов у нас. Подождите, пока какой-нибудь из них закончится.
+
+# Global/MMMWE_BankLoans.lua:190
+%d gold deposited for %d month(s). On %s, %d gold will go into your account.	%d золотых положено на %d мес. %s на ваш счёт поступит %d золотых.
+
+# Global/MMMWE_BankLoans.lua:207
+%d deposit(s) closed before their term: %d gold back, without interest.	Закрыто досрочно вкладов: %d. Возвращено %d золотых, без процентов.
+
+# Global/MMMWE_BankLoans.lua:219
+Our terms for you here: loans up to %d gold for %d months at %s%% a year; term deposits at %s%% (1 month), %s%% (3), %s%% (6), %s%% (12) a year.	Наши условия для вас здесь: ссуды до %d золотых на %d мес. под %s%% годовых; срочные вклады под %s%% (1 месяц), %s%% (3), %s%% (6), %s%% (12) годовых.
+
+# Global/MMMWE_BankLoans.lua:222
+With your reputation hereabouts, the bank lends you nothing.	С вашей репутацией в этих краях банк ничего вам не одолжит.
+
+# Global/MMMWE_BankLoans.lua:227
+Your loan is OVERDUE: %d gold, and it grows every week.	Ваша ссуда ПРОСРОЧЕНА: %d золотых, и долг растёт каждую неделю.
+
+# Global/MMMWE_BankLoans.lua:228
+Your loan: %d gold, due by %s.	Ваша ссуда: %d золотых, срок - до %s.
+
+# Global/MMMWE_BankLoans.lua:232
+Deposit: %d gold for %d month(s), %d gold on %s.	Вклад: %d золотых на %d мес., %d золотых к %s.
+
+# Global/MMMWE_BankLoans.lua:242
+Loans and term deposits, at your service. Every bank of ours keeps the same books.	Ссуды и срочные вклады к вашим услугам. Во всех наших банках одни и те же книги.
+
+# Global/MMMWE_BankLoans.lua:256
+Loans	Ссуды
+
+# Global/MMMWE_BankLoans.lua:257
+Term deposits	Срочные вклады
+
+# Global/MMMWE_BankLoans.lua:258
+Our terms and your accounts	Наши условия и ваши счета
+
+# Global/MMMWE_BankLoans.lua:265
+Borrow %d gold	Занять %d золотых
+
+# Global/MMMWE_BankLoans.lua:271
+Ask for a loan	Попросить ссуду
+
+# Global/MMMWE_BankLoans.lua:272
+I am sorry. With your reputation hereabouts, the bank cannot lend you anything.	Сожалею. С вашей репутацией в этих краях банк ничего не может вам одолжить.
+
+# Global/MMMWE_BankLoans.lua:276
+Repay everything (%d gold)	Вернуть всё (%d золотых)
+
+# Global/MMMWE_BankLoans.lua:281
+Pay what I carry (%d gold)	Отдать, что есть с собой (%d золотых)
+
+# Global/MMMWE_BankLoans.lua:284, Global/MMMWE_BankLoans.lua:298, Global/MMMWE_BankLoans.lua:313, Global/MMMWE_SmithApprentice.lua:174
+Back	Назад
+
+# Global/MMMWE_BankLoans.lua:289
+%d month(s) at %s%% a year	%d мес. под %s%% годовых
+
+# Global/MMMWE_BankLoans.lua:295
+Close my deposits early	Закрыть вклады досрочно
+
+# Global/MMMWE_BankLoans.lua:304
+Deposit %d gold	Положить %d золотых
+
+# Global/MMMWE_BankLoans.lua:310
+Deposit all my gold (%d)	Положить всё золото (%d)
+
+# Global/MMMWE_BankLoans.lua:320
+Bank Clerk	Банковский служащий
+
+# Global/MMMWE_BankLoans.lua:401
+A term deposit has ended: %d gold went into your bank account.	Срочный вклад закончился: %d золотых поступило на ваш банковский счёт.
+
+# Global/MMMWE_BankLoans.lua:410
+Your loan fell due: the bank took %d gold from your savings.	Срок ссуды истёк: банк забрал %d золотых из ваших сбережений.
+
+# Global/MMMWE_BankLoans.lua:415
+Your loan is overdue! The bank took %d gold from your savings; %d gold is still owed.	Ваша ссуда просрочена! Банк забрал %d золотых из ваших сбережений; долг - ещё %d золотых.
+
+# Global/MMMWE_BankLoans.lua:497
+Debt collectors from the bank are after you: you owe %d gold!	За вами идут сборщики долгов банка: вы должны %d золотых!
 
 # Global/MMMWE_BlackMarket.lua:118 plural, English plural: No questions asked: %d gold for %d items, %s.
 No questions asked: %d gold for %d item, %s.	Без лишних вопросов: %d золотых за %d вещь, %s.|Без лишних вопросов: %d золотых за %d вещи, %s.|Без лишних вопросов: %d золотых за %d вещей, %s.
@@ -3089,14 +3436,401 @@ You carry nothing I'd call merchandise, %s.	У тебя нет ничего, что я назвал бы т
 # Global/MMMWE_BlackMarket.lua:134
 Sell stolen goods	Продать краденое
 
-# Global/MMMWE_CombatLog.lua:232
+# Global/MMMWE_BossQuests.lua:76
+Speaker for the Dead	Говорящая с мёртвыми
+
+# Global/MMMWE_BossQuests.lua:77
+There is one more thing, my lords, and I hardly know how to put it. Since the goblins took the castle, a woman in black has been seen on the highest battlements at night. The villagers call her the Speaker for the Dead.\n\nShe talks to the old lords of Harmondale who lie beneath the keep, and on some nights they answer her. And walk. The goblins won't go up there, and neither will anyone with sense. A castle whose dead won't stay buried is a poor gift for its new lords. If you could see her off the battlements, for good...	Есть ещё одно дело, господа, и я даже не знаю, как о нём сказать. С тех пор как замок заняли гоблины, по ночам на самой высокой стене видят женщину в чёрном. Селяне зовут её Говорящей с мёртвыми.\n\nОна беседует со старыми лордами Хармондейла, что покоятся под замком, и в иные ночи они ей отвечают. И встают. Гоблины туда не суются, как и любой здравомыслящий человек. Замок, чьи мертвецы не лежат в могилах, - скверный подарок новым хозяевам. Если бы вы прогнали её со стен, раз и навсегда...
+
+# Global/MMMWE_BossQuests.lua:78
+She is still up there. On a still night you can hear her calling the old lords by name. Please, before all of them answer.	Она всё ещё там. В тихую ночь слышно, как она зовёт старых лордов по именам. Прошу вас, пока не ответили все.
+
+# Global/MMMWE_BossQuests.lua:79
+The tower is quiet! The first quiet night in years, the villagers say, and the old lords of Harmondale can rest at last. This was set aside for the castle's repairs, but I can think of no better use for it.	На башне тихо! Первая спокойная ночь за многие годы, говорят селяне, и старые лорды Хармондейла наконец обрели покой. Эти деньги были отложены на ремонт замка, но лучшего применения им я не вижу.
+
+# Global/MMMWE_BossQuests.lua:80
+Not a sound from the tower since you went up there, my lords. Not a single one.	С тех пор как вы поднимались на башню, оттуда ни звука, господа. Ни единого.
+
+# Global/MMMWE_BossQuests.lua:81
+Slay the Speaker for the Dead atop Castle Harmondale and return to the Butler.	Убить Говорящую с мёртвыми на стенах замка Хармондейл и вернуться к дворецкому.
+
+# Global/MMMWE_BossQuests.lua:82
+Laid the dead of Castle Harmondale to rest	Упокоили мёртвых замка Хармондейл
+
+# Global/MMMWE_BossQuests.lua:98
+The Mega-Dragon	Мега-дракон
+
+# Global/MMMWE_BossQuests.lua:99
+You want to know why they call me the Slayer? I've killed every kind of beast there is but one. In the Land of the Giants lives a dragon older and bigger than any other: the Mega-Dragon. I went after it when I was young and foolish, and I came back with half my company.\n\nI've trained Grand Masters since, but none who could finish what I started. Kill it, and I'll show you what lies beyond Grand Master in Armsmaster, years before any other teacher would let you near it.	Хотите знать, почему меня зовут Убийцей? Я убивал всех тварей, какие есть на свете, кроме одной. В Земле великанов живёт дракон, древнее и больше всех прочих, - Мега-дракон. Я пошёл на него молодым и глупым и вернулся с половиной отряда.\n\nС тех пор я выучил немало грандмастеров, но ни один не смог закончить начатое мной. Убейте его, и я покажу вам, что лежит за пределом грандмастерства в Оружейном деле, на годы раньше, чем подпустил бы вас к этому любой другой учитель.
+
+# Global/MMMWE_BossQuests.lua:100
+The Mega-Dragon still lives. I'd know if it didn't: every warrior in Antagarich would be talking of nothing else.	Мега-дракон всё ещё жив. Я бы знал, если бы это было не так: все воины Антагарича только об этом бы и говорили.
+
+# Global/MMMWE_BossQuests.lua:101
+You did it. You actually did it! Then you've earned the Slayer's Way. Any of you who is a Grand Master of Armsmaster can learn it from me, whatever your rank or your years. Ask me about it.	Вы сделали это. Вы действительно это сделали! Значит, вы заслужили Путь Убийцы. Любой из вас, кто стал грандмастером Оружейного дела, может перенять его у меня, каким бы ни был его ранг и возраст. Спросите меня о нём.
+
+# Global/MMMWE_BossQuests.lua:102
+The Mega-Dragon is dead. I'm still getting used to the thought.	Мега-дракон мёртв. Я всё ещё привыкаю к этой мысли.
+
+# Global/MMMWE_BossQuests.lua:103
+Slay the Mega-Dragon in the Land of the Giants and return to Lasiter the Slayer.	Убить Мега-дракона в Земле великанов и вернуться к Ласитеру Убийце.
+
+# Global/MMMWE_BossQuests.lua:104
+Slew the Mega-Dragon	Убили Мега-дракона
+
+# Global/MMMWE_BossQuests.lua:117
+%s, you walk the Slayer's Way already. I have nothing more to teach you.	%s, ты уже идёшь Путём Убийцы. Мне больше нечему тебя учить.
+
+# Global/MMMWE_BossQuests.lua:133
+The Slayer's Way isn't open to you yet, %s: %s.	Путь Убийцы тебе пока закрыт, %s: %s.
+
+# Global/MMMWE_BossQuests.lua:138, Global/MMMWE_LegendaryTeachers.lua:55
+%s is now %s in %s.%s	%s теперь — %s в навыке %s.%s
+
+# Global/MMMWE_BossQuests.lua:146
+The Slayer's Way	Путь Убийцы
+
+# Global/MMMWE_BossQuests.lua:177
+Morcarack	Моркарак
+
+# Global/MMMWE_BossQuests.lua:178
+Our ship sails from Nighon to Emerald Island, for what the island grows and what its people will sell to anyone who pays. Or it did, until Morcarack the Pitiless burned it to the waterline.\n\nThe islanders love that red dragon, you know. It keeps the pirates off their shores, they say. I say a dragon that burns ships doesn't ask whose they are. Kill it, and the sea to Emerald Island is ours. If the pirates come back after that, the islanders will learn who their real friends are.	Наш корабль ходит из Нигона на Изумрудный остров - за тем, что растёт на острове, и за тем, что его жители продадут любому, кто заплатит. Ходил, пока Моркарак Безжалостный не сжёг его до самой ватерлинии.\n\nОстровитяне любят этого красного дракона, знаете ли. Говорят, он отгоняет пиратов от их берегов. А я скажу, что дракон, который жжёт корабли, не спрашивает, чьи они. Убейте его, и море до Изумрудного острова станет нашим. А если потом вернутся пираты, островитяне узнают, кто их настоящие друзья.
+
+# Global/MMMWE_BossQuests.lua:179
+Morcarack still lives in its cave on Emerald Island, and our captains still refuse to sail there. I can't say I blame them.	Моркарак всё ещё живёт в своей пещере на Изумрудном острове, и наши капитаны по-прежнему отказываются туда плыть. Не могу их винить.
+
+# Global/MMMWE_BossQuests.lua:180
+Morcarack is dead! The ship sails again on the next tide. My warlocks will want a word with you about the dragon's blood, but that can wait. Take this, for now.	Моркарак мёртв! Корабль отплывает со следующим приливом. Мои чернокнижники захотят поговорить с вами о драконьей крови, но это подождёт. А пока возьмите это.
+
+# Global/MMMWE_BossQuests.lua:181
+The ship is back on the Emerald Island route. Funny thing: the islanders have started asking us for protection.	Корабль снова ходит на Изумрудный остров. Забавно: островитяне начали просить у нас защиты.
+
+# Global/MMMWE_BossQuests.lua:182
+Slay Morcarack the Pitiless in its cave on Emerald Island and return to Tor Anwyn in Mount Nighon.	Убить Моркарака Безжалостного в его пещере на Изумрудном острове и вернуться к Тору Анвину на гору Нигон.
+
+# Global/MMMWE_BossQuests.lua:183
+Slew Morcarack the Pitiless	Убили Моркарака Безжалостного
+
+# Global/MMMWE_BossQuests.lua:201
+The renegades	Отступники
+
+# Global/MMMWE_BossQuests.lua:202
+You have proven yourselves friends of our kind, so hear this. Ilsingore, Yaardrake and Old Loeb have turned their backs on us. They think they can save our race by scattering across Jadame and raising tribes of their own. All they will do is give Quixote's butchers three easy targets, and teach them where the rest of us sleep.\n\nI will not have it. Find the three of them and end it. It is a dragon's task, but I would rather not spill the blood of my own kind myself.	Вы доказали, что вы друзья нашего рода, так слушайте. Ильсингор, Яардрейк и Старый Лоэб отвернулись от нас. Они думают, что спасут наш род, рассеявшись по Джадаму и основав собственные племена. А на деле лишь подарят мясникам Кихота три лёгкие цели и научат их, где спят остальные из нас.\n\nЯ этого не допущу. Найдите всех троих и положите этому конец. Это дело драконов, но я не хочу сам проливать кровь сородичей.
+
+# Global/MMMWE_BossQuests.lua:203
+The renegades still live. Every day they do, the hunters learn a little more about us.	Отступники всё ещё живы. С каждым днём охотники узнают о нас чуть больше.
+
+# Global/MMMWE_BossQuests.lua:204
+So it is done: Ilsingore, Yaardrake and Old Loeb are no more. It is a sad day for dragonkind, and a necessary one. Take this, and my thanks, for what they are worth from one who grieves.	Итак, свершилось: Ильсингора, Яардрейка и Старого Лоэба больше нет. Печальный день для драконьего рода, но необходимый. Примите это и мою благодарность - сколько бы она ни стоила от того, кто скорбит.
+
+# Global/MMMWE_BossQuests.lua:205
+We are fewer now, but we are one.	Нас стало меньше, но мы едины.
+
+# Global/MMMWE_BossQuests.lua:206
+Slay the renegade dragons Ilsingore, Yaardrake and Old Loeb and return to Deftclaw Redreaver in Garrote Gorge.	Убить драконов-отступников Ильсингора, Яардрейка и Старого Лоэба и вернуться к Дефтклоу Редриверу в ущелье Гаррот.
+
+# Global/MMMWE_BossQuests.lua:207
+Ended the renegade dragons for Deftclaw Redreaver	Покончили с драконами-отступниками ради Дефтклоу Редривера
+
+# Global/MMMWE_BossQuests.lua:220
+Lone dragons	Драконы-одиночки
+
+# Global/MMMWE_BossQuests.lua:221
+Good news, my friends: the dragons are quarrelling among themselves. Three of them, Ilsingore, Yaardrake and Old Loeb, have left Deftclaw's protection to make lairs of their own across Jadame. Alone, out of reach of their kin. Fair game, I'd say!\n\nBring them down, all three, and the Dragon Hunters will pay you as we pay our very best.	Хорошие новости, друзья мои: драконы грызутся между собой. Трое из них, Ильсингор, Яардрейк и Старый Лоэб, ушли из-под защиты Дефтклоу, чтобы устроить собственные логова по всему Джадаму. Одни, вдали от сородичей. Честная добыча, я бы сказал!\n\nДобудьте всех троих, и Охотники на драконов заплатят вам, как платим лучшим из нас.
+
+# Global/MMMWE_BossQuests.lua:222
+Three lone dragons, and not one of them hunted yet? My men are starting to talk.	Три дракона-одиночки, и ни один ещё не добыт? Мои люди начинают шептаться.
+
+# Global/MMMWE_BossQuests.lua:223
+All three! Ilsingore, Yaardrake and Old Loeb! The camp will be drinking to your names for a month. Here is your pay, every coin of it.	Все трое! Ильсингор, Яардрейк и Старый Лоэб! Лагерь целый месяц будет пить за ваши имена. Вот ваша плата, до последней монеты.
+
+# Global/MMMWE_BossQuests.lua:224
+Deftclaw's brood is smaller by three, and quieter for it.	Выводок Дефтклоу стал меньше на троих и тише на столько же.
+
+# Global/MMMWE_BossQuests.lua:225
+Slay the dragons Ilsingore, Yaardrake and Old Loeb and return to Sir Charles Quixote in Garrote Gorge.	Убить драконов Ильсингора, Яардрейка и Старого Лоэба и вернуться к сэру Чарльзу Кихоту в ущелье Гаррот.
+
+# Global/MMMWE_BossQuests.lua:226
+Hunted down three dragons for Sir Charles Quixote	Добыли трёх драконов для сэра Чарльза Кихота
+
+# Global/MMMWE_BossQuests.lua:242
+The Devil of Baa	Дьявол Баа
+
+# Global/MMMWE_BossQuests.lua:243
+The High Priest of Baa is only a voice. The cult prays to something, and that something has answered them: among the cultists in their temple in AvLee there are devils, and one of them they call the Devil of Baa and worship as their god made flesh.\n\nKill the priest, and the cult loses its voice. Leave the devil, and it will rise again, as weeds rise from a root. Destroy it.	Верховный жрец Баа - всего лишь голос. Культ молится чему-то, и это что-то им ответило: среди культистов в их храме в Эвли есть дьяволы, и одного из них они зовут Дьяволом Баа и почитают как своего бога во плоти.\n\nУбейте жреца - и культ лишится голоса. Оставьте дьявола - и он возродится, как сорняк из корня. Уничтожьте его.
+
+# Global/MMMWE_BossQuests.lua:244
+The Devil of Baa still walks. I feel it in my meditations, like a stone in a shoe.	Дьявол Баа всё ещё бродит по миру. Я чувствую его в медитациях, как камешек в башмаке.
+
+# Global/MMMWE_BossQuests.lua:245
+The Devil of Baa is destroyed? Then the cult has lost its root as well as its voice. You have done what generations of my order could not. Accept this, with my deepest respect.	Дьявол Баа уничтожен? Значит, культ лишился не только голоса, но и корня. Вы сделали то, что не удавалось поколениям моего ордена. Примите это с моим глубочайшим уважением.
+
+# Global/MMMWE_BossQuests.lua:246
+My meditations are clear again. Thank you.	Мои медитации снова ясны. Благодарю вас.
+
+# Global/MMMWE_BossQuests.lua:247
+Destroy the Devil of Baa in the Temple of Baa in AvLee and return to Bartholomew Hume in Harmondale.	Уничтожить Дьявола Баа в храме Баа в Эвли и вернуться к Бартоломью Хьюму в Хармондейл.
+
+# Global/MMMWE_BossQuests.lua:248
+Destroyed the Devil of Baa	Уничтожили Дьявола Баа
+
+# Global/MMMWE_BossQuests.lua:258
+My researchers have been reading the wreck's logs. VARN didn't only carry colonists: it carried Sentinels, guardians built to hold the ship's vaults should the crew be lost. One of them still keeps its watch, and as long as it does, half of what the Ancients left us stays out of reach.\n\nIt will not stop, and it will not listen. Put an end to its watch.	Мои исследователи читают журналы с обломков. ВАРН вёз не только колонистов: на нём были Стражи, машины, созданные охранять хранилища корабля, если экипаж погибнет. Один из них до сих пор несёт свою вахту, и пока он её несёт, половина наследия Древних остаётся для нас недосягаемой.\n\nОн не остановится и не станет слушать. Положите конец его вахте.
+
+# Global/MMMWE_BossQuests.lua:259
+The Sentinel of Varn still keeps its watch. A thousand years of patience. We have less.	Страж Варна всё ещё несёт вахту. Тысяча лет терпения. У нас его меньше.
+
+# Global/MMMWE_BossQuests.lua:260
+The Sentinel has fallen? Then its watch is over, and the vaults are ours to study. Well done. You will find the reward worthy of the work.	Страж пал? Значит, его вахта окончена, и хранилища наши. Отлично. Награда будет достойна этой работы.
+
+# Global/MMMWE_BossQuests.lua:261
+The Sentinel's vaults keep my researchers busy day and night.	Хранилища Стража не дают моим исследователям покоя ни днём, ни ночью.
+
+# Global/MMMWE_BossQuests.lua:262
+Destroy the Sentinel of Varn.	Уничтожить Стража Варна.
+
+# Global/MMMWE_BossQuests.lua:263
+Ended the watch of the Sentinel of Varn	Окончили вахту Стража Варна
+
+# Global/MMMWE_BossQuests.lua:267
+The Sentinel of Varn	Страж Варна
+
+# Global/MMMWE_BossQuests.lua:310
+The admirals	Адмиралы
+
+# Global/MMMWE_BossQuests.lua:311
+Regna has more admirals than it has ships these days, and every one of them thinks he should be the one giving the orders. Admiral Nelson, Admiral Clausewitz and Captain Zyrain are off Dagger Wound Island right now, on their ships, sending raiders against the lizardfolk villages. Lizards! There's no plunder in that, only glory for them and orders for me.\n\nThey get in my way, they take my cut, and they don't know when to keep their mouths shut. Send the three of them to the bottom, and there's a share of the Regnan treasury in it for you. A large share. Pirate's honour.	В Регне нынче адмиралов больше, чем кораблей, и каждый уверен, что приказы должен отдавать именно он. Адмирал Нельсон, адмирал Клаузевиц и капитан Зайрин прямо сейчас стоят на своих кораблях у острова Кинжальной Раны и шлют налётчиков на деревни ящеролюдей. Ящеры! Добычи там никакой, только слава им и приказы мне.\n\nОни мешают мне, забирают мою долю и не умеют держать язык за зубами. Отправьте всех троих на дно, и вас ждёт доля регнанской казны. Большая доля. Слово пирата.
+
+# Global/MMMWE_BossQuests.lua:312
+I still hear those three admirals giving orders. Loudly. Do something about it.	Я всё ещё слышу, как эти трое адмиралов раздают приказы. Громко. Сделайте что-нибудь.
+
+# Global/MMMWE_BossQuests.lua:313
+All three of them! Regna has learned some manners at last. Here's your share, counted twice. Don't spend it all in one port.	Все трое! Наконец-то Регна научилась хорошим манерам. Вот ваша доля, пересчитанная дважды. Не спустите всё в одном порту.
+
+# Global/MMMWE_BossQuests.lua:314
+Business has never been better. Funny, that.	Дела никогда не шли лучше. Забавно, правда?
+
+# Global/MMMWE_BossQuests.lua:315
+Slay Admiral Nelson, Admiral Clausewitz and Captain Zyrain on their ships off Dagger Wound Island and return to Dread Pirate Stanley in Regna.	Убить адмирала Нельсона, адмирала Клаузевица и капитана Зайрина на их кораблях у острова Кинжальной Раны и вернуться к Ужасному пирату Стэнли в Регну.
+
+# Global/MMMWE_BossQuests.lua:316
+Sank Regna's admirals for Dread Pirate Stanley	Потопили адмиралов Регны ради Ужасного пирата Стэнли
+
+# Global/MMMWE_BossQuests.lua:330
+The Wasp Queen	Королева ос
+
+# Global/MMMWE_BossQuests.lua:331
+Royal jelly from the workers' cells is good. The Queen's own is better than anything you've ever tasted, and worth more than its jar in gold. Every few years someone goes into the nest for it. You may have seen the last ones: their camp still stands in the canyon south of the hive, and nobody has come back to it.\n\nThe Queen is the problem. As long as she lives, the nest defends itself like an army. Kill her, and I'll pay you better than any of those poor souls would have earned.	Маточное молочко из сот рабочих ос - это хорошо. А молочко самой Королевы лучше всего, что вы когда-либо пробовали, и стоит больше своей банки золотом. Раз в несколько лет кто-нибудь отправляется за ним в гнездо. Последних вы, может, и видели: их лагерь до сих пор стоит в каньоне к югу от улья, и никто туда так и не вернулся.\n\nВся беда в Королеве. Пока она жива, гнездо защищается, как целая армия. Убейте её, и я заплачу вам больше, чем получил бы любой из тех бедолаг.
+
+# Global/MMMWE_BossQuests.lua:332
+The Queen still lives. The hum from the nest carries all the way to town on a quiet night.	Королева всё ещё жива. В тихую ночь гул гнезда слышно даже в городе.
+
+# Global/MMMWE_BossQuests.lua:333
+The Queen is dead? Then the nest is ours to harvest for years! Here's your pay, and more, for I'm in a generous mood today.	Королева мертва? Значит, гнездо наше на долгие годы! Вот ваша плата, и сверх того - у меня сегодня щедрое настроение.
+
+# Global/MMMWE_BossQuests.lua:334
+Business is sweet, my friends. Very sweet.	Дела идут сладко, друзья мои. Очень сладко.
+
+# Global/MMMWE_BossQuests.lua:335
+Slay the Wasp Queen in the Wasp Nest near Alvar and return to Schmecker in Alvar.	Убить Королеву ос в Осином гнезде близ Алвара и вернуться к Шмекеру в Алвар.
+
+# Global/MMMWE_BossQuests.lua:336
+Slew the Wasp Queen of Alvar	Убили Королеву ос Алвара
+
+# Global/MMMWE_BossQuests.lua:350
+The Pack Master	Вожак стаи
+
+# Global/MMMWE_BossQuests.lua:351
+Kill all the dire wolves you like: the packs will keep coming as long as the Pack Master lives. It's the biggest wolf I've ever tracked, and the cleverest. It keeps to the Dire Wolf Den near here and sends the young ones out to hunt.\n\nBring it down, and the roads around Ravenshore will be safe for a generation.	Убивайте лютых волков сколько угодно: стаи будут приходить, пока жив Вожак. Это самый большой волк, которого я когда-либо выслеживал, и самый хитрый. Он держится в Логове лютых волков неподалёку и посылает молодняк охотиться.\n\nУбейте его, и дороги вокруг Рейвеншора будут безопасны на целое поколение.
+
+# Global/MMMWE_BossQuests.lua:352
+The Pack Master still rules the den. I can hear it howling on still nights.	Вожак всё ещё правит логовом. В тихие ночи я слышу его вой.
+
+# Global/MMMWE_BossQuests.lua:353
+The Pack Master, dead! I'll believe it when I see the tracks stop... no, I believe you. Here, you've earned every coin.	Вожак мёртв! Поверю, когда перестану находить следы... нет, я вам верю. Вот, вы заслужили каждую монету.
+
+# Global/MMMWE_BossQuests.lua:354
+The packs are scattering. Without the old one, they're just wolves again.	Стаи разбредаются. Без старого вожака они просто волки.
+
+# Global/MMMWE_BossQuests.lua:355
+Slay the Pack Master in the Dire Wolf Den and return to Maddigan the Tracker in Ravenshore.	Убить Вожака стаи в Логове лютых волков и вернуться к Мэддигану Следопыту в Рейвеншор.
+
+# Global/MMMWE_BossQuests.lua:356
+Slew the Pack Master of the Dire Wolf Den	Убили Вожака стаи из Логова лютых волков
+
+# Global/MMMWE_BossQuests.lua:382
+Grognard the Great	Грогнард Великий
+
+# Global/MMMWE_BossQuests.lua:383
+A letter to Hairbaugh? Hairbaugh, of all people! He has lived in Harmondale for years... and he has been a goblin spy all along, waiting for the signal fires.\n\nThis Grognard the Great is the chief who drove the goblins into the castle in the first place. If the fires are lit, he will come in person, with his whole tribe. Should that happen, my lords, the chief himself must fall, or the goblins will never leave these lands.	Письмо Хэйрбо? Хэйрбо, подумать только! Он столько лет живёт в Хармондейле... и всё это время был гоблинским шпионом, ждущим сигнальных огней.\n\nЭтот Грогнард Великий - тот самый вождь, что загнал гоблинов в замок. Если огни зажгут, он явится сам, со всем своим племенем. Если так случится, господа, сам вождь должен пасть, иначе гоблины никогда не уйдут с этих земель.
+
+# Global/MMMWE_BossQuests.lua:384
+Grognard the Great still lives. Every goblin in the hills knows it, and so do the villagers.	Грогнард Великий всё ещё жив. Это знает каждый гоблин в холмах, и селяне тоже.
+
+# Global/MMMWE_BossQuests.lua:385
+Grognard is dead! Without him the tribe will scatter. Harmondale owes you, my lords - again.	Грогнард мёртв! Без него племя разбежится. Хармондейл снова у вас в долгу, господа.
+
+# Global/MMMWE_BossQuests.lua:386
+Not a goblin on the roads this week. I could get used to it.	На дорогах целую неделю ни одного гоблина. К этому можно привыкнуть.
+
+# Global/MMMWE_BossQuests.lua:387
+Slay Grognard the Great, the goblin chief, and return to the Butler in Harmondale.	Убить Грогнарда Великого, вождя гоблинов, и вернуться к дворецкому в Хармондейл.
+
+# Global/MMMWE_BossQuests.lua:388
+Slew Grognard the Great	Убили Грогнарда Великого
+
+# Global/MMMWE_BossQuests.lua:402
+The Druid Circlet	Венец друидов
+
+# Global/MMMWE_BossQuests.lua:403
+The stonehenges of Antagarich are not the only ones. Across the sea, in the Murmurwoods of Jadame, stands another circle, older than ours. Our oldest songs say the druids of that land kept a hall beneath it, and in it the Circlet of Power, worn by the first Grand Druid.\n\nNobody has sung of that land's druids for centuries. If the hall still stands, the Circlet may still be there. Find it and bring it to me: it belongs to the circle, not to the dark.	Каменные круги Антагарича - не единственные. За морем, в Шепчущих лесах Джадама, стоит другой круг, старше наших. Наши древнейшие песни говорят, что друиды той земли держали под ним чертог, а в нём - Венец Силы, который носил первый Великий друид.\n\nО друидах той земли не поют уже много веков. Если чертог ещё стоит, Венец может быть всё ещё там. Найдите его и принесите мне: он принадлежит кругу, а не тьме.
+
+# Global/MMMWE_BossQuests.lua:404
+The circle in the Murmurwoods guards its hall well. Look closely at the stones themselves.	Круг в Шепчущих лесах хорошо стережёт свой чертог. Присмотритесь к самим камням.
+
+# Global/MMMWE_BossQuests.lua:405
+The Circlet of Power... I can feel the old songs in it. The circle will keep it safe now, as it should have been kept all along. Accept the circle's thanks, and this.	Венец Силы... Я слышу в нём древние песни. Теперь круг сохранит его, как и следовало с самого начала. Примите благодарность круга и вот это.
+
+# Global/MMMWE_BossQuests.lua:406
+The Circlet rests with the circle. On quiet nights, I swear the stones sing.	Венец покоится у круга. Клянусь, тихими ночами камни поют.
+
+# Global/MMMWE_BossQuests.lua:407
+Find the Druid Circlet of Power beneath the stonehenge in the Murmurwoods of Jadame and bring it to Anthony Green in the Tularean Forest.	Найти Венец Силы друидов под каменным кругом в Шепчущих лесах Джадама и принести его Энтони Грину в Тулерийский лес.
+
+# Global/MMMWE_BossQuests.lua:408
+Returned the Druid Circlet of Power to the circle	Вернули кругу Венец Силы друидов
+
+# Global/MMMWE_BossQuests.lua:450
+The Dragon Riders	Наездники драконов
+
+# Global/MMMWE_BossQuests.lua:451
+The Dragon Towers keep the dragons off our towns, and someone wants them dark. The Dragon Riders: brigands who have tamed what should never be tamed, and who live in caves north-west of here. They raided our towns before the towers stood, and they mean to raid them again. They've already bought themselves a keep in the south to do it, and the keys to turn the towers off.\n\nGo to their caves and break them, every last rider. The Frozen Highlands will pay you well.	Драконьи башни не подпускают драконов к нашим городам, а кто-то хочет их погасить. Наездники драконов - разбойники, приручившие то, что приручать нельзя, - живут в пещерах к северо-западу отсюда. Они грабили наши города, пока не встали башни, и собираются грабить снова. Они уже купили себе крепость на юге и ключи, чтобы выключить башни.\n\nСтупайте в их пещеры и сломите их, всех до последнего наездника. Морозное нагорье щедро вам заплатит.
+
+# Global/MMMWE_BossQuests.lua:452
+The Dragon Riders still hold their caves. As long as they do, the towers are only as safe as their keys.	Наездники драконов всё ещё держат свои пещеры. Пока это так, башни в безопасности ровно настолько, насколько надёжно спрятаны их ключи.
+
+# Global/MMMWE_BossQuests.lua:453
+The Dragon Riders are broken! The towns can sleep again, and the towers can do their work. Take this, with the thanks of the Frozen Highlands.	Наездники драконов сломлены! Города снова могут спать спокойно, а башни - делать своё дело. Примите это с благодарностью Морозного нагорья.
+
+# Global/MMMWE_BossQuests.lua:454
+Not a rider seen in the sky since. The towers stand, and so do we.	С тех пор в небе ни одного наездника. Башни стоят, и мы тоже.
+
+# Global/MMMWE_BossQuests.lua:455
+Clear out the Caves of the Dragon Riders and return to Erik von Stromgard in Castle Stromgard.	Очистить Пещеры наездников драконов и вернуться к Эрику фон Стромгарду в замок Стромгард.
+
+# Global/MMMWE_BossQuests.lua:456
+Broke the Dragon Riders for Erik von Stromgard	Сломили Наездников драконов ради Эрика фон Стромгарда
+
+# Global/MMMWE_BossQuests.lua:476
+The false Prince	Ложный Принц
+
+# Global/MMMWE_BossQuests.lua:477
+One more thing about this Prince of Thieves. My agents say the rogues keep a man in their hideout who calls himself the Prince, wears his colours and gives his orders. A decoy, no doubt, while the real one hides elsewhere.\n\nBut a decoy who gives orders long enough becomes a leader. Should the real Prince fall, that one would simply take his place. Deal with him as well, and the rogues will have nobody left to follow.	Ещё кое-что об этом Принце воров. Мои агенты говорят, что воры держат в своём логове человека, который называет себя Принцем, носит его цвета и отдаёт его приказы. Подставное лицо, не иначе, пока настоящий прячется где-то ещё.\n\nНо подставное лицо, которое достаточно долго отдаёт приказы, становится вожаком. Падёт настоящий Принц - и этот просто займёт его место. Разберитесь и с ним, и ворам некого будет больше слушаться.
+
+# Global/MMMWE_BossQuests.lua:478
+The false Prince still holds the rogues' hideout. While he does, they have a leader in waiting.	Ложный Принц всё ещё держит логово воров. Пока это так, у них есть вожак про запас.
+
+# Global/MMMWE_BossQuests.lua:479
+The impostor is dead? Good. Now when the real Prince falls, there will be no one to pick up his crown. Here, for your thoroughness.	Самозванец мёртв? Хорошо. Теперь, когда падёт настоящий Принц, некому будет подобрать его корону. Вот, за вашу основательность.
+
+# Global/MMMWE_BossQuests.lua:480
+The rogues are quarrelling among themselves over who gives orders now. Exactly as it should be.	Воры грызутся между собой, решая, кто теперь отдаёт приказы. Именно так и должно быть.
+
+# Global/MMMWE_BossQuests.lua:481
+Defeat the false Prince of Thieves in the rogues' hideout in the Frozen Highlands and return to Lord Anthony Stone at Castle Stone.	Одолеть ложного Принца воров в логове воров на Морозном нагорье и вернуться к лорду Энтони Стоуну в замок Стоун.
+
+# Global/MMMWE_BossQuests.lua:482
+Unmasked and defeated the false Prince of Thieves	Разоблачили и одолели ложного Принца воров
+
+# Global/MMMWE_CombatLog.lua:250
 %s hits %s for %s damage	%s бьёт %s: %s урона
 
-# Global/MMMWE_CombatLog.lua:234
+# Global/MMMWE_CombatLog.lua:252
 %s hits %s for %d damage (%s)	%s бьёт %s: %d урона (%s)
 
-# Global/MMMWE_CombatLog.lua:776
+# Global/MMMWE_CombatLog.lua:891
 Combat Log 	Журнал боя 
+
+# Global/MMMWE_Crime.lua:144
+Watch it! We're on your side!	
+
+# Global/MMMWE_Crime.lua:144
+Careful! Hit me again and you'll answer for it!	
+
+# Global/MMMWE_Crime.lua:145
+Hey! I'm not one of them!	
+
+# Global/MMMWE_Crime.lua:145
+Ow! Watch where you swing that!	
+
+# Global/MMMWE_Crime.lua:146
+*yelps and backs away*	
+
+# Global/MMMWE_Crime.lua:146
+*hisses at you*	
+
+# Global/MMMWE_Crime.lua:194
+Assault on %s! Bounty: %d gold	
+
+# Global/MMMWE_Crime.lua:233
+You killed %s! Bounty: %d gold	
+
+# Global/MMMWE_Crime.lua:236
+Murder of %s! Bounty: %d gold	
+
+# Global/MMMWE_Crime.lua:275
+Jadame	
+
+# Global/MMMWE_Crime.lua:275
+Antagarich	
+
+# Global/MMMWE_Crime.lua:275
+Enroth	
+
+# Global/MMMWE_Crime.lua:275
+this land	
+
+# Global/MMMWE_Crime.lua:283
+"Move along."	
+
+# Global/MMMWE_Crime.lua:284
+"Stop right there! You have committed crimes against the people of %s. Pay the court a fine of %d gold, or serve your sentence."	
+
+# Global/MMMWE_Crime.lua:294
+Pay the fine (%d gold)	
+
+# Global/MMMWE_Crime.lua:298
+"You don't have %d gold. Then it's the jail for you, or worse."	
+
+# Global/MMMWE_Crime.lua:305
+"Good. Your fine is paid. Now go, and keep out of trouble."	
+
+# Global/MMMWE_Crime.lua:315
+Go to jail (%d days)	
+
+# Global/MMMWE_Crime.lua:322
+[You spend %d days behind bars, on bread and water. Then the door swings open.] "Your debt to the people is paid. Don't let me see you here again."	
+
+# Global/MMMWE_Crime.lua:337
+Talk your way out	
+
+# Global/MMMWE_Crime.lua:348
+[%s explains, apologises and explains again.] "...Fine. A misunderstanding, then. Off with you, and no more of it."	
+
+# Global/MMMWE_Crime.lua:350
+[%s argues your case.] "You talk well, I'll give you that. %d gold, then, and not a coin less."	
+
+# Global/MMMWE_Crime.lua:354
+[%s tries to talk the guard round.] "Save it for the magistrate. Pay, or come quietly."	
+
+# Global/MMMWE_Crime.lua:365
+Resist arrest	
+
+# Global/MMMWE_Crime.lua:372
+"Then pay with your blood!"	
+
+# Global/MMMWE_Crime.lua:399
+Guard	
 
 # Global/MMMWE_CustomClassPromotions.lua:40
 you have brought me the witness from the Ironsand Desert	вы приведёте мне свидетеля из Пустыни Железных песков
@@ -3170,235 +3904,313 @@ The Grandmaster of the Dodging Skill, Sila Daewon, can be found in the town of K
 # Global/MMMWE_DodgingUnarmedTeachers.lua:43
 The Grandmaster of Unarmed Combat, Ian Trom, can be found in Dragonsand.	Грандмастера Рукопашного боя, Иана Трома, можно найти в Драконьих песках.
 
-# Global/MMMWE_ExtraSkillTeachers.lua:40
+# Global/MMMWE_ExtraSkillTeachers.lua:47
 Training halls and the mercenary guilds teach it.	Ему учат в тренировочных залах и гильдиях наёмников.
 
-# Global/MMMWE_ExtraSkillTeachers.lua:41
+# Global/MMMWE_ExtraSkillTeachers.lua:48
 Temples and the guilds of magic teach it.	Ему учат в храмах и гильдиях магии.
 
-# Global/MMMWE_ExtraSkillTeachers.lua:42
+# Global/MMMWE_ExtraSkillTeachers.lua:49
 The guilds of magic teach it.	Ему учат в гильдиях магии.
 
-# Global/MMMWE_ExtraSkillTeachers.lua:51
-Aznog Black in the city of Ravenshore	Азног Блэк в городе Рейвеншор
-
-# Global/MMMWE_ExtraSkillTeachers.lua:52
-Brand Featherwind in Alvar	Бранд Фезервинд в Алваре
-
-# Global/MMMWE_ExtraSkillTeachers.lua:53
-Pirate Paul in Regna	Пират Пол в Регне
-
-# Global/MMMWE_ExtraSkillTeachers.lua:54
-Jillian Applebee in the city of Ravenshore	Джиллиан Эпплби в городе Рейвеншор
-
-# Global/MMMWE_ExtraSkillTeachers.lua:55
-Myles Greydawn in Alvar	Майлз Грейдон в Алваре
-
-# Global/MMMWE_ExtraSkillTeachers.lua:56
-Yoel Wargreen in Shadowspire	Йоэль Варгрин в Шэдоуспайре
-
-# Global/MMMWE_ExtraSkillTeachers.lua:58
-Brahein Kadarr in Harmondale	Брахейн Кадарр в Хармондейле
+# Global/MMMWE_ExtraSkillTeachers.lua:50
+Taverns teach it.	
 
 # Global/MMMWE_ExtraSkillTeachers.lua:59
-Matthias Bearheart in Steadwick, Erathia	Маттиас Берхарт в Стедвике, Эрафия
+Aznog Black in the city of Ravenshore	Азног Блэк в городе Рейвеншор
 
 # Global/MMMWE_ExtraSkillTeachers.lua:60
-Claes Mogren in Deyja	Клас Могрен в Дейе
+Brand Featherwind in Alvar	Бранд Фезервинд в Алваре
 
 # Global/MMMWE_ExtraSkillTeachers.lua:61
-Tanya Kirklynn in Harmondale	Таня Кирклинн в Хармондейле
+Pirate Paul in Regna	Пират Пол в Регне
 
 # Global/MMMWE_ExtraSkillTeachers.lua:62
-Mireille Warlin in the Tularean Forest	Мирей Уорлин в Тулерианском лесу
+Jillian Applebee in the city of Ravenshore	Джиллиан Эпплби в городе Рейвеншор
 
 # Global/MMMWE_ExtraSkillTeachers.lua:63
-Alashandra Reese in the Bracada Desert	Алашандра Риз в пустыне Бракада
+Myles Greydawn in Alvar	Майлз Грейдон в Алваре
 
-# Global/MMMWE_ExtraSkillTeachers.lua:65
-Miriam Boyer in the town of Free Haven	Мириам Бойер в городе Фри-Хейвен
+# Global/MMMWE_ExtraSkillTeachers.lua:64
+Yoel Wargreen in Shadowspire	Йоэль Варгрин в Шэдоуспайре
 
 # Global/MMMWE_ExtraSkillTeachers.lua:66
-Selena Stipe on the Misty Islands	Селена Стайп на Туманных островах
+Brahein Kadarr in Harmondale	Брахейн Кадарр в Хармондейле
 
 # Global/MMMWE_ExtraSkillTeachers.lua:67
-Darth Cartwright in Dragonsand	Дарт Картрайт в Драконьих песках
+Matthias Bearheart in Steadwick, Erathia	Маттиас Берхарт в Стедвике, Эрафия
 
 # Global/MMMWE_ExtraSkillTeachers.lua:68
-Orville Corvair in New Sorpigal	Орвилл Корвэр в Новом Сорпигале
+Claes Mogren in Deyja	Клас Могрен в Дейе
 
 # Global/MMMWE_ExtraSkillTeachers.lua:69
-Svetlanta Irktusk in Bootleg Bay	Светланта Ирктуск в Бухте Бутлег
+Tanya Kirklynn in Harmondale	Таня Кирклинн в Хармондейле
 
 # Global/MMMWE_ExtraSkillTeachers.lua:70
-Jo Handlebaum in Dragonsand	Джо Хэндлбаум в Драконьих песках
+Mireille Warlin in the Tularean Forest	Мирей Уорлин в Тулерианском лесу
 
-# Global/MMMWE_ExtraSkillTeachers.lua:72
-Lathius in the city of Ravenshore	Латиус в городе Рейвеншор
+# Global/MMMWE_ExtraSkillTeachers.lua:71
+Alashandra Reese in the Bracada Desert	Алашандра Риз в пустыне Бракада
 
 # Global/MMMWE_ExtraSkillTeachers.lua:73
-Xavier Havest in Alvar	Ксавьер Хавест в Алваре
+Miriam Boyer in the town of Free Haven	Мириам Бойер в городе Фри-Хейвен
 
 # Global/MMMWE_ExtraSkillTeachers.lua:74
-Whisper in Shadowspire	Шёпот в Шэдоуспайре
+Selena Stipe on the Misty Islands	Селена Стайп на Туманных островах
 
 # Global/MMMWE_ExtraSkillTeachers.lua:75
-Torrent in Harmondale	Торрент в Хармондейле
+Darth Cartwright in Dragonsand	Дарт Картрайт в Драконьих песках
 
 # Global/MMMWE_ExtraSkillTeachers.lua:76
-Sethrik Windsong in the Tularean Forest	Сетрик Ветропев в Тулерианском лесу
+Orville Corvair in New Sorpigal	Орвилл Корвэр в Новом Сорпигале
 
 # Global/MMMWE_ExtraSkillTeachers.lua:77
-Ethan Lightsworn in the Bracada Desert	Итан Светоклятый в пустыне Бракада
+Svetlanta Irktusk in Bootleg Bay	Светланта Ирктуск в Бухте Бутлег
 
 # Global/MMMWE_ExtraSkillTeachers.lua:78
-Isao Magistrus in New Sorpigal	Исао Магиструс в Новом Сорпигале
-
-# Global/MMMWE_ExtraSkillTeachers.lua:79
-Zoltan Phelps in the town of Free Haven	Золтан Фелпс в городе Фри-Хейвен
+Jo Handlebaum in Dragonsand	Джо Хэндлбаум в Драконьих песках
 
 # Global/MMMWE_ExtraSkillTeachers.lua:80
+Lathius in the city of Ravenshore	Латиус в городе Рейвеншор
+
+# Global/MMMWE_ExtraSkillTeachers.lua:81
+Xavier Havest in Alvar	Ксавьер Хавест в Алваре
+
+# Global/MMMWE_ExtraSkillTeachers.lua:82
+Whisper in Shadowspire	Шёпот в Шэдоуспайре
+
+# Global/MMMWE_ExtraSkillTeachers.lua:83
+Torrent in Harmondale	Торрент в Хармондейле
+
+# Global/MMMWE_ExtraSkillTeachers.lua:84
+Sethrik Windsong in the Tularean Forest	Сетрик Ветропев в Тулерианском лесу
+
+# Global/MMMWE_ExtraSkillTeachers.lua:85
+Ethan Lightsworn in the Bracada Desert	Итан Светоклятый в пустыне Бракада
+
+# Global/MMMWE_ExtraSkillTeachers.lua:86
+Isao Magistrus in New Sorpigal	Исао Магиструс в Новом Сорпигале
+
+# Global/MMMWE_ExtraSkillTeachers.lua:87
+Zoltan Phelps in the town of Free Haven	Золтан Фелпс в городе Фри-Хейвен
+
+# Global/MMMWE_ExtraSkillTeachers.lua:88
 Leon Lazaru in Castle Ironfist	Леон Лазару в замке Айронфист
 
-# Global/MMMWE_ExtraSkillTeachers.lua:100
+# Global/MMMWE_ExtraSkillTeachers.lua:90
+Elsie Apple in the city of Ravenshore	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:91
+Dekian Farswell in Alvar	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:92
+Fenella Ferne in Regna	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:93
+Peni Pretty in Steadwick, Erathia	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:94
+Kelly Garnet in Tatalia	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:95
+Karzon Skyefyre in the Tularean Forest	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:96
+Walter Hargreaves in Castle Ironfist	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:97
+Sylvester Moor in the town of Free Haven	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:98
+Jacques Kohl in the Frozen Highlands	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:99
+Lyle Roma in the town of Free Haven	
+
+# Global/MMMWE_ExtraSkillTeachers.lua:119
 You must first learn %s, %s. %s	Сначала вам нужно изучить навык %s, %s. %s
 
-# Global/MMMWE_ExtraSkillTeachers.lua:104
+# Global/MMMWE_ExtraSkillTeachers.lua:123
 You already know all I can teach you of %s, %s.	Вы уже знаете всё, чему я могу научить в навыке %s, %s.
 
-# Global/MMMWE_ExtraSkillTeachers.lua:108
+# Global/MMMWE_ExtraSkillTeachers.lua:127
 You must be %s in %s before I can teach you more, %s.	Вы должны стать %s в навыке %s, прежде чем я научу вас большему, %s.
 
-# Global/MMMWE_ExtraSkillTeachers.lua:109
+# Global/MMMWE_ExtraSkillTeachers.lua:128
 an Expert	Экспертом
 
-# Global/MMMWE_ExtraSkillTeachers.lua:109
+# Global/MMMWE_ExtraSkillTeachers.lua:128
 a Master	Мастером
 
-# Global/MMMWE_ExtraSkillTeachers.lua:114
+# Global/MMMWE_ExtraSkillTeachers.lua:133
 %s is not for one of your calling, %s.	%s — не для людей вашего призвания, %s.
 
-# Global/MMMWE_ExtraSkillTeachers.lua:116
+# Global/MMMWE_ExtraSkillTeachers.lua:135
 Your calling takes %s no further than %s, %s.	Ваше призвание не ведёт в навыке %s дальше уровня «%s», %s.
 
-# Global/MMMWE_ExtraSkillTeachers.lua:121
+# Global/MMMWE_ExtraSkillTeachers.lua:140
 You need %s at %d to become %s %s, %s.	Нужен навык %s на уровне %d, чтобы получить звание «%s %s», %s.
 
-# Global/MMMWE_ExtraSkillTeachers.lua:122, Global/MMMWE_ExtraSkillTeachers.lua:133
+# Global/MMMWE_ExtraSkillTeachers.lua:141, Global/MMMWE_ExtraSkillTeachers.lua:152
 a Grand Master of	Грандмастер навыка
 
-# Global/MMMWE_ExtraSkillTeachers.lua:122, Global/MMMWE_ExtraSkillTeachers.lua:133
+# Global/MMMWE_ExtraSkillTeachers.lua:141, Global/MMMWE_ExtraSkillTeachers.lua:152
 a Master of	Мастер навыка
 
-# Global/MMMWE_ExtraSkillTeachers.lua:122, Global/MMMWE_ExtraSkillTeachers.lua:133
+# Global/MMMWE_ExtraSkillTeachers.lua:141, Global/MMMWE_ExtraSkillTeachers.lua:152
 an Expert in	Эксперт навыка
 
-# Global/MMMWE_ExtraSkillTeachers.lua:127
+# Global/MMMWE_ExtraSkillTeachers.lua:146
 %s %s costs %d gold, %s.	Обучение «%s %s» стоит %d золота, %s.
 
-# Global/MMMWE_ExtraSkillTeachers.lua:132
+# Global/MMMWE_ExtraSkillTeachers.lua:151
 %s is now %s %s.	%s теперь — %s %s.
 
-# Global/MMMWE_ExtraSkillTeachers.lua:145
+# Global/MMMWE_ExtraSkillTeachers.lua:164
 %s %s is taught by %s.	%s %s: учит %s.
 
-# Global/MMMWE_HPSPDisplay.lua:129
-Mild Poison	Слабый яд
-
 # Global/MMMWE_HPSPDisplay.lua:130
-Mild Disease	Лёгкая болезнь
+Curse	Проклятие
 
 # Global/MMMWE_HPSPDisplay.lua:131
-Poison	Яд
+Weakness	Слабость
 
 # Global/MMMWE_HPSPDisplay.lua:132
-Disease	Болезнь
+Sleep	Сон
 
 # Global/MMMWE_HPSPDisplay.lua:133
-Deadly Poison	Смертельный яд
+Fear	Страх
 
 # Global/MMMWE_HPSPDisplay.lua:134
-Wasting Disease	Изнуряющая болезнь
+Inebriation	Опьянение
+
+# Global/MMMWE_HPSPDisplay.lua:135
+Insanity	Безумие
+
+# Global/MMMWE_HPSPDisplay.lua:136
+Mild Poison	Слабый яд
 
 # Global/MMMWE_HPSPDisplay.lua:137
+Mild Disease	Лёгкая болезнь
+
+# Global/MMMWE_HPSPDisplay.lua:138
+Poison	Яд
+
+# Global/MMMWE_HPSPDisplay.lua:139
+Disease	Болезнь
+
+# Global/MMMWE_HPSPDisplay.lua:140
+Deadly Poison	Смертельный яд
+
+# Global/MMMWE_HPSPDisplay.lua:141
+Wasting Disease	Изнуряющая болезнь
+
+# Global/MMMWE_HPSPDisplay.lua:142
+Paralysis	Паралич
+
+# Global/MMMWE_HPSPDisplay.lua:143
+Unconscious	Без сознания
+
+# Global/MMMWE_HPSPDisplay.lua:144
 Decay	Тлен
 
 # Global/MMMWE_HPSPDisplay.lua:145
+Petrified	Окаменение
+
+# Global/MMMWE_HPSPDisplay.lua:147
+Zombie	Зомби
+
+# Global/MMMWE_HPSPDisplay.lua:162
 Morbid Transform	Мёртвое превращение
 
-# Global/MMMWE_HPSPDisplay.lua:149
+# Global/MMMWE_HPSPDisplay.lua:166
 Might Drain	Истощ. Силы
 
-# Global/MMMWE_HPSPDisplay.lua:150
+# Global/MMMWE_HPSPDisplay.lua:167
 Int. Drain	Истощ. Инт.
 
-# Global/MMMWE_HPSPDisplay.lua:151
+# Global/MMMWE_HPSPDisplay.lua:168
 Pers. Drain	Истощ. Духа
 
-# Global/MMMWE_HPSPDisplay.lua:152
+# Global/MMMWE_HPSPDisplay.lua:169
 End. Drain	Истощ. Вын.
 
-# Global/MMMWE_HPSPDisplay.lua:153
+# Global/MMMWE_HPSPDisplay.lua:170
 Acc. Drain	Истощ. Метк.
 
-# Global/MMMWE_HPSPDisplay.lua:154
+# Global/MMMWE_HPSPDisplay.lua:171
 Speed Drain	Истощ. Скор.
 
-# Global/MMMWE_HPSPDisplay.lua:155
+# Global/MMMWE_HPSPDisplay.lua:172
 Luck Drain	Истощ. Удачи
 
-# Global/MMMWE_HPSPDisplay.lua:156
+# Global/MMMWE_HPSPDisplay.lua:173
 Armor Corrosion	Коррозия брони
 
-# Global/MMMWE_HPSPDisplay.lua:157
+# Global/MMMWE_HPSPDisplay.lua:174
 Fire Res Drain	Ослаб. сопр. огню
 
-# Global/MMMWE_HPSPDisplay.lua:158
+# Global/MMMWE_HPSPDisplay.lua:175
 Air Res Drain	Ослаб. сопр. воздуху
 
-# Global/MMMWE_HPSPDisplay.lua:159
+# Global/MMMWE_HPSPDisplay.lua:176
 Water Res Drain	Ослаб. сопр. воде
 
-# Global/MMMWE_HPSPDisplay.lua:160
+# Global/MMMWE_HPSPDisplay.lua:177
 Earth Res Drain	Ослаб. сопр. земле
 
-# Global/MMMWE_HPSPDisplay.lua:161
+# Global/MMMWE_HPSPDisplay.lua:178
 Light Res Drain	Ослаб. сопр. свету
 
-# Global/MMMWE_HPSPDisplay.lua:166
+# Global/MMMWE_HPSPDisplay.lua:179
+Lycanthropy	Ликантропия
+
+# Global/MMMWE_HPSPDisplay.lua:180
+Ill Luck	Невезение
+
+# Global/MMMWE_HPSPDisplay.lua:185
 Spirit Res	Сопр. духу
 
-# Global/MMMWE_HPSPDisplay.lua:167
+# Global/MMMWE_HPSPDisplay.lua:186
 Light Res	Сопр. свету
 
-# Global/MMMWE_HPSPDisplay.lua:168
+# Global/MMMWE_HPSPDisplay.lua:187
 Dark Res	Сопр. тьме
 
-# Global/MMMWE_HPSPDisplay.lua:169
+# Global/MMMWE_HPSPDisplay.lua:188
 Magic Ward	Защ. от магии
 
-# Global/MMMWE_HPSPDisplay.lua:170
+# Global/MMMWE_HPSPDisplay.lua:189
 Restore HP	Восст. здоровья
 
-# Global/MMMWE_HPSPDisplay.lua:171
+# Global/MMMWE_HPSPDisplay.lua:190
 Restore SP	Восст. маны
 
-# Global/MMMWE_HPSPDisplay.lua:248, Global/MMMWE_HPSPDisplay.lua:626
+# Global/MMMWE_HPSPDisplay.lua:267, Global/MMMWE_HPSPDisplay.lua:699
 Party Buff 	Бафф отряда 
 
-# Global/MMMWE_HPSPDisplay.lua:259, Global/MMMWE_HPSPDisplay.lua:690
+# Global/MMMWE_HPSPDisplay.lua:278, Global/MMMWE_HPSPDisplay.lua:763
 Party Debuff 	Дебафф отряда 
 
-# Global/MMMWE_HPSPDisplay.lua:1242
+# Global/MMMWE_HPSPDisplay.lua:1445
 Cell %d%% / %d%%	Ячейка %d%% / %d%%
 
-# Global/MMMWE_HPSPDisplay.lua:1243
+# Global/MMMWE_HPSPDisplay.lua:1446
 Cell %d%%	Ячейка %d%%
 
-# Global/MMMWE_HPSPDisplay.lua:1252
+# Global/MMMWE_HPSPDisplay.lua:1455
 Shield %d%%	Щит %d%%
 
-# Global/MMMWE_HPSPDisplay.lua:1482
+# Global/MMMWE_HPSPDisplay.lua:1463
+Wand %d/%d	Жезл %d/%d
+
+# Global/MMMWE_HPSPDisplay.lua:1592
+Speed %d%%	Скорость %d%%
+
+# Global/MMMWE_HPSPDisplay.lua:1593
+(slowed)	(замедление)
+
+# Global/MMMWE_HPSPDisplay.lua:1716
 HP/SP overlay 	Индикатор HP/SP 
 
 # Global/MMMWE_HardcoreMode.lua:108
@@ -3431,8 +4243,191 @@ And it can be walked in one skill only.	И пройти его можно лишь в одном навыке.
 # Global/MMMWE_LegendaryTeachers.lua:48
 The %s path in %s costs %d gold. Come back when you have it.	Путь «%s» в навыке %s стоит %d золота. Возвращайтесь, когда они у вас будут.
 
-# Global/MMMWE_LegendaryTeachers.lua:55
-%s is now %s in %s.%s	%s теперь — %s в навыке %s.%s
+# Global/MMMWE_RepHerald.lua:55
+Town Herald	
+
+# Global/MMMWE_RepHerald.lua:119
+Herald's House	
+
+# Global/MMMWE_RepHerald.lua:163
+"Hear ye! What this town says of you, it says to me first."	
+
+# Global/MMMWE_RepHerald.lua:166
+The town still talks of your crimes here (%d).	
+
+# Global/MMMWE_RepHerald.lua:169
+Standing on this continent: %d. Alignment: %s (%d).	
+
+# Global/MMMWE_RepHerald.lua:185
+Make amends (%d gold)	
+
+# Global/MMMWE_RepHerald.lua:189
+"Amends cost %d gold, friend, and you don't have it."	
+
+# Global/MMMWE_RepHerald.lua:197
+[%s pays the injured, says the right words in the right ears.] "Consider it forgotten. This town, at least, will."	
+
+# Global/MMMWE_RepHerald.lua:197
+Your diplomat	
+
+# Global/MMMWE_RepHerald.lua:211
+A public apology (%d gold)	
+
+# Global/MMMWE_RepHerald.lua:216
+"Proclamations cost %d gold to cry in every square, and you don't have it."	
+
+# Global/MMMWE_RepHerald.lua:223
+[The herald cries %s's apology and the party's gifts in every town of the land.] "They'll be talking of your good grace for a month, mark me."	
+
+# Global/MMMWE_RepHerald.lua:223
+your diplomat	
+
+# Global/MMMWE_SmithApprentice.lua:38
+Blacksmith's Apprentice	
+
+# Global/MMMWE_SmithApprentice.lua:39
+%s the Apprentice	
+
+# Global/MMMWE_SmithApprentice.lua:100
+"Master's busy at the anvil, but I can tell you how the work goes. Ask away, and mind the sparks."	
+
+# Global/MMMWE_SmithApprentice.lua:116
+Reinforcing a weapon	
+
+# Global/MMMWE_SmithApprentice.lua:118
+"Hold the weapon you want worked and ask the master: Reinforce, at the bottom of his list. Every level makes the blade's own blow a tenth stronger and adds to your aim: +1 a level, +2 on the famous weapons. Common weapons go to +%d, artifacts, relics and the like to +%d.\n\nEach level wants ore and gold. Iron for +1 and +2, Siertal for +3 and +4, Phylt for +5 and +6, Kergar for +7 and +8, two Erudine for +9 and a single Stalt for +10. The even levels take two pieces. The gold is a tenth of the weapon's price for every level it reaches.\n\nMy master works up to +%d. Past that, and on the famous weapons, only a master smith will do. Hold Shift when you ask, and he works on your bow instead.\n\nIf you know the Repair craft yourself, use the ore on the one holding the weapon and do the work in the field, no gold, common weapons only. Hold Ctrl, and the ore is smelted instead."	
+
+# Global/MMMWE_SmithApprentice.lua:122
+Ore	
+
+# Global/MMMWE_SmithApprentice.lua:122
+"Six grades of ore there are: Iron, Siertal, Phylt, Kergar, Erudine and Stalt, each rarer than the one before. We keep some in stock, the common grades most of all; a shop selling better weapons gets better ore. The rest you dig out of the rocks and the mines, or find on those who did.\n\nTwo pieces of one grade can be smelted into one of the next, if your hands know Repair well enough: Siertal wants a Novice at 3, Stalt a Grand Master at 15. Use the ore on someone with Ctrl held down."	
+
+# Global/MMMWE_SmithApprentice.lua:124
+Requirements and scaling	
+
+# Global/MMMWE_SmithApprentice.lua:124
+"A weapon asks something of the one who swings it: strength or a sure eye, and practice with it. The finer the weapon, the more it asks. Only what is truly yours counts there: no spell, potion or ring makes you worthy of a blade. A staff is happy with strength, a sharp mind or a strong spirit, whichever you have most of.\n\nFall short and the weapon fights you: half its bite, none of its aim, fewer parries, slower swings, fewer telling blows, and a famous weapon keeps its gifts to itself.\n\nMeet it, and the weapon grows with you. Heavy blades and hammers draw on Might, light blades, spears and bows on Accuracy, staves on the mind or the spirit as well. Look at a weapon's card to see what it asks and what it draws on. Reinforcing it sharpens that too, at +4 and again at +8. Crossbows take nothing from you: they hit as hard as they are built to."	
+
+# Global/MMMWE_SmithApprentice.lua:126
+Master smiths	
+
+# Global/MMMWE_SmithApprentice.lua:126
+"Master smiths work past +6 and on the famous weapons. In Enroth there's the one in Paradise Valley. In Antagarich, Celeste has one and so does the Pit, if you're welcome there. Here in Jadame, the Island of Regna has one, and the smiths of Garrote Gorge and Balthazar's Lair will take your work once they count you as allies."	
+
+# Global/MMMWE_SmithApprentice.lua:128
+About infusion	
+
+# Global/MMMWE_SmithApprentice.lua:128
+"That's my part of the trade: setting a gem into a common weapon so it suits the one who swings it. The reinforcing stays as it was.\n\nA warm gem makes it Heavy: it draws far more on Might and nothing on the eye. A blue one makes it Sharp: the other way round. A purple one, Arcane: it draws on the mind or the spirit, like a staff, for those who think more than they lift. A green one, Raw: hits harder at once, grows little with you, and asks a third less. A diamond, Refined: a bit more of both Might and Accuracy, but a lighter blow.\n\nThe gem must be worth at least half the weapon's price, and I ask a quarter of it in gold. A new gem replaces the old infusion; taking one out costs the same gold. Famous weapons I won't touch, and a crossbow takes only Raw. If your hands know Repair as a Master, set the gem yourself: use it on the one holding the weapon."	
+
+# Global/MMMWE_SmithApprentice.lua:139
+Infusing a weapon	
+
+# Global/MMMWE_SmithApprentice.lua:154
+Take out %s (%d gold)	
+
+# Global/MMMWE_SmithApprentice.lua:157
+%s: %s, %d gold	
+
+# Global/MMMWE_SmithApprentice.lua:158
+%s (can't)	
+
+# Global/MMMWE_WarlockPeace.lua:76
+You brought Haldar home from the Maze to his brother.	Вы вернули Халдара из Лабиринта его брату.
+
+# Global/MMMWE_WarlockPeace.lua:79
+One of you wears the robes of a Warlock.	Один из вас носит мантию чернокнижника.
+
+# Global/MMMWE_WarlockPeace.lua:82
+You slew Morcarack, who burned our ship to the waterline.	Вы убили Моркарака, сжёгшего наш корабль до самой ватерлинии.
+
+# Global/MMMWE_WarlockPeace.lua:85
+And your speaker knows how to talk to the masters.	
+
+# Global/MMMWE_WarlockPeace.lua:101
+Sealed Offer of the Pit	Запечатанное предложение Ямы
+
+# Global/MMMWE_WarlockPeace.lua:101
+A letter under Maximus's seal, offering the Warlocks of Thunderfist Mountain a deal for their soul jars.	Письмо под печатью Максимуса с предложением сделки чернокнижникам Горы Громового Кулака: их сосуды для душ в обмен на условия Ямы.
+
+# Global/MMMWE_WarlockPeace.lua:126
+Archibald would rather we didn't start a war with Nighon over a few jars, and for once I agree with him: dead warlocks make no jars. Take this letter to Thunderfist Mountain. It carries my seal and my terms. The warlocks watch their caves; show it at the entrances near their town and someone will come out to talk.\n\nThey won't deal with just anyone, mind. If they turn you away, you know what to do.	Арчибальд предпочёл бы не начинать войну с Нигоном из-за нескольких сосудов, и на этот раз я с ним согласен: мёртвые чернокнижники сосудов не делают. Отнесите это письмо на Гору Громового Кулака. На нём моя печать и мои условия. Чернокнижники следят за своими пещерами; покажите письмо у входов рядом с их городом, и кто-нибудь выйдет поговорить.\n\nТолько учтите: они имеют дело не с каждым. Если вас прогонят - вы знаете, что делать.
+
+# Global/MMMWE_WarlockPeace.lua:129
+You lost my letter? Here's another. Try to keep this one until it reaches the warlocks.	Потеряли моё письмо? Вот другое. Постарайтесь донести хотя бы это до чернокнижников.
+
+# Global/MMMWE_WarlockPeace.lua:131
+You still have my letter. Thunderfist Mountain, the caves near the warlocks' town. Go.	Моё письмо всё ещё у вас. Гора Громового Кулака, пещеры рядом с городом чернокнижников. Ступайте.
+
+# Global/MMMWE_WarlockPeace.lua:133
+The warlocks have named their price? Then pay it, one way or another. I want those jars, not a report on the haggling.	Чернокнижники назвали свою цену? Так заплатите её, так или иначе. Мне нужны сосуды, а не отчёт о торге.
+
+# Global/MMMWE_WarlockPeace.lua:136
+Peace with the Warlocks	Мир с чернокнижниками
+
+# Global/MMMWE_WarlockPeace.lua:160
+[The envoy hands you a heavy case] The jars, as agreed. Tell Maximus the price will not be this low again. And tell him the warlocks keep their word as long as others keep theirs. You may walk in Thunderfist Mountain in peace.	[Посланник протягивает вам тяжёлый ларец] Сосуды, как договаривались. Передайте Максимусу, что так дёшево они ему больше не достанутся. И передайте, что чернокнижники держат слово, пока его держат другие. Можете ходить по Горе Громового Кулака с миром.
+
+# Global/MMMWE_WarlockPeace.lua:169
+A figure in dark robes steps out of the cave mouth, eyes glowing red under the hood. "You carry the seal of the Pit. Speak your business, and be quick."	Из пещеры выходит фигура в тёмной мантии, под капюшоном красным светятся глаза. "На вас печать Ямы. Говорите, с чем пришли, и побыстрее."
+
+# Global/MMMWE_WarlockPeace.lua:171
+"Back again. Have you brought the price?"	"Снова вы. Принесли плату?"
+
+# Global/MMMWE_WarlockPeace.lua:173
+"The Eyes no longer stir in the deep halls. We felt it. The masters are pleased."	"Очи в глубоких залах больше не шевелятся. Мы это почувствовали. Мастера довольны."
+
+# Global/MMMWE_WarlockPeace.lua:175
+"You again. The masters gave their answer." The envoy turns to go, but waits a moment, as if curious what you might say.	
+
+# Global/MMMWE_WarlockPeace.lua:177
+"The masters have nothing more to say to you."	"Мастерам больше нечего вам сказать."
+
+# Global/MMMWE_WarlockPeace.lua:192
+[The envoy reads the letter and tears it in two] The Pit sends strangers to beg for our jars, and offers nothing but gold. The masters don't know you, and you have done nothing for them. There will be no deal. Go home, or come and take the jars, if you dare.	[Посланник читает письмо и рвёт его надвое] Яма присылает чужаков выпрашивать наши сосуды и не предлагает ничего, кроме золота. Мастера вас не знают, и вы ничего для них не сделали. Сделки не будет. Ступайте домой - или придите и возьмите сосуды сами, если осмелитесь.
+
+# Global/MMMWE_WarlockPeace.lua:196
+[The envoy breaks the seal and reads in silence] Maximus. Last year he called us thieves, and now he wants our jars again. Still, the masters know your names. %s\n\nFor that alone they are willing to deal. A case of soul jars for %d gold. Or for a favour: the Eyes have crept into the deep halls of Thunderfist and spoil our work there. Clear them out, and the jars are yours. While you do it, no warlock will raise a hand against you.	[Посланник ломает печать и молча читает] Максимус. В прошлом году он называл нас ворами, а теперь ему снова нужны наши сосуды. И всё же мастера знают ваши имена. %s\n\nЛишь поэтому они готовы на сделку. Ларец сосудов для душ за %d золотых. Или за услугу: Очи заползли в глубокие залы Горы Громового Кулака и мешают нашей работе. Очистите их, и сосуды ваши. Пока вы этим заняты, ни один чернокнижник не поднимет на вас руку.
+
+# Global/MMMWE_WarlockPeace.lua:199
+The sealed offer	Запечатанное предложение
+
+# Global/MMMWE_WarlockPeace.lua:211
+[Your diplomat speaks at length: of the Pit's need, of the warlocks' pride, of what a fight in Thunderfist would cost both sides. The envoy listens, and at last nods] You speak better than Maximus writes. Very well, the masters will hear the offer again. A case of soul jars for %d gold. Or for a favour: the Eyes have crept into the deep halls of Thunderfist and spoil our work there. Clear them out, and the jars are yours. While you do it, no warlock will raise a hand against you.	
+
+# Global/MMMWE_WarlockPeace.lua:213
+Speak for peace	
+
+# Global/MMMWE_WarlockPeace.lua:222
+Pay %d gold	Заплатить %d золотых
+
+# Global/MMMWE_WarlockPeace.lua:225
+"That is not %d gold. Come back when you have it."	"Это не %d золотых. Возвращайтесь, когда они у вас будут."
+
+# Global/MMMWE_WarlockPeace.lua:229
+[The envoy counts the gold slowly, coin by coin] It is all here.	[Посланник медленно, монету за монетой, пересчитывает золото] Всё здесь.
+
+# Global/MMMWE_WarlockPeace.lua:242
+"Good. The Eyes nest in the deep halls under the mountain. Kill every one you find in Thunderfist and come back to me. Until then the masters' word protects you, as long as you don't raise a hand against us."	"Хорошо. Очи гнездятся в глубоких залах под горой. Убейте всех, кого найдёте на Горе Громового Кулака, и возвращайтесь ко мне. До тех пор вас защищает слово мастеров - пока вы не поднимете руку на нас."
+
+# Global/MMMWE_WarlockPeace.lua:244
+"Not one Eye left. The masters did not think you could do it."	"Ни одного Ока не осталось. Мастера не думали, что вам это удастся."
+
+# Global/MMMWE_WarlockPeace.lua:246
+"The Eyes still float in the deep halls. Kill them all, then come back."	"Очи всё ещё парят в глубоких залах. Убейте их всех, тогда возвращайтесь."
+
+# Global/MMMWE_WarlockPeace.lua:249
+A favour	Услуга
+
+# Global/MMMWE_WarlockPeace.lua:260
+Warlock Envoy	Посланник чернокнижников
+
+# Global/MMMWE_WarlockPeace.lua:298
+The deep halls are clear of the Eyes. Return to the warlock envoy.	Глубокие залы очищены от Очей. Вернитесь к посланнику чернокнижников.
+
+# Global/MMMWE_WarlockPeace.lua:321
+You attacked the warlocks: the peace with Thunderfist Mountain is broken!	Вы напали на чернокнижников: мир с Горой Громового Кулака нарушен!
 
 # no longer used
 %s's spell rebounds on %s!	%s: заклинание отражается и бьёт по союзнику (%s)!
@@ -3460,276 +4455,3 @@ A stronger effect of this kind is already active	Уже действует более сильный эфф
 Potions can't raise this any higher	Зельями выше уже не поднять
 %s is free of the zombie infection	%s избавлен(а) от зомби-заразы
 %s has turned into a zombie	%s превратился(-ась) в зомби
-The full moon rises over Blackshire... and the howling begins.	Над Блэкширом восходит полная луна... и начинается вой.
-%s is free of the werewolf's curse	%s свободен от проклятия оборотня
-%s has been bitten by a werewolf... the wound burns strangely.	%s укушен оборотнем... рана странно жжёт.
-%s can only snarl: no spells under the full moon	%s может лишь рычать: под полной луной не до заклинаний
-%s howls at the full moon!	%s воет на полную луну!
-The beast in %s sleeps until the next full moon	Зверь в душе %s спит до следующего полнолуния
-Lycanthropy	Ликантропия
-Wand %d/%d	Жезл %d/%d
-
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Curse	Проклятие
-
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Weakness	Слабость
-
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Sleep	Сон
-
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Fear	Страх
-
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Inebriation	Опьянение
-
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Insanity	Безумие
-
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Paralysis	Паралич
-
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Unconscious	Без сознания
-
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Petrified	Окаменение
-
-# Global/MMMWE_HPSPDisplay.lua (condition debuff)
-Zombie	Зомби
-
-# General/MMMWE_Conditions.lua (soul fatigue)
-%s's soul grows weary: after another death the body decays %dx faster	Душа %s утомлена: после новой смерти тело разлагается быстрее (x%d)
-
-# General/MMMWE_Conditions.lua (soul fatigue)
-%s's soul is eased: the weariness of one death is lifted	Душа %s облегчена: усталость одной смерти снята
-
-# General/MMMWE_SeasonalTrees.lua (apple trees)
-You pick an apple.	Вы срываете яблоко.
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-You brought Haldar home from the Maze to his brother.	Вы вернули Халдара из Лабиринта его брату.
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-One of you wears the robes of a Warlock.	Один из вас носит мантию чернокнижника.
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-You slew Morcarack, who burned our ship to the waterline.	Вы убили Моркарака, сжёгшего наш корабль до самой ватерлинии.
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-Sealed Offer of the Pit	Запечатанное предложение Ямы
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-A letter under Maximus's seal, offering the Warlocks of Thunderfist Mountain a deal for their soul jars.	Письмо под печатью Максимуса с предложением сделки чернокнижникам Горы Громового Кулака: их сосуды для душ в обмен на условия Ямы.
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-Archibald would rather we didn't start a war with Nighon over a few jars, and for once I agree with him: dead warlocks make no jars. Take this letter to Thunderfist Mountain. It carries my seal and my terms. The warlocks watch their caves; show it at the entrances near their town and someone will come out to talk.\n\nThey won't deal with just anyone, mind. If they turn you away, you know what to do.	Арчибальд предпочёл бы не начинать войну с Нигоном из-за нескольких сосудов, и на этот раз я с ним согласен: мёртвые чернокнижники сосудов не делают. Отнесите это письмо на Гору Громового Кулака. На нём моя печать и мои условия. Чернокнижники следят за своими пещерами; покажите письмо у входов рядом с их городом, и кто-нибудь выйдет поговорить.\n\nТолько учтите: они имеют дело не с каждым. Если вас прогонят - вы знаете, что делать.
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-You lost my letter? Here's another. Try to keep this one until it reaches the warlocks.	Потеряли моё письмо? Вот другое. Постарайтесь донести хотя бы это до чернокнижников.
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-You still have my letter. Thunderfist Mountain, the caves near the warlocks' town. Go.	Моё письмо всё ещё у вас. Гора Громового Кулака, пещеры рядом с городом чернокнижников. Ступайте.
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-The warlocks have named their price? Then pay it, one way or another. I want those jars, not a report on the haggling.	Чернокнижники назвали свою цену? Так заплатите её, так или иначе. Мне нужны сосуды, а не отчёт о торге.
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-Peace with the Warlocks	Мир с чернокнижниками
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-[The envoy hands you a heavy case] The jars, as agreed. Tell Maximus the price will not be this low again. And tell him the warlocks keep their word as long as others keep theirs. You may walk in Thunderfist Mountain in peace.	[Посланник протягивает вам тяжёлый ларец] Сосуды, как договаривались. Передайте Максимусу, что так дёшево они ему больше не достанутся. И передайте, что чернокнижники держат слово, пока его держат другие. Можете ходить по Горе Громового Кулака с миром.
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-A figure in dark robes steps out of the cave mouth, eyes glowing red under the hood. \"You carry the seal of the Pit. Speak your business, and be quick.\"	Из пещеры выходит фигура в тёмной мантии, под капюшоном красным светятся глаза. \"На вас печать Ямы. Говорите, с чем пришли, и побыстрее.\"
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-\"Back again. Have you brought the price?\"	\"Снова вы. Принесли плату?\"
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-\"The Eyes no longer stir in the deep halls. We felt it. The masters are pleased.\"	\"Очи в глубоких залах больше не шевелятся. Мы это почувствовали. Мастера довольны.\"
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-\"The masters have nothing more to say to you.\"	\"Мастерам больше нечего вам сказать.\"
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-[The envoy reads the letter and tears it in two] The Pit sends strangers to beg for our jars, and offers nothing but gold. The masters don't know you, and you have done nothing for them. There will be no deal. Go home, or come and take the jars, if you dare.	[Посланник читает письмо и рвёт его надвое] Яма присылает чужаков выпрашивать наши сосуды и не предлагает ничего, кроме золота. Мастера вас не знают, и вы ничего для них не сделали. Сделки не будет. Ступайте домой - или придите и возьмите сосуды сами, если осмелитесь.
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-[The envoy breaks the seal and reads in silence] Maximus. Last year he called us thieves, and now he wants our jars again. Still, the masters know your names. %s\n\nFor that alone they are willing to deal. A case of soul jars for %d gold. Or for a favour: the Eyes have crept into the deep halls of Thunderfist and spoil our work there. Clear them out, and the jars are yours. While you do it, no warlock will raise a hand against you.	[Посланник ломает печать и молча читает] Максимус. В прошлом году он называл нас ворами, а теперь ему снова нужны наши сосуды. И всё же мастера знают ваши имена. %s\n\nЛишь поэтому они готовы на сделку. Ларец сосудов для душ за %d золотых. Или за услугу: Очи заползли в глубокие залы Горы Громового Кулака и мешают нашей работе. Очистите их, и сосуды ваши. Пока вы этим заняты, ни один чернокнижник не поднимет на вас руку.
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-The sealed offer	Запечатанное предложение
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-Pay %d gold	Заплатить %d золотых
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-\"That is not %d gold. Come back when you have it.\"	\"Это не %d золотых. Возвращайтесь, когда они у вас будут.\"
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-[The envoy counts the gold slowly, coin by coin] It is all here.	[Посланник медленно, монету за монетой, пересчитывает золото] Всё здесь.
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-\"Good. The Eyes nest in the deep halls under the mountain. Kill every one you find in Thunderfist and come back to me. Until then the masters' word protects you, as long as you don't raise a hand against us.\"	\"Хорошо. Очи гнездятся в глубоких залах под горой. Убейте всех, кого найдёте на Горе Громового Кулака, и возвращайтесь ко мне. До тех пор вас защищает слово мастеров - пока вы не поднимете руку на нас.\"
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-\"Not one Eye left. The masters did not think you could do it.\"	\"Ни одного Ока не осталось. Мастера не думали, что вам это удастся.\"
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-\"The Eyes still float in the deep halls. Kill them all, then come back.\"	\"Очи всё ещё парят в глубоких залах. Убейте их всех, тогда возвращайтесь.\"
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-A favour	Услуга
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-Warlock Envoy	Посланник чернокнижников
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-The deep halls are clear of the Eyes. Return to the warlock envoy.	Глубокие залы очищены от Очей. Вернитесь к посланнику чернокнижников.
-
-# Global/MMMWE_WarlockPeace.lua (peace talks)
-You attacked the warlocks: the peace with Thunderfist Mountain is broken!	Вы напали на чернокнижников: мир с Горой Громового Кулака нарушен!
-
-# General/MMMWE_HerbShrubs.lua (herb shrubs)
-Widowsweep bush	Куст вдовьих ягод
-
-# General/MMMWE_HerbShrubs.lua (herb shrubs)
-Phirna plant	Корень фирны
-
-# General/MMMWE_HerbShrubs.lua (herb shrubs)
-Poppysnaps	Маки
-
-# General/MMMWE_HerbShrubs.lua (herb shrubs)
-The shrub is bare: nothing grows in winter.	Куст голый: зимой ничего не растёт.
-
-# General/MMMWE_HerbShrubs.lua (herb shrubs)
-This shrub has been picked already.	С этого куста уже всё собрано.
-
-# General/MMMWE_HerbShrubs.lua (herb shrubs)
-You pick %s (%d).	Вы собираете: %s (%d).
-
-# General/MMMWE_HerbShrubs.lua (herb shrubs)
-You pick %s.	Вы собираете: %s.
-
-# Global/MMMWE_BankLoans.lua (bank)
-[The clerk counts out %d gold] Sign here. You owe the bank %d gold, due by %s. Repay at any of our banks. A word of advice: the bank always collects.	[Служащий отсчитывает %d золотых] Подпишите здесь. Вы должны банку %d золотых, срок - до %s. Вернуть можно в любом нашем банке. И совет: банк всегда своё получает.
-
-# Global/MMMWE_BankLoans.lua (bank)
-You owe %d gold, and you have only %d with you and %d in your account.	Вы должны %d золотых, а у вас с собой только %d и на счету %d.
-
-# Global/MMMWE_BankLoans.lua (bank)
-The loan is repaid in full: %d gold. It is a pleasure to do business with you.	Ссуда погашена полностью: %d золотых. Приятно иметь с вами дело.
-
-# Global/MMMWE_BankLoans.lua (bank)
-%d gold paid. You still owe %d gold.	Уплачено %d золотых. Вы ещё должны %d золотых.
-
-# Global/MMMWE_BankLoans.lua (bank)
-You already have %d deposits with us. Wait until one of them ends.	У вас уже %d вкладов у нас. Подождите, пока какой-нибудь из них закончится.
-
-# Global/MMMWE_BankLoans.lua (bank)
-%d gold deposited for %d month(s). On %s, %d gold will go into your account.	%d золотых положено на %d мес. %s на ваш счёт поступит %d золотых.
-
-# Global/MMMWE_BankLoans.lua (bank)
-%d deposit(s) closed before their term: %d gold back, without interest.	Закрыто досрочно вкладов: %d. Возвращено %d золотых, без процентов.
-
-# Global/MMMWE_BankLoans.lua (bank)
-Our terms for you here: loans up to %d gold for %d months at %s%% a year; term deposits at %s%% (1 month), %s%% (3), %s%% (6), %s%% (12) a year.	Наши условия для вас здесь: ссуды до %d золотых на %d мес. под %s%% годовых; срочные вклады под %s%% (1 месяц), %s%% (3), %s%% (6), %s%% (12) годовых.
-
-# Global/MMMWE_BankLoans.lua (bank)
-With your reputation hereabouts, the bank lends you nothing.	С вашей репутацией в этих краях банк ничего вам не одолжит.
-
-# Global/MMMWE_BankLoans.lua (bank)
-Your loan is OVERDUE: %d gold, and it grows every week.	Ваша ссуда ПРОСРОЧЕНА: %d золотых, и долг растёт каждую неделю.
-
-# Global/MMMWE_BankLoans.lua (bank)
-Your loan: %d gold, due by %s.	Ваша ссуда: %d золотых, срок - до %s.
-
-# Global/MMMWE_BankLoans.lua (bank)
-Deposit: %d gold for %d month(s), %d gold on %s.	Вклад: %d золотых на %d мес., %d золотых к %s.
-
-# Global/MMMWE_BankLoans.lua (bank)
-Loans and term deposits, at your service. Every bank of ours keeps the same books.	Ссуды и срочные вклады к вашим услугам. Во всех наших банках одни и те же книги.
-
-# Global/MMMWE_BankLoans.lua (bank)
-Loans	Ссуды
-
-# Global/MMMWE_BankLoans.lua (bank)
-Term deposits	Срочные вклады
-
-# Global/MMMWE_BankLoans.lua (bank)
-Our terms and your accounts	Наши условия и ваши счета
-
-# Global/MMMWE_BankLoans.lua (bank)
-Borrow %d gold	Занять %d золотых
-
-# Global/MMMWE_BankLoans.lua (bank)
-Ask for a loan	Попросить ссуду
-
-# Global/MMMWE_BankLoans.lua (bank)
-I am sorry. With your reputation hereabouts, the bank cannot lend you anything.	Сожалею. С вашей репутацией в этих краях банк ничего не может вам одолжить.
-
-# Global/MMMWE_BankLoans.lua (bank)
-Repay everything (%d gold)	Вернуть всё (%d золотых)
-
-# Global/MMMWE_BankLoans.lua (bank)
-Pay what I carry (%d gold)	Отдать, что есть с собой (%d золотых)
-
-# Global/MMMWE_BankLoans.lua (bank)
-Back	Назад
-
-# Global/MMMWE_BankLoans.lua (bank)
-%d month(s) at %s%% a year	%d мес. под %s%% годовых
-
-# Global/MMMWE_BankLoans.lua (bank)
-Close my deposits early	Закрыть вклады досрочно
-
-# Global/MMMWE_BankLoans.lua (bank)
-Deposit %d gold	Положить %d золотых
-
-# Global/MMMWE_BankLoans.lua (bank)
-Deposit all my gold (%d)	Положить всё золото (%d)
-
-# Global/MMMWE_BankLoans.lua (bank)
-Bank Clerk	Банковский служащий
-
-# Global/MMMWE_BankLoans.lua (bank)
-A term deposit has ended: %d gold went into your bank account.	Срочный вклад закончился: %d золотых поступило на ваш банковский счёт.
-
-# Global/MMMWE_BankLoans.lua (bank)
-Your loan fell due: the bank took %d gold from your savings.	Срок ссуды истёк: банк забрал %d золотых из ваших сбережений.
-
-# Global/MMMWE_BankLoans.lua (bank)
-Your loan is overdue! The bank took %d gold from your savings; %d gold is still owed.	Ваша ссуда просрочена! Банк забрал %d золотых из ваших сбережений; долг - ещё %d золотых.
-
-# Global/MMMWE_BankLoans.lua (bank)
-Debt collectors from the bank are after you: you owe %d gold!	За вами идут сборщики долгов банка: вы должны %d золотых!
-
-# Global/MMMWE_HPSPDisplay.lua (debuff: a backfired Dark spell)
-Ill Luck	Невезение
-
-# General/MMMWE_ItemDurability.lua (breaks)
-%s's %s has broken! It will survive %d more break(s).	%s: %s ломается! Выдержит ещё поломок: %d.
-
-# General/MMMWE_ItemDurability.lua (breaks)
-%s's %s has broken! The next break will destroy it.	%s: %s ломается! Следующая поломка его уничтожит.
-
-# General/MMMWE_ItemDurability.lua (breaks)
-%s's %s breaks beyond repair and is lost!	%s: %s ломается безвозвратно и пропадает!
-
-# General/MMMWE_Main.lua (durability tooltip)
-%s, breaks %d/%d	%s, поломки %d/%d
-
-# Global/MMMWE_HPSPDisplay.lua (party speed)
-Speed %d%%	Скорость %d%%
-
-# Global/MMMWE_HPSPDisplay.lua (party speed)
-(slowed)	(замедление)
-
-# General/MMMWE_MonsterAbilities.lua (ability)
-Slow	Замедление
-
-# General/MMMWE_MonsterAbilities.lua (ability)
-%s slows the party down!	%s замедляет отряд!
-
