@@ -9,8 +9,9 @@
 	  Each regular weapon asks for its family's main stat (Might or Accuracy) and points of its
 	  weapon skill, rising with its place in the family by price (r = 0 for the cheapest, 1 for
 	  the dearest):  stat 10 + 60 x r,  skill 1 + 14 x r (any rank). Artifacts, relics and
-	  specials ask as much as the dearest item of their family, plus what they add to that stat
-	  (an artifact of +40 Might asks 70 + 40 = 110 Might).
+	  specials ask as much as the dearest item of their family. An artifact or relic whose
+	  requirements are missed gives none of its stat additions (its penalties stay:
+	  Global/ExtraArtifacts.lua, StoreEffects).
 	  Only the base stat and the skill's own points count (no spells, potions or items), so buffs
 	  can't open a higher-tier weapon. A staff takes the best of Might, Intellect and
 	  Personality. Below a requirement the weapon's own damage is halved and
@@ -161,22 +162,9 @@ local function build()
 			end
 			r = max(0, min(1, (lo + (hi - lo - 1) / 2) / (#p - 1)))
 		end
-		-- (01.12.26) an artifact or relic that adds to the stat it is checked against asks that
-		-- much more (Global/ExtraArtifacts.lua bonuses; staves: the largest of the three)
-		local extra = 0
-		if e.Unique then
-			local ab = Merge.Tables and Merge.Tables.ArtifactBonuses
-			local st = ab and ab[e.N] and ab[e.N].Stats
-			if st then
-				local S = const.Stats
-				local list = f[3] == "Any" and {S.Might, S.Intellect, S.Personality}
-					or {f[3] == "Accuracy" and S.Accuracy or S.Might}
-				for _, k in ipairs(list) do extra = max(extra, st[k] or 0) end
-			end
-		end
 		Info[e.N] = {
 			Fam = e.Fam, Unique = e.Unique, R = r,
-			ReqStat = f[3], Req = floor(R.StatBase + R.StatSpan * r + 0.5) + extra,
+			ReqStat = f[3], Req = floor(R.StatBase + R.StatSpan * r + 0.5),
 			ReqSkill = WEAPON_SKILL[e.Skill] and e.Skill or nil,
 			ReqPoints = floor(R.SkillBase + R.SkillSpan * r + 0.5),
 		}
@@ -583,6 +571,29 @@ function events.GameInitialized2()
 			apply(pl, p)
 		end,
 	}
+end
+
+-- the artifacts' stat additions follow the requirements: when a wielded unique weapon's
+-- requirements become met or missed (a skill trained, a stat potion), its wielder's item
+-- bonuses are counted again (Game.CountItemBonuses = ExtraArtifacts.lua's StoreEffects)
+local ReqState, ReqClock = {}, 0
+function events.Tick()
+	if os.clock() - ReqClock < 1 then return end
+	ReqClock = os.clock()
+	if not Game.CountItemBonuses then return end
+	for i, pl in Party do
+		local key = ""
+		for _, slot in ipairs({pl.ItemMainHand, pl.ItemExtraHand, pl.ItemBow}) do
+			if slot > 0 then
+				local n = pl.Items[slot].Number
+				local inf = info(n)
+				if inf and inf.Unique then key = key .. n .. (meets(pl, n) and "+" or "-") end
+			end
+		end
+		local idx = Party.PlayersIndexes[i]
+		if ReqState[idx] ~= nil and ReqState[idx] ~= key then pcall(Game.CountItemBonuses, idx) end
+		ReqState[idx] = key
+	end
 end
 
 ---------------------------------------------------------------------------

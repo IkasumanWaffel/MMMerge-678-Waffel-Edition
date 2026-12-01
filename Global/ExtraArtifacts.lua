@@ -7,8 +7,6 @@ local Log = Log
 local min, max, floor, ceil, random, sqrt = math.min, math.max, math.floor, math.ceil, math.random, math.sqrt
 local PlayerEffects		= {}
 local ArtifactBonuses	= {}
--- (01.12.26) MMMWE_WeaponReinforce.lua raises a unique weapon's requirement by the stat it adds
-Merge.Tables.ArtifactBonuses = ArtifactBonuses
 local SpecialBonuses	= {}
 local StoreEffects
 local AdvInnScreen = const.Screens.AdventurersInn
@@ -1016,9 +1014,14 @@ StoreEffects = function(player_index, postpone_gc)
 				Mod = ArtifactBonuses[Item.Number]
 				if Mod then
 					-- Stats
+					-- (01.12.26) a weapon whose requirements its wielder misses gives none of its
+					-- stat additions; its penalties stay (MMMWE_WeaponReinforce.lua)
+					local reqMissed = MF.WeaponMeetsReq and MF.WeaponInfo
+						and MF.WeaponInfo(Item.Number) and not MF.WeaponMeetsReq(Player, Item.Number)
 					if Mod.Stats then
 						T = PLT.Stats
 						for k,v in pairs(Mod.Stats) do
+							if reqMissed and v > 0 then v = 0 end
 							if k == 3 and (TKPreventDeathFromNegativeEndurance == 1) then
 								T[k] = (T[k] or 0) + v   -- (23.11.26) the total is kept above -base Endurance in Core/events.lua
 							else
