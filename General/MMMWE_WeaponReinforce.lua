@@ -8,7 +8,7 @@
 	Requirements
 	  Each regular weapon asks for its family's main stat (Might or Accuracy) and points of its
 	  weapon skill, rising with its place in the family by price (r = 0 for the cheapest, 1 for
-	  the dearest):  stat 10 + 140 x r,  skill 1 + 14 x r (any rank). Artifacts, relics and
+	  the dearest):  stat 10 + 60 x r,  skill 1 + 14 x r (any rank). Artifacts, relics and
 	  specials ask as much as the dearest item of their family.
 	  Only the base stat and the skill's own points count (no spells, potions or items), so buffs
 	  can't open a higher-tier weapon. Below a requirement the weapon's own damage is halved and
@@ -59,7 +59,7 @@ local R = {
 	RegularMax  = 10,
 	UniqueMax   = 5,
 	Grade       = {E = 0.2, D = 0.5, C = 0.8, B = 1.2, A = 1.6, S = 2.0},
-	StatBase    = 10,   StatSpan  = 140,
+	StatBase    = 10,   StatSpan  = 60,    -- (01.12.26) was 140: base stats grow only from rare items, barrels and potions
 	SkillBase   = 1,    SkillSpan = 14,
 	UnmetDamage = 0.5,
 	ShopMax     = 6,
