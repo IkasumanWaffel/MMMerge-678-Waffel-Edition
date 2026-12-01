@@ -20,6 +20,8 @@
 	  e = the stat's effect from the stat table (40 at 400), the current values (buffs count),
 	  never below 0. Grades: E 0.2, D 0.5, C 0.8, B 1.2, A 1.6, S 2.0; a regular weapon's grades
 	  rise one letter at +4 and at +8. Crossbows don't scale.
+	  Staves also scale with magic (grade C): + gMagic x e / 40 of the better of Intellect and
+	  Personality, so a sorcerer's or a cleric's staff grows with the caster's own stat.
 	  The flat Might bonus no longer applies to armed melee (taken out in CalcStatBonusBySkills)
 	  nor to bows and crossbows (MMMWE_Main.lua): Might works through the weapon's Might grade.
 	  Bare hands and cestuses keep it.
@@ -96,7 +98,7 @@ local FAMILY = {
 	["Flail"]            = {"B", "E", "Might", Pool = "Mace"},
 	["Hammer"]           = {"A", nil, "Might"},
 	["Warhammer"]        = {"A", nil, "Might"},
-	["Staff"]            = {"D", "D", "Might"},
+	["Staff"]            = {"D", "D", "Might", Magic = "C"},   -- + the better of Intellect / Personality
 	["Longbow"]          = {"E", "B", "Accuracy"},
 	["Bow"]              = {"E", "B", "Accuracy", Pool = "Longbow"},
 	["Crossbow"]         = {nil, nil, "Might"},
@@ -226,9 +228,11 @@ local function damageMult(pl, it)
 	local L = levelOf(it)
 	local f = FAMILY[i.Fam]
 	local gm, ga = gradeAt(f[1], L, i.Unique), gradeAt(f[2], L, i.Unique)
+	local gx = gradeAt(f.Magic, L, i.Unique)
 	local s = 1
 	if gm then s = s + R.Grade[gm] * effect(pl:GetMight()) / 40 end
 	if ga then s = s + R.Grade[ga] * effect(pl:GetAccuracy()) / 40 end
+	if gx then s = s + R.Grade[gx] * max(effect(pl:GetIntellect()), effect(pl:GetPersonality())) / 40 end
 	local m = (1 + R.PerLevel * L) * s
 	if not meets(pl, it.Number) then m = m * R.UnmetDamage end
 	return m
@@ -331,9 +335,11 @@ function MF.WeaponCardLines(n, charges)
 	local sc = {}
 	if gm then sc[#sc + 1] = string.format("%s %s", STAT_TEXT.Might, gm) end
 	if ga then sc[#sc + 1] = string.format("%s %s", STAT_TEXT.Accuracy, ga) end
+	local gx = gradeAt(f.Magic, L, i.Unique)
+	if gx then sc[#sc + 1] = string.format("%s %s", Tx"Intellect/Personality", gx) end
 	local line2 = #sc > 0 and string.format(Tx"Scaling: %s", table.concat(sc, ", ")) or Tx"Scaling: none"
 	local maxL = i.Unique and R.UniqueMax or R.RegularMax
-	line2 = line2 .. string.format(Tx"   Reinforced: +%d/%d", L, maxL)
+	line2 = line2 .. string.format(Tx"\nReinforced: +%d/%d", L, maxL)
 	return string.format(Tx"\nRequires: %s\n%s", req, line2)
 end
 
