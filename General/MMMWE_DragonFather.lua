@@ -179,19 +179,19 @@ local function toggle(pl)
 		fusedList()[roster] = nil
 		recount(roster)
 		evt.PlaySound{D.FuseSound}
-		Game.ShowStatusText(string.format(Tx"%s parts the Power of the Dragon Father", pl.Name))
+		Game.ShowStatusText(string.format(Tx"%s unfuses the Dragon Father's set", pl.Name))
 		return
 	end
 	local n = partsWorn(pl)
 	if n < ALL then
-		Game.ShowStatusText(string.format(Tx"The Power of the Dragon Father needs all %d parts worn (%d of %d)", ALL, n, ALL))
+		Game.ShowStatusText(string.format(Tx"Fusing needs all %d parts worn (%d of %d)", ALL, n, ALL))
 		evt.PlaySound{358}
 		return
 	end
 	fusedList()[roster] = true
 	recount(roster)
 	evt.PlaySound{D.FuseSound}
-	Game.ShowStatusText(string.format(Tx"The parts fuse: %s bears the Power of the Dragon Father!", pl.Name))
+	Game.ShowStatusText(string.format(Tx"%s bears the Power of the Dragon Father!", pl.Name))
 	if MF.DragonFatherOnFuse then pcall(MF.DragonFatherOnFuse, pl) end   -- the quest, when it comes
 end
 
@@ -215,7 +215,7 @@ function events.Tick()
 		if pl and partsWorn(pl) < ALL then
 			vars.DragonFatherFused[roster] = nil
 			recount(roster)
-			Game.ShowStatusText(string.format(Tx"The Power of the Dragon Father falls apart on %s", pl.Name))
+			Game.ShowStatusText(string.format(Tx"The Dragon Father's set falls apart on %s", pl.Name))
 		end
 	end
 end

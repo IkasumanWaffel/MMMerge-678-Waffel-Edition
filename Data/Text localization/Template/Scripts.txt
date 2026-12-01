@@ -1001,16 +1001,16 @@ I don't think so. Leave me alone.
 The Dragon's Ward turns the spell aside	
 
 # General/MMMWE_DragonFather.lua:182
-%s parts the Power of the Dragon Father	
+%s unfuses the Dragon Father's set	
 
 # General/MMMWE_DragonFather.lua:187
-The Power of the Dragon Father needs all %d parts worn (%d of %d)	
+Fusing needs all %d parts worn (%d of %d)	
 
 # General/MMMWE_DragonFather.lua:194
-The parts fuse: %s bears the Power of the Dragon Father!	
+%s bears the Power of the Dragon Father!	
 
 # General/MMMWE_DragonFather.lua:218
-The Power of the Dragon Father falls apart on %s	
+The Dragon Father's set falls apart on %s	
 
 # General/MMMWE_DragonFather.lua:242
 Power of the Dragon Father: fused	
