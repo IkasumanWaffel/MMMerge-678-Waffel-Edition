@@ -1181,8 +1181,20 @@ end
 -- (random loot: ItemsExtra.txt continent factors of the ores)
 ---------------------------------------------------------------------------
 
-B.ShopOreChance = 0.15        -- a weapon shop's refill: chance of ore in stock
-B.ShopOreMax    = 2           -- pieces at most
+-- (01.12.26) weapons are reinforced with ore (MMMWE_WeaponReinforce.lua) and base stats grow
+-- only from rare items, barrels and potions, so blacksmiths stock much more ore, the common
+-- grades the most: each refill rolls each grade of the shop's range (by its best item) on its
+-- own. It was one roll of 15% for 1-2 pieces of one grade.
+B.ShopOreChance  = 1          -- a weapon shop's refill: chance to stock ore at all (test: 1)
+B.ShopOreByGrade = {          -- [grade] = {chance, pieces at most}
+	{0.75, 4},   -- Iron
+	{0.60, 3},   -- Siertal
+	{0.45, 3},   -- Phylt
+	{0.35, 2},   -- Kergar
+	{0.25, 2},   -- Erudine
+	{0.15, 1},   -- Stalt
+}
+B.ShopOreMaxSlots = 4         -- places of the stock ore may take at most (one item always stays)
 
 function events.GameInitialized2()
 	-- the MM7 ores have value 0 in Items.txt (sold for "n/a" or 1 gold): same as the MM8 ones
@@ -1193,13 +1205,13 @@ function events.GameInitialized2()
 end
 
 -- grade range by the shop's best item (shop tier)
-local function shopOreGrade(best)
-	if best < 300 then return random(1, 2)
-	elseif best < 1000 then return random(2, 3)
-	elseif best < 3000 then return random(3, 4)
-	elseif best < 8000 then return random(4, 5)
+local function shopOreRange(best)
+	if best < 300 then return 1, 2
+	elseif best < 1000 then return 2, 3
+	elseif best < 3000 then return 3, 4
+	elseif best < 8000 then return 4, 5
 	end
-	return random(5, 6)
+	return 5, 6
 end
 
 local function looksLikeBlacksmith(items)
@@ -1221,10 +1233,18 @@ end
 -- ones the shop shows
 local function stockOre(items, best, used)
 	local base = (Merge.Vars and Merge.Vars.Continent == 2) and 1488 or 686
-	for n = 1, min(random(1, B.ShopOreMax), #used - 1) do
+	local stock = {}
+	local lo, hi = shopOreRange(best)
+	for g = lo, hi do
+		local c = B.ShopOreByGrade[g]
+		if B.ShopDebug or random() < c[1] then
+			for _ = 1, random(1, c[2]) do stock[#stock + 1] = g end
+		end
+	end
+	for n = 1, min(#stock, B.ShopOreMaxSlots, #used - 1) do
 		local slot = table.remove(used, random(1, #used))
 		local it = items[slot]
-		it.Number = base + shopOreGrade(best) - 1
+		it.Number = base + stock[n] - 1
 		it.Bonus, it.Bonus2, it.BonusStrength, it.Charges, it.MaxCharges = 0, 0, 0, 0, 0
 		it.Identified = true
 		it.Broken = false
