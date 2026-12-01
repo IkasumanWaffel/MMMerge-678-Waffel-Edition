@@ -1015,7 +1015,8 @@ StoreEffects = function(player_index, postpone_gc)
 				if Mod then
 					-- Stats
 					-- (01.12.26) a weapon whose requirements its wielder misses gives none of its
-					-- stat additions; its penalties stay (MMMWE_WeaponReinforce.lua)
+					-- stat, skill or magic school additions; its penalties stay
+					-- (MMMWE_WeaponReinforce.lua)
 					local reqMissed = MF.WeaponMeetsReq and MF.WeaponInfo
 						and MF.WeaponInfo(Item.Number) and not MF.WeaponMeetsReq(Player, Item.Number)
 					if Mod.Stats then
@@ -1033,11 +1034,12 @@ StoreEffects = function(player_index, postpone_gc)
 					if Mod.Skills then
 						T = PLT.Skills
 						for k,v in pairs(Mod.Skills) do
+							if reqMissed and v > 0 then v = 0 end
 							T[k] = (T[k] or 0) + v
 						end
 					end
 					-- Spell muls
-					if Mod.SpellBonus then
+					if Mod.SpellBonus and not reqMissed then
 						T = PLT.Skills
 						for k,v in pairs(Mod.SpellBonus) do
 							local base = SplitSkill(Player.Skills[k])
@@ -1713,7 +1715,9 @@ function events.CalcStatBonusByItems(t)
 	if StaffSlot > 0 then
 		local StaffNum = Player.Items[StaffSlot].Number
 		local IsStaff = Game.ItemsTxt[StaffNum].Skill
-		if IsStaff == const.Skills.Staff and not Player.Items[StaffSlot].Broken then
+		-- (01.12.26) not while its wielder misses its requirements (MMMWE_WeaponReinforce.lua)
+		if IsStaff == const.Skills.Staff and not Player.Items[StaffSlot].Broken
+				and not (MF.WeaponMeetsReq and not MF.WeaponMeetsReq(Player, StaffNum)) then
 			local SS, SM = SplitSkill(Player:GetSkill(0))
 			SMDiv = 5 - SM
 			StaffFocusPower = math.min(Game.ItemsTxt[StaffNum].Mod2,math.min(SS,select(SM, 3, 6, 9, 20))) + Game.ItemsTxt[StaffNum].Mod1DiceCount*Game.ItemsTxt[StaffNum].Mod1DiceSides/SMDiv

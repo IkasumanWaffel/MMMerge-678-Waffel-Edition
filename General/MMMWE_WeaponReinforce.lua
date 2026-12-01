@@ -14,8 +14,11 @@
 	  Global/ExtraArtifacts.lua, StoreEffects).
 	  Only the base stat and the skill's own points count (no spells, potions or items), so buffs
 	  can't open a higher-tier weapon. A staff takes the best of Might, Intellect and
-	  Personality. Below a requirement the weapon's own damage is halved and
-	  its bonus (Mod2) adds nothing to the attack.
+	  Personality. Below a requirement the weapon's own damage is halved,
+	  its bonus (Mod2) adds nothing to the attack, its parry chance is halved, its recovery is 25%
+	  slower and its crit chance and crit damage bonus are halved (01.12.26). A staff gives no
+	  bonus to the magic schools and a unique weapon none of its stat, skill or school
+	  additions (Global/ExtraArtifacts.lua).
 
 	Scaling
 	  The weapon's own damage roll (dice + bonus) x (1 + 0.1 x level) x
@@ -27,10 +30,11 @@
 	  Personality, so a sorcerer's or a cleric's staff grows with the caster's own stat.
 	  The flat Might bonus no longer applies to armed melee (taken out in CalcStatBonusBySkills)
 	  nor to bows and crossbows (MMMWE_Main.lua): Might works through the weapon's Might grade.
-	  Bare hands and cestuses keep it.
+	  Bare hands and cestuses keep it, bare hands only with the Unarmed skill learned (01.12.26).
 
 	Reinforcement
-	  Regular weapons +1 .. +10, artifacts, relics and specials +1 .. +5. Ore used on a character
+	  Regular weapons +1 .. +10, artifacts, relics and specials +1 .. +5. Each level adds 10% to
+	  the weapon's own damage and +1 attack (+2 on unique weapons). Ore used on a character
 	  (the ore on the cursor, more pieces of it from the backpack):
 	    regular  +1 1 Iron, +2 2 Iron, +3 1 Siertal, +4 2 Siertal, +5 1 Phylt, +6 2 Phylt,
 	             +7 1 Kergar, +8 2 Kergar, +9 2 Erudine, +10 1 Stalt
@@ -65,6 +69,11 @@ local R = {
 	StatBase    = 10,   StatSpan  = 60,    -- (01.12.26) was 140: base stats grow only from rare items, barrels and potions
 	SkillBase   = 1,    SkillSpan = 14,
 	UnmetDamage = 0.5,
+	UnmetParry       = 0.5,     -- (01.12.26) x parry chance with a missed requirement
+	UnmetRecoveryPct = 25,      --             + % recovery
+	UnmetCrit        = 0.5,     --             x crit chance and x crit damage bonus
+	AttackPerLevel       = 1,   -- (01.12.26) attack per reinforcement level
+	AttackPerLevelUnique = 2,
 	ShopMax     = 6,
 	MasterMax   = 10,
 	GoldShare   = 0.1,
@@ -195,6 +204,13 @@ local function levelOfCharges(ch)
 	return (c >= 1 and c <= R.RegularMax) and c or 0
 end
 
+-- the level of item number n with these Charges, 0 for anything that isn't a reinforced weapon
+-- (MMMWE_Main.lua hides such a weapon's Charges line on its card)
+function MF.WeaponLevelFromCharges(n, ch)
+	if not n or n <= 0 or not info(n) then return 0 end
+	return levelOfCharges(ch)
+end
+
 local function gradeAt(g, level, unique)
 	if not g then return nil end
 	if unique then return g end
@@ -271,33 +287,67 @@ local function armed(pl)
 end
 MF.ArmedWithWeapon = armed
 
--- armed melee: no flat Might bonus (it is in the weapon's Might grade)
+-- armed melee: no flat Might bonus (it is in the weapon's Might grade). (01.12.26) Bare hands
+-- keep it only with the Unarmed skill learned: well-placed blows are a trained fist-fighter's
+-- (an untrained one under a Might buff hit harder than with a weapon)
+local function unarmedLearned(pl)
+	return (SplitSkill(pl.Skills[SK.Unarmed]) or 0) > 0
+end
+MF.UnarmedMightBonus = unarmedLearned
+
 function events.CalcStatBonusBySkills(t)
 	if t.Stat ~= const.Stats.MeleeDamageBase or not t.Player then return end
-	if armed(t.Player) then
+	if armed(t.Player) or not unarmedLearned(t.Player) then
 		t.Result = t.Result - Game.GetStatisticEffect(t.Player:GetMight())
 	end
 end
 
--- a missed requirement: the weapon's bonus adds nothing to the attack
+-- attack of a wielded weapon: + AttackPerLevel per reinforcement level (unique weapons
+-- AttackPerLevelUnique); with a requirement missed the weapon's bonus (Mod2) and its level add
+-- nothing
+local function attackChange(pl, it)
+	if not meets(pl, it.Number) then return -Game.ItemsTxt[it.Number].Mod2 end
+	local i = info(it.Number)
+	return levelOf(it) * (i.Unique and R.AttackPerLevelUnique or R.AttackPerLevel)
+end
+MF.WeaponAttackChange = attackChange
+
 function events.CalcStatBonusByItems(t)
 	local pl = t.Player
 	if not pl then return end
 	if t.Stat == const.Stats.MeleeAttack then
 		for _, slot in ipairs({pl.ItemMainHand, pl.ItemExtraHand}) do
 			local it = handWeapon(pl, slot)
-			if it and not meets(pl, it.Number) then
-				t.Result = t.Result - Game.ItemsTxt[it.Number].Mod2
-			end
+			if it then t.Result = t.Result + attackChange(pl, it) end
 		end
 	elseif t.Stat == const.Stats.RangedAttack then
 		local slot = pl.ItemBow
-		if slot > 0 and not pl.Items[slot].Broken then
-			local n = pl.Items[slot].Number
-			if info(n) and not meets(pl, n) then t.Result = t.Result - Game.ItemsTxt[n].Mod2 end
+		if slot > 0 and not pl.Items[slot].Broken and info(pl.Items[slot].Number) then
+			t.Result = t.Result + attackChange(pl, pl.Items[slot])
 		end
 	end
 end
+
+-- (01.12.26) a weapon whose requirements are missed also parries less often, recovers slower
+-- and crits less (MMMWE_Main.lua asks): true if a weapon in use misses its requirements
+local function anyUnmet(pl, ranged)
+	if ranged then
+		local slot = pl.ItemBow
+		if slot > 0 and not pl.Items[slot].Broken then
+			local n = pl.Items[slot].Number
+			return info(n) ~= nil and not meets(pl, n)
+		end
+		return false
+	end
+	for _, slot in ipairs({pl.ItemMainHand, pl.ItemExtraHand}) do
+		local it = handWeapon(pl, slot)
+		if it and not meets(pl, it.Number) then return true end
+	end
+	return false
+end
+function MF.WeaponParryPenalty(pl) return anyUnmet(pl, false) and R.UnmetParry or 1 end
+function MF.WeaponRecoveryPenalty(pl, ranged) return anyUnmet(pl, ranged) and R.UnmetRecoveryPct or 0 end
+function MF.WeaponCritPenalty(pl, melee) return anyUnmet(pl, not melee) and R.UnmetCrit or 1 end
 
 -- display: the game's melee range with each hand's weapon part scaled (MMMWE_Main.lua)
 function MF.WeaponScaleRange(pl, minD, maxD)
@@ -347,6 +397,9 @@ function MF.WeaponCardLines(n, charges)
 	local line2 = #sc > 0 and string.format(Tx"Scaling: %s", table.concat(sc, ", ")) or Tx"Scaling: none"
 	local maxL = i.Unique and R.UniqueMax or R.RegularMax
 	line2 = line2 .. string.format(Tx"\nReinforced: +%d/%d", L, maxL)
+	if L > 0 then
+		line2 = line2 .. string.format(Tx" (attack +%d)", L * (i.Unique and R.AttackPerLevelUnique or R.AttackPerLevel))
+	end
 	return string.format(Tx"\nRequires: %s\n%s", req, line2)
 end
 
@@ -439,30 +492,32 @@ local function sameOre(grade)
 end
 
 -- what the next level of `it` takes. shop: the smith works (gold, his cap), else the character
--- (Repair). Returns a plan {It, Name, Next, Grade, Pieces, Gold} or nil and the reason.
+-- (Repair). Returns a plan {It, Name, Next, Grade, Pieces, Gold} or nil, the reason, the plan so
+-- far and a short reason for the smith's menu line.
 local function plan(pl, it, shop, repairOk)
-	if not it then return nil, Tx"Hold the weapon to reinforce (Shift: the bow)." end
+	if not it then return nil, Tx"Hold the weapon to reinforce (Shift: the bow).", nil, Tx"No weapon in hand" end
 	local i = info(it.Number)
 	local name = Game.ItemsTxt[it.Number].Name
-	if not it.Identified then return nil, Tx"The weapon must be identified first." end
-	if it.Broken then return nil, Tx"The weapon is broken." end
+	if not it.Identified then return nil, Tx"The weapon must be identified first.", nil, Tx"Not identified" end
+	if it.Broken then return nil, Tx"The weapon is broken.", nil, Tx"Broken" end
 	local L = levelOf(it)
-	if L == 0 and it.Charges ~= 0 then return nil, Tx"This weapon can't be reinforced." end
+	if L == 0 and it.Charges ~= 0 then return nil, Tx"This weapon can't be reinforced.", nil, Tx"Can't be reinforced" end
 	local maxL = i.Unique and R.UniqueMax or R.RegularMax
-	if L >= maxL then return nil, string.format(Tx"%s is fully reinforced.", name) end
+	if L >= maxL then return nil, string.format(Tx"%s is fully reinforced.", name), nil, Tx"Fully reinforced" end
 	local nextL = L + 1
 	local need = (i.Unique and R.Unique or R.Regular)[nextL]
 	local p = {It = it, Name = name, Next = nextL, Grade = need[1], Pieces = need[2], Gold = 0}
 	if shop then
 		local master = masterSmith()
 		local cap = master and R.MasterMax or R.ShopMax
-		if i.Unique and not master then return nil, Tx"Only a master smith can reinforce this weapon.", p end
+		if i.Unique and not master then return nil, Tx"Only a master smith can reinforce this weapon.", p, Tx"Master smiths only" end
 		if nextL > cap then
-			return nil, string.format(Tx"This smith can reinforce up to +%d; a master smith goes further.", cap), p
+			return nil, string.format(Tx"This smith can reinforce up to +%d; a master smith goes further.", cap), p,
+				string.format(Tx"Up to +%d here", cap)
 		end
 		p.Gold = max(1, floor(Game.ItemsTxt[it.Number].Value * R.GoldShare * nextL + 0.5))
 	else
-		if i.Unique then return nil, Tx"Only a master smith can reinforce this weapon.", p end
+		if i.Unique then return nil, Tx"Only a master smith can reinforce this weapon.", p, Tx"Master smiths only" end
 		if repairOk then
 			local ok, msg = repairOk(pl, p.Grade)
 			if not ok then return nil, msg, p end
@@ -526,8 +581,8 @@ local function shopLine()
 	if Game.HouseScreen ~= MAIN_SCREEN or not inWeaponShop() then return nil end
 	local pl = Party[max(Game.CurrentPlayer, 0)]
 	if not pl then return nil end
-	local p, why, part = plan(pl, target(pl), true)
-	return pl, p, why, part
+	local p, why, part, short = plan(pl, target(pl), true)
+	return pl, p, why, short
 end
 
 function events.GameInitialized2()
@@ -539,7 +594,7 @@ function events.GameInitialized2()
 		Layer = 0, Screen = const.Screens.House,
 		Condition = function(self)
 			if Game.CurrentScreen ~= const.Screens.House then return false end
-			local ok, pl, p, why, part = pcall(shopLine)
+			local ok, pl, p, why, short = pcall(shopLine)
 			if not ok or not pl then return false end
 			local it = lastMenuItem()
 			if not it then return false end
@@ -552,7 +607,9 @@ function events.GameInitialized2()
 				if short then ore = "\f63488" .. ore .. "\f00000" end
 				self.Text = string.format(Tx"Reinforce to +%d\n%s, %d gold", p.Next, ore, p.Gold)
 			else
-				self.Text = Tx"Reinforce: " .. (why or "")
+				-- (01.12.26) a short reason on two lines (the long one runs out of the panel); the
+				-- full text comes on a click
+				self.Text = Tx"Reinforce" .. "\n" .. (short or "")
 			end
 			return true
 		end,

@@ -552,7 +552,9 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 		HastePct        = 25,
 		SwiftPct        = 20,        -- of Swiftness, of Darkness, Elderaxe, Wyrm Spitter, ...
 		FinalityPct     = 20,        -- Finality (slower)
-		CrossbowPct     = 100,        -- crossbows, Might effect takes it off again
+		CrossbowPct     = 50,        -- crossbows (01.12.26: 150 of the bows' 100; was +100 with the Might
+		                             -- effect taking it off again, but Might no longer helps them:
+		                             -- MMMWE_WeaponReinforce.lua)
 		ArtifactPct     = 1,         -- % per point of artifact attack delay mods (ExtraArtifacts.lua)
 		MinMelee        = MS.Attack and MS.Attack.MinimalMeleeAttackDelay or 30,
 		MinRanged       = MS.Attack and MS.Attack.MinimalRangedAttackDelay or 15,
@@ -659,7 +661,7 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 		if t.Ranged then
 			local name = usedTxt and usedTxt.NotIdentifiedName or ""
 			if name == "Crossbow" or name == "Relic Crossbow" then
-				d = d * factor(RECOVERY.CrossbowPct) * factor(-Game.GetStatisticEffect(Pl:GetMight()))
+				d = d * factor(RECOVERY.CrossbowPct)
 			end
 		else
 			local wp = subtypePct(main)
@@ -667,6 +669,8 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 			d = d * factor(wp)
 			d = d * factor(-amPct)
 		end
+		-- (01.12.26) a weapon whose requirements are missed is slower (MMMWE_WeaponReinforce.lua)
+		if MF.WeaponRecoveryPenalty then d = d * factor(MF.WeaponRecoveryPenalty(Pl, t.Ranged)) end
 		d = d * factor(armorPct)
 		d = d * factor(-RECOVERY.SkillPct * skillLvl)
 		d = d * factor(-RECOVERY.SpeedPct * speedFx)
@@ -1268,6 +1272,12 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 	-- returns the damage multiplier (1 when no crit)
 	function CalcCrits(Player, Melee, Mon)
 		local c, d, sndSkill = MF.GetCritStats(Player, Melee)
+		-- (01.12.26) weapons whose requirements are missed: less crit chance and damage
+		-- (MMMWE_WeaponReinforce.lua)
+		if MF.WeaponCritPenalty then
+			local k = MF.WeaponCritPenalty(Player, Melee)
+			c, d = c * k, 1 + (d - 1) * k
+		end
 		local chance = c * getCurseMult(Player)
 
 		if Melee then
@@ -1649,6 +1659,8 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 				and Game.ItemsTxt[pl.Items[pl.ItemExtraHand].Number].Skill ~= const.Skills.Shield
 			if not hasWeapon then
 				local us, um = SplitSkill(pl:GetSkill(const.Skills.Unarmed))
+				-- (01.12.26) the Might bonus only with the Unarmed skill (MMMWE_WeaponReinforce.lua)
+				if MF.UnarmedMightBonus and not MF.UnarmedMightBonus(pl) then might = 0 end
 				return math.max(0, 2 + (um >= 3 and us * 2 or um == 2 and us or 0) + might)
 			end
 		end
@@ -1821,6 +1833,9 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 		end
 		p.Chance = math.min(p.Chance, PARRY.ChanceCap[p.Kind])
 		p.Phys = math.min(p.Phys, PARRY.PowerCap[p.Kind])
+		-- (01.12.26) a parrying weapon whose requirements are missed parries less often
+		-- (MMMWE_WeaponReinforce.lua)
+		if MF.WeaponParryPenalty then p.Chance = p.Chance * MF.WeaponParryPenalty(pl) end
 		p.Magic = p.Phys * (2 / 3)
 		p.Energy = p.Phys / 3
 		if MF.StanceDefendBonus then p.Chance = p.Chance + MF.StanceDefendBonus(pl) end   -- MMMWE_Resources.lua
@@ -2362,9 +2377,23 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 	for n = 2232, 2249 do SpecialItemGroups[n] = 9 end
 
 	local DICell = 0
+	local HiddenCharges   -- {Ptr, Value}: a reinforced weapon's Charges hidden from the card
 	mem.autohook(0x41d3b3, function(d)
 		DICharge = mem.i4[d.ecx + 0x10]
 		DICell = mem.u1[d.ecx + 0x19]
+		-- (01.12.26) a reinforced weapon keeps its level in Charges (MMMWE_WeaponReinforce.lua):
+		-- no "Charges: 9002" line. The game reads Charges right after this hook and skips the line
+		-- at 0; the value is put back at 0x41D3D5, where both ways of the card go on.
+		if MF.WeaponLevelFromCharges and MF.WeaponLevelFromCharges(mem.i4[d.ecx], DICharge) > 0 then
+			HiddenCharges = {Ptr = d.ecx + 0x10, Value = DICharge}
+			mem.i4[d.ecx + 0x10] = 0
+		end
+	end)
+	mem.autohook(0x41d3d5, function(d)
+		if HiddenCharges then
+			mem.i4[HiddenCharges.Ptr] = HiddenCharges.Value
+			HiddenCharges = nil
+		end
 	end)
 
 	mem.autohook(0x41d217, function(d)
