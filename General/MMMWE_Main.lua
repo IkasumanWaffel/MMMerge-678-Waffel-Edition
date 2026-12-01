@@ -2468,13 +2468,6 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 
 	function DefineWeaponString(ItNumber)
 		local item = Game.ItemsTxt[ItNumber]
-		-- (01.12.26) requirements, scaling and level under the weapon line (MMMWE_WeaponReinforce.lua);
-		-- the weapon line is the last one before the description, so the card grows with it
-		-- (lines added to the Type / Durability text overlap it)
-		local extra = MF.WeaponCardLines and MF.WeaponCardLines(ItNumber, DICharge) or ""
-		if item.EquipStat == 2 and item.Skill == const.Skills.Bow then
-			return cachedCstring((item.Mod2 == 0 and Tx"%s: +%d   %s: %dd%d" or " +%d") .. extra)
-		end
 		if item.EquipStat ~= 0 and item.EquipStat ~= 1 then
 			return cachedCstring(" +%d")
 		end
@@ -2499,9 +2492,9 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 		local parryStr = string.format(Tx"\nParry Power: %d%s", parry,"%%")
 
 		if item.Mod2 == 0 then
-			return cachedCstring(Tx"%s: +%d   %s: %dd%d" .. parryStr .. extra)
+			return cachedCstring(Tx"%s: +%d   %s: %dd%d" .. parryStr)
 		else
-			return cachedCstring(" +%d" .. parryStr .. extra)
+			return cachedCstring(" +%d" .. parryStr)
 		end
 	end
 
@@ -2572,6 +2565,11 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 		local BS, BM = SplitSkill(pl:GetSkill(7))
 
 		smartPatch(0x41D220, "push ", DefineDurabilityString(IN))
+		-- (01.12.26) a weapon's requirements, scaling and level under its description, as the
+		-- spellbooks' learning lines (MMMWE_WeaponReinforce.lua): the game sizes the card by the
+		-- description. Added to the Type / Durability text they overlapped the weapon line, and
+		-- added to the weapon line (a printf format into the game's own buffer) they crashed it.
+		if MF.WeaponNotes then pcall(MF.WeaponNotes, IN, DICharge) end
 		if MF.SpellBookNotes then MF.SpellBookNotes(IN) end   -- who can learn a spellbook's spell
 		if MF.PotionNotes then MF.PotionNotes(IN) end         -- a potion's known recipes (MMMWE_Alchemy.lua)
 
@@ -2579,8 +2577,7 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 			local bStrings = DefineBlasterModString(IN, BS)
 			smartPatch(0x41d2d9, "push ", bStrings[1])
 			smartPatch(0x41d2f8, "push ", bStrings[2])
-		elseif (Game.ItemsTxt[IN].EquipStat == 0 or Game.ItemsTxt[IN].EquipStat == 1
-				or (Game.ItemsTxt[IN].EquipStat == 2 and Game.ItemsTxt[IN].Skill == const.Skills.Bow))
+		elseif (Game.ItemsTxt[IN].EquipStat == 0 or Game.ItemsTxt[IN].EquipStat == 1)
 			and Game.CurrentScreen ~= 10 and Game.CurrentScreen ~= 13 and Game.CurrentScreen ~= 14 then
 			if Game.ItemsTxt[IN].Mod2 == 0 then
 				smartPatch(0x41d2d9, "push ", DefineWeaponString(IN))

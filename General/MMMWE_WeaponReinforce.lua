@@ -343,6 +343,18 @@ function MF.WeaponCardLines(n, charges)
 	return string.format(Tx"\nRequires: %s\n%s", req, line2)
 end
 
+-- the card's lines under the item's description (MMMWE_Main.lua, before each item card;
+-- the same way MMMWE_SpellBookInfo.lua adds the spellbooks' learning lines)
+local OrigNotes = {}
+function MF.WeaponNotes(n, charges)
+	if not info(n) then return end
+	local it = Game.ItemsTxt[n]
+	if not OrigNotes[n] then OrigNotes[n] = it.Notes end
+	local lines = MF.WeaponCardLines(n, charges):gsub("^\n", "")
+	local text = OrigNotes[n] .. "\n\n" .. lines
+	if it.Notes ~= text then it.Notes = text end
+end
+
 ---------------------------------------------------------------------------
 -- reinforcement
 ---------------------------------------------------------------------------
