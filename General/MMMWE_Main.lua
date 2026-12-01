@@ -2435,9 +2435,7 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 	function DefineDurabilityString(ItNumber)
 		local item = Game.ItemsTxt[ItNumber]
 		if WItemSkills[item.Skill] then
-			-- (01.12.26) requirements, scaling and level (MMMWE_WeaponReinforce.lua)
-			local extra = MF.WeaponCardLines and MF.WeaponCardLines(ItNumber, DICharge) or ""
-			return cachedCstring(string.format(Tx"Type: %s \nDurability: %s", EqType, durLine(ItNumber)) .. extra)
+			return cachedCstring(string.format(Tx"Type: %s \nDurability: %s", EqType, durLine(ItNumber)))
 		-- (16.11.26) every piece that wears (MMMWE_ItemDurability.lua groups them by slot: body armor,
 		-- helm, belt, gauntlets, boots), not only Leather / Chain / Plate: robes, hats, crowns too
 		elseif AItemSkills[item.Skill] or item.EquipStat == 3 or (item.EquipStat >= 5 and item.EquipStat <= 9 and item.EquipStat ~= 7) then
@@ -2470,6 +2468,13 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 
 	function DefineWeaponString(ItNumber)
 		local item = Game.ItemsTxt[ItNumber]
+		-- (01.12.26) requirements, scaling and level under the weapon line (MMMWE_WeaponReinforce.lua);
+		-- the weapon line is the last one before the description, so the card grows with it
+		-- (lines added to the Type / Durability text overlap it)
+		local extra = MF.WeaponCardLines and MF.WeaponCardLines(ItNumber, DICharge) or ""
+		if item.EquipStat == 2 and item.Skill == const.Skills.Bow then
+			return cachedCstring((item.Mod2 == 0 and Tx"%s: +%d   %s: %dd%d" or " +%d") .. extra)
+		end
 		if item.EquipStat ~= 0 and item.EquipStat ~= 1 then
 			return cachedCstring(" +%d")
 		end
@@ -2494,9 +2499,9 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 		local parryStr = string.format(Tx"\nParry Power: %d%s", parry,"%%")
 
 		if item.Mod2 == 0 then
-			return cachedCstring(Tx"%s: +%d   %s: %dd%d" .. parryStr)
+			return cachedCstring(Tx"%s: +%d   %s: %dd%d" .. parryStr .. extra)
 		else
-			return cachedCstring(" +%d" .. parryStr)
+			return cachedCstring(" +%d" .. parryStr .. extra)
 		end
 	end
 
@@ -2574,7 +2579,8 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 			local bStrings = DefineBlasterModString(IN, BS)
 			smartPatch(0x41d2d9, "push ", bStrings[1])
 			smartPatch(0x41d2f8, "push ", bStrings[2])
-		elseif (Game.ItemsTxt[IN].EquipStat == 0 or Game.ItemsTxt[IN].EquipStat == 1)
+		elseif (Game.ItemsTxt[IN].EquipStat == 0 or Game.ItemsTxt[IN].EquipStat == 1
+				or (Game.ItemsTxt[IN].EquipStat == 2 and Game.ItemsTxt[IN].Skill == const.Skills.Bow))
 			and Game.CurrentScreen ~= 10 and Game.CurrentScreen ~= 13 and Game.CurrentScreen ~= 14 then
 			if Game.ItemsTxt[IN].Mod2 == 0 then
 				smartPatch(0x41d2d9, "push ", DefineWeaponString(IN))
