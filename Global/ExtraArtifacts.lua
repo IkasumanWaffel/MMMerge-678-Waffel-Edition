@@ -908,8 +908,27 @@ local ItemSpcBonuses = {}
 -- MMMWE (15.11.26): the lists are open to other scripts
 Merge.Functions.ArtifactSpcBonuses = ItemSpcBonuses
 
+-- (02.12.26) a weapon whose requirements its wielder misses keeps its own specials back
+-- (MMMWE_WeaponReinforce.lua): pl the wielder, n the item number
+local function WeaponReqMissed(pl, n)
+	return pl and MF.WeaponMeetsReq and MF.WeaponInfo and MF.WeaponInfo(n)
+		and not MF.WeaponMeetsReq(pl, n) and true or false
+end
+MF.WeaponReqMissed = WeaponReqMissed
+
+-- the character whose backpack holds the item at address p
+local function OwnerOfItemPtr(p)
+	local arr = Party.PlayersArray
+	local base, size = arr["?ptr"], arr[0]["?size"]
+	local i = math.floor((p - base) / size)
+	if i >= 0 and i < arr.count then return arr[i] end
+end
+
 function events.ItemHasBonus2(t)
 	local Bonuses = ItemSpcBonuses[t.ItemId]
+	if Bonuses and t.PlayerPtr and WeaponReqMissed(MF.GetPlayerFromPtr(t.PlayerPtr), t.ItemId) then
+		Bonuses = nil
+	end
 	if Bonuses and table.find(Bonuses, t.Bonus2) then
 		t.Result = 1
 	end
@@ -950,6 +969,9 @@ function events.ItemHasBonus2OfGroup(t)
 	end
 	local Bonuses = ItemSpcBonuses[t.ItemId]
 	if not Bonuses then
+		return
+	end
+	if t.ItemPtr and WeaponReqMissed(OwnerOfItemPtr(t.ItemPtr), t.ItemId) then
 		return
 	end
 	for _, bonus in pairs(Bonuses) do
@@ -1025,8 +1047,8 @@ StoreEffects = function(player_index, postpone_gc)
 					-- (01.12.26) a weapon whose requirements its wielder misses gives none of its
 					-- stat, skill or magic school additions; its penalties stay
 					-- (MMMWE_WeaponReinforce.lua)
-					local reqMissed = MF.WeaponMeetsReq and MF.WeaponInfo
-						and MF.WeaponInfo(Item.Number) and not MF.WeaponMeetsReq(Player, Item.Number)
+					-- (02.12.26) everything the weapon gives is kept back, only its drawbacks stay
+					local reqMissed = WeaponReqMissed(Player, Item.Number)
 					if Mod.Stats then
 						T = PLT.Stats
 						for k,v in pairs(Mod.Stats) do
@@ -1055,7 +1077,7 @@ StoreEffects = function(player_index, postpone_gc)
 						end
 					end
 					-- Buffs
-					if Mod.Buffs then
+					if Mod.Buffs and not reqMissed then
 						T = PLT.Buffs
 						local Skill, Mas = SpellPowerByItemSkill(Player, Item)
 						for k,v in pairs(Mod.Buffs) do
@@ -1063,7 +1085,7 @@ StoreEffects = function(player_index, postpone_gc)
 						end
 					end
 					-- Party Buffs
-					if Mod.PartyBuffs then
+					if Mod.PartyBuffs and not reqMissed then
 						T = PLT.PartyBuffs
 						local skill, mas = SpellPowerByItemSkill(Player, Item)
 						if Mod.PartyBuffs.ReqMastery <= mas then
@@ -1074,14 +1096,14 @@ StoreEffects = function(player_index, postpone_gc)
 						end
 					end
 					-- Effect immunities
-					if Mod.EffectImmunities then
+					if Mod.EffectImmunities and not reqMissed then
 						T = PLT.EffectImmunities
 						for k,v in pairs(Mod.EffectImmunities) do
 							T[k] = true
 						end
 					end
-					-- Attack recovery
-					if Mod.ModAttackDelay then
+					-- Attack recovery (a faster one is kept back)
+					if Mod.ModAttackDelay and not (reqMissed and Mod.ModAttackDelay < 0) then
 						local IsRangedItem = Game.ItemsTxt[Item.Number].EquipStat == const.ItemType.Missile - 1
 						T = PLT.AttackDelay
 						T[IsRangedItem and 1 or 2] = (T[IsRangedItem and 1 or 2] or 0) + Mod.ModAttackDelay
@@ -1090,17 +1112,17 @@ StoreEffects = function(player_index, postpone_gc)
 					if Mod.HPSPRegen then
 						T = PLT.HPSPRegen
 						for k, v in pairs(Mod.HPSPRegen) do
-							T[k] = (T[k] or 0) + v
+							if not (reqMissed and v > 0) then T[k] = (T[k] or 0) + v end
 						end
 					end
 					-- Over time effects
-					if Mod.OverTimeEffect then
+					if Mod.OverTimeEffect and not reqMissed then
 						table.insert(PLT.OverTimeEffects, Mod.OverTimeEffect)
 					end
 				end
 
 				-- Bonus2
-				if ItemSpcBonuses[Item.Number] then
+				if ItemSpcBonuses[Item.Number] and not WeaponReqMissed(Player, Item.Number) then
 					T = PLT.SpcBonuses
 					for _, bonus in pairs(ItemSpcBonuses[Item.Number]) do
 						T[bonus] = true

@@ -1299,7 +1299,7 @@ local function SetItemsModifiersHooks()
 	]])
 
 	hook(NewCode, function(d)
-		local t = {ItemId = i4[d.ebx], Bonus2 = i4[d.ebx + 0xC], Group = 2, Result = 0}
+		local t = {ItemId = i4[d.ebx], Bonus2 = i4[d.ebx + 0xC], Group = 2, Result = 0, ItemPtr = d.ebx}
 		events.call("ItemHasBonus2OfGroup", t)
 		--MF.LogInfo("Bonus2OfGroup: %d - %d (%d)", t.ItemId, t.Result, t.Group)
 		d.eax = t.Result
@@ -1394,7 +1394,7 @@ local function SetItemsModifiersHooks()
 	]])
 
 	hook(NewCode, function(d)
-		local t = {ItemId = i4[d.eax], Bonus2 = i4[d.eax + 0xC], Group = 1, Result = 0}
+		local t = {ItemId = i4[d.eax], Bonus2 = i4[d.eax + 0xC], Group = 1, Result = 0, ItemPtr = d.eax}
 		events.call("ItemHasBonus2OfGroup", t)
 		--MF.LogInfo("Bonus2OfGroup: %d - %d (%d)", t.ItemId, t.Result, t.Group)
 		d.eax = t.Result
