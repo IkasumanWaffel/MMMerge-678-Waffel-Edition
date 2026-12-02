@@ -1004,20 +1004,20 @@ do
 			je @skip
 			mov dword [%d], 0
 			cmp ebp, [%d]
-			jle @a
+			jle @keepebp
 			mov ebp, [%d]
-		@a:
+		@keepebp:
 			push eax
 			mov eax, [%d]
 			cmp [esp+0x18], eax
-			jle @b
+			jle @keep14
 			mov [esp+0x18], eax
-		@b:
+		@keep14:
 			mov eax, [%d]
 			cmp [esp+0x14], eax
-			jle @c
+			jle @keep10
 			mov [esp+0x14], eax
-		@c:
+		@keep10:
 			pop eax
 		@skip:
 		]]):format(FLAG, FLAG, SEBP, SEBP, S14, S10))
