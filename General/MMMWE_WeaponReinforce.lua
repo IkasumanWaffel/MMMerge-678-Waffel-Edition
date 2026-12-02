@@ -22,11 +22,11 @@
 
 	Scaling
 	  The weapon's own damage roll (dice + bonus) x (1 + 0.1 x level) x
-	    (1 + gMight x eMight / 40 + gAccuracy x eAccuracy / 40)
+	    (1 + gMight x eMight / 20 + gAccuracy x eAccuracy / 20)   (R.StatDivisor, 03.12.26; was 40)
 	  e = the stat's effect from the stat table (40 at 400), the current values (buffs count),
 	  never below 0. Grades: E 0.2, D 0.5, C 0.8, B 1.2, A 1.6, S 2.0; a regular weapon's grades
 	  rise one letter at +4 and at +8. Crossbows don't scale.
-	  Staves also scale with magic (grade C): + gMagic x e / 40 of the better of Intellect and
+	  Staves also scale with magic (grade C): + gMagic x e / 20 of the better of Intellect and
 	  Personality, so a sorcerer's or a cleric's staff grows with the caster's own stat.
 	  The flat Might bonus no longer applies to armed melee (taken out in CalcStatBonusBySkills)
 	  nor to bows and crossbows (MMMWE_Main.lua): Might works through the weapon's Might grade.
@@ -80,10 +80,11 @@ local R = {
 	StatBase    = 10,   StatSpan  = 60,    -- (01.12.26) was 140: base stats grow only from rare items, barrels and potions
 	SkillBase   = 1,    SkillSpan = 14,
 	UnmetDamage = 0.5,
-	-- (02.12.26) the grades add flat damage: grade x the stat's effect (the old flat Might bonus is
-	-- C x 1.25); the off hand and the bow get a share of it (one bonus per blow, as before; ranged
-	-- had no Might bonus at all)
-	FlatShare = {Main = 1, Extra = 0.5, Bow = 0.5},
+	-- (03.12.26) back to the multiplier: the flat bonus (02.12.26) was a cure for damage that
+	-- never got scaled at all (the hooks didn't run, see rollHook). StatDivisor: a grade x the
+	-- stat's effect / this is added to x1 (was 40: an unreinforced weapon then hit for about 60% of
+	-- the old roll + Might bonus; 20 gives about the old damage at +0, 2-2.5 times it at +8)
+	StatDivisor = 20,
 	UnmetParry       = 0.5,     -- (01.12.26) x parry chance with a missed requirement
 	UnmetRecoveryPct = 25,      --             + % recovery
 	UnmetCrit        = 0.5,     --             x crit chance and x crit damage bonus
@@ -279,7 +280,7 @@ local INFUSIONS = {
 	{Key = "Heavy",   Name = Tx"Heavy",   Spec = 1, M = 2,  A = false, X = false, Req = "Might"},
 	{Key = "Sharp",   Name = Tx"Sharp",   Spec = 2, M = -1, A = 2,     X = false, Req = "Accuracy"},
 	{Key = "Arcane",  Name = Tx"Arcane",  Spec = 3, M = -1, A = -1,    X = "C",   Req = "Any"},
-	{Key = "Raw",     Name = Tx"Raw",     Spec = 4, M = -2, A = -2,    X = -2,    Base = 1.5,  ReqMul = 2 / 3},  -- (02.12.26) 1.25 with the multiplier
+	{Key = "Raw",     Name = Tx"Raw",     Spec = 4, M = -2, A = -2,    X = -2,    Base = 1.25, ReqMul = 2 / 3},
 	{Key = "Refined", Name = Tx"Refined", Spec = 0, M = 1,  A = 1,     Base = 0.85},
 }
 MF.WeaponInfusions = INFUSIONS
@@ -348,30 +349,32 @@ MF.WeaponMeetsReq = meets
 
 local function effect(v) return max(0, Game.GetStatisticEffect(v)) end
 
--- (02.12.26) a weapon's damage for pl: (roll x the infusion's base + the grades' flat stat bonus
--- x share) x (1 + 10% a level), halved below the requirements. Returns mult, flat: the damage
--- is roll x mult + flat. share: R.FlatShare of the hand (Main, Extra, Bow)
-local function damageParts(pl, it, share)
+-- a weapon's damage multiplier for pl (03.12.26, the 01.12.26 formula again):
+--   (1 + 10% a level) x (1 + grade x the stat's effect / R.StatDivisor for each graded stat) x the infusion's
+--   base, halved below the requirements
+-- Returns mult, flat (flat always 0: kept for the callers of the 02.12.26 flat version)
+local function damageParts(pl, it)
 	if not it or it.Number <= 0 then return 1, 0 end
 	local i = info(it.Number)
 	if not i then return 1, 0 end
 	local L, inf = levelOf(it), infusionOf(it)
 	local gm, ga, gx = grades(i, L, inf)
-	local flat = 0
-	if gm then flat = flat + R.Grade[gm] * effect(pl:GetMight()) end
-	if ga then flat = flat + R.Grade[ga] * effect(pl:GetAccuracy()) end
-	if gx then flat = flat + R.Grade[gx] * max(effect(pl:GetIntellect()), effect(pl:GetPersonality())) end
-	local lv = 1 + R.PerLevel * L
-	if not meets(pl, it.Number, inf) then lv = lv * R.UnmetDamage end
-	return lv * (INFUSIONS[inf] and INFUSIONS[inf].Base or 1), lv * flat * (share or 1)
+	local s = 1
+	local dv = R.StatDivisor
+	if gm then s = s + R.Grade[gm] * effect(pl:GetMight()) / dv end
+	if ga then s = s + R.Grade[ga] * effect(pl:GetAccuracy()) / dv end
+	if gx then s = s + R.Grade[gx] * max(effect(pl:GetIntellect()), effect(pl:GetPersonality())) / dv end
+	local m = (1 + R.PerLevel * L) * s * (INFUSIONS[inf] and INFUSIONS[inf].Base or 1)
+	if not meets(pl, it.Number, inf) then m = m * R.UnmetDamage end
+	return m, 0
 end
 MF.WeaponDamageParts = damageParts
-MF.WeaponFlatShare = R.FlatShare
+MF.WeaponDamageMult = function(pl, it) return (damageParts(pl, it)) end
 
--- what a roll of v comes to (display)
-local function applyParts(pl, it, v, share)
-	local m, f = damageParts(pl, it, share)
-	return max(0, floor(v * m + f + 0.5))
+-- what a roll of v comes to (combat and display)
+local function applyParts(pl, it, v)
+	local m = damageParts(pl, it)
+	return max(0, floor(v * m + 0.5))
 end
 MF.WeaponDamageApply = applyParts
 
@@ -393,7 +396,7 @@ local function rollHook(addr, reg, plReg, hand)
 		local slot = hand == "Main" and pl.ItemMainHand or hand == "Extra" and pl.ItemExtraHand or pl.ItemBow
 		if slot <= 0 then return end
 		local total = d[reg] + d.eax
-		d[reg] = applyParts(pl, pl.Items[slot], total, R.FlatShare[hand]) - d.eax
+		d[reg] = applyParts(pl, pl.Items[slot], total) - d.eax
 		MF.WeaponRollHooks[hand] = MF.WeaponRollHooks[hand] + 1
 	end)
 end
@@ -540,14 +543,13 @@ function MF.WeaponCritPenalty(pl, melee) return anyUnmet(pl, not melee) and R.Un
 
 -- display: the game's melee range with each hand's weapon part scaled (MMMWE_Main.lua)
 function MF.WeaponScaleRange(pl, minD, maxD)
-	for k, slot in ipairs({pl.ItemMainHand, pl.ItemExtraHand}) do
+	for _, slot in ipairs({pl.ItemMainHand, pl.ItemExtraHand}) do
 		local it = handWeapon(pl, slot)
 		if it then
 			local txt = Game.ItemsTxt[it.Number]
-			local share = R.FlatShare[k == 1 and "Main" or "Extra"]
 			local lo, hi = txt.Mod1DiceCount + txt.Mod2, txt.Mod1DiceCount * txt.Mod1DiceSides + txt.Mod2
-			minD = minD + applyParts(pl, it, lo, share) - lo
-			maxD = maxD + applyParts(pl, it, hi, share) - hi
+			minD = minD + applyParts(pl, it, lo) - lo
+			maxD = maxD + applyParts(pl, it, hi) - hi
 		end
 	end
 	return max(0, minD), max(0, maxD)
