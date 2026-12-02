@@ -107,6 +107,10 @@ def body_material(coat):
     uvn.name = "WE_uv"; uvn.uv_map = "UVMap"
     nt.links.new(uvn.outputs["UV"], tex.inputs["Vector"])
     nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    try:                                   # less sheen on the black coat, so it reads black, not charcoal
+        bsdf.inputs["Specular IOR Level"].default_value = 0.2 if coat == "shire" else 0.5
+    except Exception:
+        pass
 
 def hair_material(coat):
     name = "WE_hair_" + coat
