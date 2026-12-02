@@ -97,6 +97,18 @@ local R = {
 	-- ore grade and pieces per new level
 	Regular = {{1, 1}, {1, 2}, {2, 1}, {2, 2}, {3, 1}, {3, 2}, {4, 1}, {4, 2}, {5, 2}, {6, 1}},
 	Unique  = {{5, 1}, {5, 2}, {5, 4}, {5, 8}, {6, 1}},
+	-- (02.12.26) Arcane focus: an Arcane weapon of these skills adds to these magic schools as a
+	-- staff does (its own bonus up to the skill and the rank's cap, + dice / (5 - rank)), times
+	-- ArcaneShare x its picture's height / ArcaneStaffHeight (a staff's), at most ArcaneShare
+	ArcaneShare = 0.5, ArcaneStaffHeight = 280, ArcaneCap = {3, 6, 9, 20},
+	ArcaneSchools = {
+		Mace   = {"Spirit", "Mind", "Body"},           -- maces, flails, hammers, clubs: the Self
+		Dagger = {"Fire", "Air", "Water", "Earth"},   -- the casters' knife: the elements
+		Sword  = {"Light", "Dark"},
+		Axe    = {"Fire", "Earth"},
+		Spear  = {"Water", "Air"},
+		Bow    = {"Air", "Light"},
+	},
 }
 MF.WeaponReinforceSettings = R
 
@@ -399,9 +411,67 @@ local function attackChange(pl, it)
 end
 MF.WeaponAttackChange = attackChange
 
+-- (02.12.26) Arcane focus (R.ArcaneSchools): staves keep their own focus (ExtraArtifacts.lua)
+local ARCANE = 3   -- INFUSIONS[3]
+local SCHOOL_STAT = {Fire = 34, Air = 35, Water = 36, Earth = 37, Spirit = 38, Mind = 39, Body = 40,
+	Light = 41, Dark = 42}
+local SCHOOL_TEXT = {Fire = Tx"Fire", Air = Tx"Air", Water = Tx"Water", Earth = Tx"Earth",
+	Spirit = Tx"Spirit", Mind = Tx"Mind", Body = Tx"Body", Light = Tx"Light", Dark = Tx"Dark"}
+local HeightCache = {}
+local function pictureHeight(n)
+	local h = HeightCache[n]
+	if h == nil then
+		h = false
+		local ok, idx = pcall(function() return Game.IconsLod:LoadBitmap(Game.ItemsTxt[n].Picture) end)
+		if ok and idx and idx >= 0 then
+			local b = Game.IconsLod.Bitmaps[idx]
+			if b and b.Height > 0 then h = b.Height end
+		end
+		HeightCache[n] = h
+	end
+	return h or R.ArcaneStaffHeight / 2
+end
+local SchoolsOfSkill
+local function arcaneSchools(n)
+	if not SchoolsOfSkill then
+		SchoolsOfSkill = {}
+		for name, list in pairs(R.ArcaneSchools) do
+			if SK[name] then SchoolsOfSkill[SK[name]] = list end
+		end
+	end
+	return SchoolsOfSkill[Game.ItemsTxt[n].Skill]
+end
+-- the focus an Arcane weapon (item number n) gives pl: value, its schools (nil: none)
+local function arcaneFocus(pl, n)
+	local txt = Game.ItemsTxt[n]
+	local schools = arcaneSchools(n)
+	if not schools or txt.Skill == SK.Staff or not meets(pl, n, ARCANE) then return 0, schools end
+	local s, m = SplitSkill(pl:GetSkill(txt.Skill))
+	if m < 1 or s < 1 then return 0, schools end
+	local base = min(txt.Mod2, s, R.ArcaneCap[min(m, 4)]) + txt.Mod1DiceCount * txt.Mod1DiceSides / (5 - min(m, 4))
+	local share = R.ArcaneShare * min(1, pictureHeight(n) / R.ArcaneStaffHeight)
+	return floor(base * share + 0.5), schools
+end
+MF.WeaponArcaneFocus = arcaneFocus
+
+local function addFocus(t, pl, it)
+	if not it or it.Broken or infusionOf(it) ~= ARCANE then return end
+	local v, schools = arcaneFocus(pl, it.Number)
+	if v <= 0 or not schools then return end
+	for _, s in ipairs(schools) do
+		if SCHOOL_STAT[s] == t.Stat then t:SetArtifactBonus(v) return end
+	end
+end
+
 function events.CalcStatBonusByItems(t)
 	local pl = t.Player
 	if not pl then return end
+	if t.Stat >= 34 and t.Stat <= 42 then
+		for _, slot in ipairs({pl.ItemMainHand, pl.ItemExtraHand}) do addFocus(t, pl, handWeapon(pl, slot)) end
+		local b = pl.ItemBow
+		if b > 0 and info(pl.Items[b].Number) then addFocus(t, pl, pl.Items[b]) end
+		return
+	end
 	if t.Stat == const.Stats.MeleeAttack then
 		for _, slot in ipairs({pl.ItemMainHand, pl.ItemExtraHand}) do
 			local it = handWeapon(pl, slot)
@@ -487,6 +557,15 @@ function MF.WeaponCardLines(n, charges)
 		line2 = line2 .. string.format(Tx" (attack +%d)", L * (i.Unique and R.AttackPerLevelUnique or R.AttackPerLevel))
 	end
 	if INFUSIONS[inf] then line2 = line2 .. string.format(Tx"\nInfusion: %s", INFUSIONS[inf].Name) end
+	-- (02.12.26) an Arcane weapon's focus for the current character
+	if inf == ARCANE and pl then
+		local v, schools = arcaneFocus(pl, n)
+		if schools and Game.ItemsTxt[n].Skill ~= SK.Staff then
+			local names = {}
+			for _, s in ipairs(schools) do names[#names + 1] = SCHOOL_TEXT[s] or s end
+			line2 = line2 .. string.format(Tx"\nArcane focus: +%d to %s", v, table.concat(names, ", "))
+		end
+	end
 	return string.format(Tx"\nRequires: %s\n%s", req, line2)
 end
 

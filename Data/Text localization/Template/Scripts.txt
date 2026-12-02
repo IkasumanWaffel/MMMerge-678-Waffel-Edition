@@ -538,7 +538,7 @@ Temp. %s:
 # General/MMMWE_Conditions.lua:273
 %s feels better after the rest	
 
-# General/MMMWE_Conditions.lua:379, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047, General/MMMWE_WeaponReinforce.lua:458
+# General/MMMWE_Conditions.lua:379, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047, General/MMMWE_WeaponReinforce.lua:528
 Might	
 
 # General/MMMWE_Conditions.lua:379, General/MMMWE_CustomClassEditor.lua:774, General/MMMWE_CustomClasses.lua:583, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047
@@ -550,7 +550,7 @@ Personality
 # General/MMMWE_Conditions.lua:380, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047
 Endurance	
 
-# General/MMMWE_Conditions.lua:380, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047, General/MMMWE_WeaponReinforce.lua:458
+# General/MMMWE_Conditions.lua:380, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047, General/MMMWE_WeaponReinforce.lua:528
 Accuracy	
 
 # General/MMMWE_Conditions.lua:380, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047
@@ -3019,214 +3019,244 @@ Threat %d%%
 # General/MMMWE_UnarmedGM.lua:127
 %s strikes again!	
 
-# General/MMMWE_WeaponReinforce.lua:263
+# General/MMMWE_WeaponReinforce.lua:275
 Heavy	
 
-# General/MMMWE_WeaponReinforce.lua:264
+# General/MMMWE_WeaponReinforce.lua:276
 Sharp	
 
-# General/MMMWE_WeaponReinforce.lua:265
+# General/MMMWE_WeaponReinforce.lua:277
 Arcane	
 
-# General/MMMWE_WeaponReinforce.lua:266
+# General/MMMWE_WeaponReinforce.lua:278
 Raw	
 
-# General/MMMWE_WeaponReinforce.lua:267
+# General/MMMWE_WeaponReinforce.lua:279
 Refined	
 
-# General/MMMWE_WeaponReinforce.lua:458
+# General/MMMWE_WeaponReinforce.lua:418
+Fire	
+
+# General/MMMWE_WeaponReinforce.lua:418
+Air	
+
+# General/MMMWE_WeaponReinforce.lua:418
+Water	
+
+# General/MMMWE_WeaponReinforce.lua:418
+Earth	
+
+# General/MMMWE_WeaponReinforce.lua:419
+Spirit	
+
+# General/MMMWE_WeaponReinforce.lua:419
+Mind	
+
+# General/MMMWE_WeaponReinforce.lua:419
+Body	
+
+# General/MMMWE_WeaponReinforce.lua:419
+Light	
+
+# General/MMMWE_WeaponReinforce.lua:419
+Dark	
+
+# General/MMMWE_WeaponReinforce.lua:528
 Might, Intellect or Personality	
 
-# General/MMMWE_WeaponReinforce.lua:459
+# General/MMMWE_WeaponReinforce.lua:529
 Staff	
 
-# General/MMMWE_WeaponReinforce.lua:459
+# General/MMMWE_WeaponReinforce.lua:529
 Sword	
 
-# General/MMMWE_WeaponReinforce.lua:459
+# General/MMMWE_WeaponReinforce.lua:529
 Dagger	
 
-# General/MMMWE_WeaponReinforce.lua:460
+# General/MMMWE_WeaponReinforce.lua:530
 Axe	
 
-# General/MMMWE_WeaponReinforce.lua:460
+# General/MMMWE_WeaponReinforce.lua:530
 Spear	
 
-# General/MMMWE_WeaponReinforce.lua:460
+# General/MMMWE_WeaponReinforce.lua:530
 Bow	
 
-# General/MMMWE_WeaponReinforce.lua:460
+# General/MMMWE_WeaponReinforce.lua:530
 Mace	
 
-# General/MMMWE_WeaponReinforce.lua:482
+# General/MMMWE_WeaponReinforce.lua:552
 Intellect/Personality	
 
-# General/MMMWE_WeaponReinforce.lua:483
+# General/MMMWE_WeaponReinforce.lua:553
 Scaling: %s	
 
-# General/MMMWE_WeaponReinforce.lua:483
+# General/MMMWE_WeaponReinforce.lua:553
 Scaling: none	
 
-# General/MMMWE_WeaponReinforce.lua:485
+# General/MMMWE_WeaponReinforce.lua:555
 \nReinforced: +%d/%d	
 
-# General/MMMWE_WeaponReinforce.lua:487
+# General/MMMWE_WeaponReinforce.lua:557
  (attack +%d)	
 
-# General/MMMWE_WeaponReinforce.lua:489
+# General/MMMWE_WeaponReinforce.lua:559
 \nInfusion: %s	
 
-# General/MMMWE_WeaponReinforce.lua:490
+# General/MMMWE_WeaponReinforce.lua:566
+\nArcane focus: +%d to %s	
+
+# General/MMMWE_WeaponReinforce.lua:569
 \nRequires: %s\n%s	
 
-# General/MMMWE_WeaponReinforce.lua:573
+# General/MMMWE_WeaponReinforce.lua:652
 Iron	
 
-# General/MMMWE_WeaponReinforce.lua:573
+# General/MMMWE_WeaponReinforce.lua:652
 Siertal	
 
-# General/MMMWE_WeaponReinforce.lua:573
+# General/MMMWE_WeaponReinforce.lua:652
 Phylt	
 
-# General/MMMWE_WeaponReinforce.lua:573
+# General/MMMWE_WeaponReinforce.lua:652
 Kergar	
 
-# General/MMMWE_WeaponReinforce.lua:573
+# General/MMMWE_WeaponReinforce.lua:652
 Erudine	
 
-# General/MMMWE_WeaponReinforce.lua:573
+# General/MMMWE_WeaponReinforce.lua:652
 Stalt	
 
-# General/MMMWE_WeaponReinforce.lua:585
+# General/MMMWE_WeaponReinforce.lua:664
 Hold the weapon to reinforce (Shift: the bow).	
 
-# General/MMMWE_WeaponReinforce.lua:585
+# General/MMMWE_WeaponReinforce.lua:664
 No weapon in hand	
 
-# General/MMMWE_WeaponReinforce.lua:588, General/MMMWE_WeaponReinforce.lua:688
+# General/MMMWE_WeaponReinforce.lua:667, General/MMMWE_WeaponReinforce.lua:767
 The weapon must be identified first.	
 
-# General/MMMWE_WeaponReinforce.lua:588
+# General/MMMWE_WeaponReinforce.lua:667
 Not identified	
 
-# General/MMMWE_WeaponReinforce.lua:589, General/MMMWE_WeaponReinforce.lua:689
+# General/MMMWE_WeaponReinforce.lua:668, General/MMMWE_WeaponReinforce.lua:768
 The weapon is broken.	
 
-# General/MMMWE_WeaponReinforce.lua:589
+# General/MMMWE_WeaponReinforce.lua:668
 Broken	
 
-# General/MMMWE_WeaponReinforce.lua:591
+# General/MMMWE_WeaponReinforce.lua:670
 This weapon can't be reinforced.	
 
-# General/MMMWE_WeaponReinforce.lua:591
+# General/MMMWE_WeaponReinforce.lua:670
 Can't be reinforced	
 
-# General/MMMWE_WeaponReinforce.lua:593
+# General/MMMWE_WeaponReinforce.lua:672
 %s is fully reinforced.	
 
-# General/MMMWE_WeaponReinforce.lua:593
+# General/MMMWE_WeaponReinforce.lua:672
 Fully reinforced	
 
-# General/MMMWE_WeaponReinforce.lua:600, General/MMMWE_WeaponReinforce.lua:607
+# General/MMMWE_WeaponReinforce.lua:679, General/MMMWE_WeaponReinforce.lua:686
 Only a master smith can reinforce this weapon.	
 
-# General/MMMWE_WeaponReinforce.lua:600, General/MMMWE_WeaponReinforce.lua:607
+# General/MMMWE_WeaponReinforce.lua:679, General/MMMWE_WeaponReinforce.lua:686
 Master smiths only	
 
-# General/MMMWE_WeaponReinforce.lua:602
+# General/MMMWE_WeaponReinforce.lua:681
 This smith can reinforce up to +%d; a master smith goes further.	
 
-# General/MMMWE_WeaponReinforce.lua:603
+# General/MMMWE_WeaponReinforce.lua:682
 Up to +%d here	
 
-# General/MMMWE_WeaponReinforce.lua:621
+# General/MMMWE_WeaponReinforce.lua:700
 The smith reinforces %s to +%d for %d gold.	
 
-# General/MMMWE_WeaponReinforce.lua:623
+# General/MMMWE_WeaponReinforce.lua:702
 %s reinforces %s to +%d.	
 
-# General/MMMWE_WeaponReinforce.lua:636
+# General/MMMWE_WeaponReinforce.lua:715
 +%d needs %d piece(s) of %s ore.	
 
-# General/MMMWE_WeaponReinforce.lua:638, General/MMMWE_WeaponReinforce.lua:824
+# General/MMMWE_WeaponReinforce.lua:717, General/MMMWE_WeaponReinforce.lua:903
 The smith asks %d gold for +%d.	
 
-# General/MMMWE_WeaponReinforce.lua:642
+# General/MMMWE_WeaponReinforce.lua:721
 +%d needs %d pieces of %s ore (%d more in %s's backpack).	
 
-# General/MMMWE_WeaponReinforce.lua:678
+# General/MMMWE_WeaponReinforce.lua:757
 warm	
 
-# General/MMMWE_WeaponReinforce.lua:678
+# General/MMMWE_WeaponReinforce.lua:757
 blue	
 
-# General/MMMWE_WeaponReinforce.lua:678
+# General/MMMWE_WeaponReinforce.lua:757
 purple	
 
-# General/MMMWE_WeaponReinforce.lua:678
+# General/MMMWE_WeaponReinforce.lua:757
 green	
 
-# General/MMMWE_WeaponReinforce.lua:678
+# General/MMMWE_WeaponReinforce.lua:757
 diamond	
 
-# General/MMMWE_WeaponReinforce.lua:685
+# General/MMMWE_WeaponReinforce.lua:764
 Hold the weapon to infuse.	
 
-# General/MMMWE_WeaponReinforce.lua:690
+# General/MMMWE_WeaponReinforce.lua:769
 Famous weapons keep their own nature: they can't be infused.	
 
-# General/MMMWE_WeaponReinforce.lua:691
+# General/MMMWE_WeaponReinforce.lua:770
 A crossbow takes only a Raw infusion.	
 
-# General/MMMWE_WeaponReinforce.lua:692
+# General/MMMWE_WeaponReinforce.lua:771
 This weapon can't be infused.	
 
-# General/MMMWE_WeaponReinforce.lua:693
+# General/MMMWE_WeaponReinforce.lua:772
 %s is %s already.	
 
-# General/MMMWE_WeaponReinforce.lua:696
+# General/MMMWE_WeaponReinforce.lua:775
 That gem doesn't fit this infusion.	
 
-# General/MMMWE_WeaponReinforce.lua:698
+# General/MMMWE_WeaponReinforce.lua:777
 This weapon wants a gem worth at least %d gold.	
 
-# General/MMMWE_WeaponReinforce.lua:703
+# General/MMMWE_WeaponReinforce.lua:782
 %s needs a %s gem worth at least %d gold in %s's backpack.	
 
-# General/MMMWE_WeaponReinforce.lua:716
+# General/MMMWE_WeaponReinforce.lua:795
 The infusion costs %d gold.	
 
-# General/MMMWE_WeaponReinforce.lua:717
+# General/MMMWE_WeaponReinforce.lua:796
 The gem is gone.	
 
-# General/MMMWE_WeaponReinforce.lua:721
+# General/MMMWE_WeaponReinforce.lua:800
 %s is infused: %s (%s, %d gold).	
 
-# General/MMMWE_WeaponReinforce.lua:735
+# General/MMMWE_WeaponReinforce.lua:814
 The weapon in hand has no infusion.	
 
-# General/MMMWE_WeaponReinforce.lua:736
+# General/MMMWE_WeaponReinforce.lua:815
 Taking the infusion out costs %d gold.	
 
-# General/MMMWE_WeaponReinforce.lua:740
+# General/MMMWE_WeaponReinforce.lua:819
 %s is a standard weapon again.	
 
-# General/MMMWE_WeaponReinforce.lua:754
+# General/MMMWE_WeaponReinforce.lua:833
 Infusing a weapon in the field needs Repair at Master; a weapon shop's apprentice does it for gold.	
 
-# General/MMMWE_WeaponReinforce.lua:760
+# General/MMMWE_WeaponReinforce.lua:839
 %s infuses %s: %s.	
 
-# General/MMMWE_WeaponReinforce.lua:795, General/MMMWE_WeaponReinforce.lua:816
+# General/MMMWE_WeaponReinforce.lua:874, General/MMMWE_WeaponReinforce.lua:895
 Reinforce	
 
-# General/MMMWE_WeaponReinforce.lua:812
+# General/MMMWE_WeaponReinforce.lua:891
 Reinforce to +%d\n%s, %d gold	
 
-# General/MMMWE_WeaponReinforce.lua:823
+# General/MMMWE_WeaponReinforce.lua:902
 Nothing to reinforce.	
 
-# General/MMMWE_WeaponReinforce.lua:827
+# General/MMMWE_WeaponReinforce.lua:906
 +%d needs %d pieces of %s ore in %s's backpack.	
 
 # General/MMMWE_Werewolves.lua:204
@@ -4319,7 +4349,7 @@ Master smiths
 About infusion	
 
 # Global/MMMWE_SmithApprentice.lua:128
-"That's my part of the trade: setting a gem into a common weapon so it suits the one who swings it. The reinforcing stays as it was.\n\nA warm gem makes it Heavy: it draws far more on Might and nothing on the eye. A blue one makes it Sharp: the other way round. A purple one, Arcane: it draws on the mind or the spirit, like a staff, for those who think more than they lift. A green one, Raw: hits harder at once, grows little with you, and asks a third less. A diamond, Refined: a bit more of both Might and Accuracy, but a lighter blow.\n\nThe gem must be worth at least half the weapon's price, and I ask a quarter of it in gold. A new gem replaces the old infusion; taking one out costs the same gold. Famous weapons I won't touch, and a crossbow takes only Raw. If your hands know Repair as a Master, set the gem yourself: use it on the one holding the weapon."	
+"That's my part of the trade: setting a gem into a common weapon so it suits the one who swings it. The reinforcing stays as it was.\n\nA warm gem makes it Heavy: it draws far more on Might and nothing on the eye. A blue one makes it Sharp: the other way round. A purple one, Arcane: it draws on the mind or the spirit, like a staff, for those who think more than they lift, and it lends their magic some of a staff's focus, the more the longer the weapon, up to half a staff's: a mace or a hammer to Spirit, Mind and Body, a dagger to the four elements, a sword to Light and Dark, an axe to Fire and Earth, a spear to Water and Air, a bow to Air and Light. A green one, Raw: hits harder at once, grows little with you, and asks a third less. A diamond, Refined: a bit more of both Might and Accuracy, but a lighter blow.\n\nThe gem must be worth at least half the weapon's price, and I ask a quarter of it in gold. A new gem replaces the old infusion; taking one out costs the same gold. Famous weapons I won't touch, and a crossbow takes only Raw. If your hands know Repair as a Master, set the gem yourself: use it on the one holding the weapon."	
 
 # Global/MMMWE_SmithApprentice.lua:139
 Infusing a weapon	
