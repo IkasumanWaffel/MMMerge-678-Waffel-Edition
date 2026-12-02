@@ -627,6 +627,54 @@ function MF.WeaponNotes(n, charges)
 end
 
 ---------------------------------------------------------------------------
+-- (03.12.26) value: the work put into a weapon adds to its price, as an enchantment does, so a
+-- shop pays back half of it with the weapon (the game's item value, GetValue 0x453CE7):
+--   each level its smith's gold (R.GoldShare x price x level) and its ore (pieces x the ore's
+--   price); an infusion its gem (R.InfuseGemShare x price) and its gold (R.InfuseGoldShare x
+--   price). Counted whoever did the work. Broken or unidentified weapons: the plain price.
+---------------------------------------------------------------------------
+
+local OreValue
+local function oreValue(grade)
+	if not OreValue then
+		OreValue = {}
+		for n, g in pairs(MF.OreItems or {}) do
+			local v = Game.ItemsTxt[n].Value
+			if not OreValue[g] or v < OreValue[g] then OreValue[g] = v end
+		end
+	end
+	return OreValue[grade] or 0
+end
+
+local function workValue(it)
+	local i = info(it.Number)
+	if not i then return 0 end
+	local L, inf = decode(it.Charges)
+	if not L then return 0 end
+	local V = max(0, Game.ItemsTxt[it.Number].Value)
+	local v = 0
+	local need = i.Unique and R.Unique or R.Regular
+	for k = 1, L do
+		v = v + floor(V * R.GoldShare * k + 0.5)
+		local n = need[k]
+		if n then v = v + n[2] * oreValue(n[1]) end
+	end
+	if INFUSIONS[inf] then v = v + floor(V * (R.InfuseGemShare + R.InfuseGoldShare) + 0.5) end
+	return v
+end
+MF.WeaponWorkValue = workValue
+
+mem.hookfunction(0x453CE7, 1, 0, function(d, def, ptr)
+	local v = def(ptr)
+	local ok, extra = pcall(function()
+		local it = structs.Item:new(ptr)
+		if it.Broken or not it.Identified then return 0 end
+		return workValue(it)
+	end)
+	return ok and v + extra or v
+end)
+
+---------------------------------------------------------------------------
 -- reinforcement
 ---------------------------------------------------------------------------
 
