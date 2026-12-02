@@ -119,6 +119,7 @@ function MF.MakeLegendary(pl, skill, force)
 	if not i then return false, {"no roster index"} end
 	store()[i] = skill
 	events.call("LegendaryLearned", {Player = pl, Skill = skill})
+	if MF.CheerFace then MF.CheerFace(pl) end   -- (02.12.26)
 	return true, bad
 end
 

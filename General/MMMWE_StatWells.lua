@@ -42,6 +42,25 @@ local TEXT = {
 	Luck        = Tx"+%d Luck (Permanent)",
 }
 
+-- (02.12.26) the pleased face of a character who gains something: evt.Add{"Exp", 0} plays the
+-- game's own face animation (the user's line after a well drink). pl: a party member (default
+-- the current one)
+function MF.CheerFace(pl)
+	local i
+	if pl then
+		for k = 0, Party.count - 1 do
+			if Party[k]["?ptr"] == pl["?ptr"] then i = k break end
+		end
+		if not i then return end
+	end
+	local old = evt.Player
+	pcall(function()
+		if i then evt.ForPlayer(i) end
+		evt.Add{"Exp", 0}
+	end)
+	evt.Player = old
+end
+
 local function current()
 	local i = math.max(Game.CurrentPlayer, 0)
 	return Party[i], Party.PlayersIndexes[i]
@@ -98,6 +117,7 @@ local function rewriteLuck(L)
 		Map.Vars[L.Var] = Map.Vars[L.Var] - 1
 		pl.LuckBase = pl.LuckBase + W.Amount
 		Game.ShowStatusText(string.format(TEXT.Luck, W.Amount))
+		evt.Add{"Exp",0}
 	end
 end
 

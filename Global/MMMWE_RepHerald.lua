@@ -194,6 +194,7 @@ Quest{
 		R.Memory[Map.MapStatsIndex] = nil
 		if MF.ReputationRecalc then MF.ReputationRecalc(true) end
 		local _, _, who = MF.DiplomacyBest()
+		evt.Add{"Exp", 0}   -- (02.12.26) a pleased face
 		Message(string.format(Tx"[%s pays the injured, says the right words in the right ears.] \"Consider it forgotten. This town, at least, will.\"", who and who.Name or Tx"Your diplomat"))
 	end,
 }
@@ -220,6 +221,7 @@ Quest{
 		R.Envoy[cont()] = today()
 		MF.RepDeed("Standing", -H.EnvoyStanding, {Source = 3})
 		local _, _, who = MF.DiplomacyBest()
+		evt.Add{"Exp", 0}   -- (02.12.26)
 		Message(string.format(Tx"[The herald cries %s's apology and the party's gifts in every town of the land.] \"They'll be talking of your good grace for a month, mark me.\"", who and who.Name or Tx"your diplomat"))
 	end,
 }

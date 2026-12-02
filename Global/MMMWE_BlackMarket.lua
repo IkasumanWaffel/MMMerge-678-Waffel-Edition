@@ -114,7 +114,7 @@ local function fence(f)
 		Offer = nil
 		for _, e in ipairs(list) do removeItem(pl, e.Index) end
 		Party.Gold = Party.Gold + total
-		Game.PlaySound(14)   -- coins
+		Game.PlaySound(133)   -- gold01 (02.12.26: was 14, no such sound)
 		Message(string.format(TxN(#list, "No questions asked: %d gold for %d item, %s.",
 			"No questions asked: %d gold for %d items, %s."), total, #list, pl.Name))
 		return

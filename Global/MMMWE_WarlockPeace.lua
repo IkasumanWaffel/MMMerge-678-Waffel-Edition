@@ -157,6 +157,7 @@ local function makeDeal(text)
 	evt.Add("Inventory", WP.Jars)
 	Party.QBits[WP.GotJarsBit] = true
 	Party.QBits[WP.LostJarsBit] = true
+	evt.Add{"Exp", 0}   -- (02.12.26) a pleased face
 	Message(text .. "\n\n" .. Tx"[The envoy hands you a heavy case] The jars, as agreed. Tell Maximus the price will not be this low again. And tell him the warlocks keep their word as long as others keep theirs. You may walk in Thunderfist Mountain in peace.")
 end
 

@@ -133,6 +133,7 @@ local function takeLoan(amount)
 	b.Loan = {Debt = debt, Taken = Game.Time, Due = Game.Time + B.LoanMonths * const.Month,
 		Cont = cont(), Map = Merge.Vars and Merge.Vars.Map, Overdue = false, Weeks = 0}
 	Party.Gold = Party.Gold + amount
+	evt.PlaySound{133}   -- (02.12.26) gold
 	Message(string.format(Tx"[The clerk counts out %d gold] Sign here. You owe the bank %d gold, due by %s. Repay at any of our banks. A word of advice: the bank always collects.",
 		amount, debt, dateStr(b.Loan.Due)))
 end
@@ -151,6 +152,7 @@ local function repayAll()
 	Party.Gold = Party.Gold - fromHand
 	Party.BankGold = Party.BankGold - (need - fromHand)
 	b.Loan = nil
+	evt.PlaySound{133}
 	Message(string.format(Tx"The loan is repaid in full: %d gold. It is a pleasure to do business with you.", need))
 end
 
@@ -161,6 +163,7 @@ local function repaySome()
 	local pay = min(Party.Gold, L.Debt)
 	Party.Gold = Party.Gold - pay
 	L.Debt = L.Debt - pay
+	evt.PlaySound{133}
 	if L.Debt <= 0 then
 		b.Loan = nil
 		Message(string.format(Tx"The loan is repaid in full: %d gold. It is a pleasure to do business with you.", pay))
@@ -185,6 +188,7 @@ local function openDeposit(amount)
 	local m = ChosenTerm
 	local interest = floor(amount * depositRate(m) * m / 12)
 	Party.Gold = Party.Gold - amount
+	evt.PlaySound{133}
 	local d = {Amount = amount, Interest = interest, Due = Game.Time + m * const.Month, Cont = cont(), Months = m}
 	table.insert(b.Deposits, d)
 	Message(string.format(Tx"%d gold deposited for %d month(s). On %s, %d gold will go into your account.",
@@ -204,6 +208,7 @@ local function closeEarly()
 	end
 	if n > 0 then
 		Party.Gold = Party.Gold + back
+		evt.PlaySound{133}
 		Message(string.format(Tx"%d deposit(s) closed before their term: %d gold back, without interest.", n, back))
 	end
 end

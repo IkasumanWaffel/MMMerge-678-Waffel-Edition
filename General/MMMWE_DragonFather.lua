@@ -192,6 +192,7 @@ local function toggle(pl)
 	recount(roster)
 	evt.PlaySound{D.FuseSound}
 	Game.ShowStatusText(string.format(Tx"%s bears the Power of the Dragon Father!", pl.Name))
+	if MF.CheerFace then MF.CheerFace(pl) end   -- (02.12.26)
 	if MF.DragonFatherOnFuse then pcall(MF.DragonFatherOnFuse, pl) end   -- the quest, when it comes
 end
 

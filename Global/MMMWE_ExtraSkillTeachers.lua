@@ -148,6 +148,7 @@ local function teach(t)
 	end
 	Party.Gold = Party.Gold - gold
 	MF.SetExtraSkill(pl, skill, JoinSkill(lvl, rank))
+	if MF.CheerFace then MF.CheerFace(pl) end   -- (02.12.26)
 	Message(string.format(Tx"%s is now %s %s.", pl.Name,
 		rank == 4 and Tx"a Grand Master of" or (rank == 3 and Tx"a Master of" or Tx"an Expert in"), name))
 end

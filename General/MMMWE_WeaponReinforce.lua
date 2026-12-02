@@ -709,7 +709,8 @@ end
 local function apply(pl, p)
 	if p.Gold > 0 then Party.Gold = Party.Gold - p.Gold end
 	p.It.Charges = encode(p.Next, infusionOf(p.It))
-	evt.PlaySound{12050}
+	evt.PlaySound{146}   -- (02.12.26) the field repair's sound (was 12050)
+	if MF.CheerFace then MF.CheerFace(pl) end
 	if p.Gold > 0 then
 		Game.ShowStatusText(string.format(Tx"The smith reinforces %s to +%d for %d gold.", p.Name, p.Next, p.Gold))
 	else
@@ -811,6 +812,7 @@ function MF.WeaponInfuse(pl, k)
 	Party.Gold = Party.Gold - p.Gold
 	p.It.Charges = encode(levelOf(p.It), k)
 	evt.PlaySound{12050}
+	if MF.CheerFace then MF.CheerFace(pl) end   -- (02.12.26)
 	Game.ShowStatusText(string.format(Tx"%s is infused: %s (%s, %d gold).", p.Name, INFUSIONS[k].Name,
 		Game.ItemsTxt[p.Gem].Name, p.Gold))
 	return true
@@ -850,6 +852,7 @@ function MF.WeaponGemUse(pl, item, repairSkill)
 	if not p then return fail(why) end
 	p.It.Charges = encode(levelOf(p.It), k)
 	evt.PlaySound{12050}
+	if MF.CheerFace then MF.CheerFace(pl) end   -- (02.12.26)
 	Game.ShowStatusText(string.format(Tx"%s infuses %s: %s.", pl.Name, p.Name, INFUSIONS[k].Name))
 	return 2
 end
