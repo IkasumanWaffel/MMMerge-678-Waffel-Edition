@@ -1024,10 +1024,25 @@ do
 	end)
 	if not ok then
 		MF.LogWarning("MMMWE weapon requirements: native artifact hook: " .. tostring(err))
+		MF.NativeReqDebug = function() return "hooks failed: " .. tostring(err) end
 		return
 	end
 
 	local function native(n) return n >= 500 and n <= 537 end
+	-- console check: MF.NativeReqDebug()
+	function MF.NativeReqDebug()
+		local s = {("hooks installed; %d weapon(s) kept back, flag %d"):format(mem.u4[COUNT], mem.u4[FLAG])}
+		for i = 0, Party.count - 1 do
+			local pl = Party[i]
+			local mh = pl.ItemMainHand
+			local n = mh > 0 and pl.Items[mh].Number or 0
+			s[#s + 1] = ("%s: main hand %d, native %s, info %s, meets %s, ptr %d"):format(pl.Name, n,
+				tostring(native(n)), tostring(info(n) ~= nil), tostring(n > 0 and meets(pl, n, infusionOf(pl.Items[mh]))),
+				mh > 0 and pl.Items[mh]["?ptr"] or 0)
+		end
+		for i = 0, mem.u4[COUNT] - 1 do s[#s + 1] = ("listed %d"):format(mem.u4[LIST + 4 * i]) end
+		return table.concat(s, "\n")
+	end
 	local Last, Clock = "", 0
 	function events.Tick()
 		if os.clock() - Clock < 0.25 then return end
