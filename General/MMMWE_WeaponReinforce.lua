@@ -956,3 +956,99 @@ function MF.WeaponReinforceInfo(pl)
 	end
 	return table.concat(out, "\n")
 end
+
+---------------------------------------------------------------------------
+-- (02.12.26) MM8's own artifacts (items 500-537) have their stat bonuses in the game's code
+-- (the item bonus function, 0x48E5C8 loop): below its requirements such a weapon's bonuses are
+-- kept back there too, its drawbacks stay. The weapons kept back are listed for the code by
+-- address; the bonus an item adds to the total (ebp, or the artifact maximum at [esp+0x14]) is
+-- taken back when it went up.
+---------------------------------------------------------------------------
+do
+	local MAXW = 16
+	local buf = mem.StaticAlloc(4 * (MAXW + 5))   -- count, flag, saved ebp, [esp+14], [esp+10], list
+	local COUNT, FLAG, SEBP, S14, S10, LIST = buf, buf + 4, buf + 8, buf + 12, buf + 16, buf + 20
+	mem.u4[COUNT] = 0
+	mem.u4[FLAG] = 0
+	local ok, err = pcall(function()
+		-- before the artifact switch: the item (ptr at [esp+0x1C]) kept back? remember the totals
+		mem.asmhook(0x48E659, ([[
+			push ecx
+			push edx
+			mov dword [%d], 0
+			mov eax, [esp+0x24]
+			mov ecx, %d
+			mov edx, [%d]
+		@loop:
+			test edx, edx
+			jz @done
+			cmp eax, [ecx]
+			je @found
+			add ecx, 4
+			dec edx
+			jmp @loop
+		@found:
+			mov dword [%d], 1
+			mov [%d], ebp
+			mov edx, [esp+0x1C]
+			mov [%d], edx
+			mov edx, [esp+0x18]
+			mov [%d], edx
+		@done:
+			pop edx
+			pop ecx
+		]]):format(FLAG, LIST, COUNT, FLAG, SEBP, S14, S10))
+		-- after it (every slot passes here): take back what went up
+		mem.asmhook(0x48EC2D, ([[
+			cmp dword [%d], 0
+			je @skip
+			mov dword [%d], 0
+			cmp ebp, [%d]
+			jle @a
+			mov ebp, [%d]
+		@a:
+			push eax
+			mov eax, [%d]
+			cmp [esp+0x18], eax
+			jle @b
+			mov [esp+0x18], eax
+		@b:
+			mov eax, [%d]
+			cmp [esp+0x14], eax
+			jle @c
+			mov [esp+0x14], eax
+		@c:
+			pop eax
+		@skip:
+		]]):format(FLAG, FLAG, SEBP, SEBP, S14, S10))
+	end)
+	if not ok then
+		MF.LogWarning("MMMWE weapon requirements: native artifact hook: " .. tostring(err))
+		return
+	end
+
+	local function native(n) return n >= 500 and n <= 537 end
+	local Last, Clock = "", 0
+	function events.Tick()
+		if os.clock() - Clock < 0.25 then return end
+		Clock = os.clock()
+		local list, key = {}, {}
+		for i = 0, Party.count - 1 do
+			local pl = Party[i]
+			for _, slot in ipairs{pl.ItemMainHand, pl.ItemExtraHand, pl.ItemBow} do
+				if slot > 0 and #list < MAXW then
+					local it = pl.Items[slot]
+					if native(it.Number) and info(it.Number) and not meets(pl, it.Number, infusionOf(it)) then
+						list[#list + 1] = it["?ptr"]
+						key[#key + 1] = tostring(it["?ptr"])
+					end
+				end
+			end
+		end
+		local k = table.concat(key, ",")
+		if k == Last then return end
+		Last = k
+		for i, p in ipairs(list) do mem.u4[LIST + 4 * (i - 1)] = p end
+		mem.u4[COUNT] = #list
+	end
+end
