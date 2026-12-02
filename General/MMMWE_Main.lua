@@ -1370,7 +1370,7 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 				local resFactor = t.Damage and t.Damage > 0 and math.max(0, t.Result) / t.Damage or 0
 				local mightBonus = (isCrossbow and DamageBonusStat[2] or DamageBonusStat[1]) * resFactor
 				-- (01.12.26) Might works through the bow's Might grade (MMMWE_WeaponReinforce.lua)
-				if MF.WeaponDamageMult then mightBonus = 0 end
+				if MF.WeaponDamageParts then mightBonus = 0 end
 				t.Result = round(t.Result + t.Result*HighGround/4000 + mightBonus)
 				-- (01.12.26) a crossbow bolt hits harder up close: x1.2 within 1000 units,
 				-- falling evenly to x0.9 at 4000 and beyond
@@ -2774,9 +2774,11 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 			
 			-- (01.12.26) the bow's own damage scaled (level, grades, requirements) and no flat Might
 			-- bonus: MMMWE_WeaponReinforce.lua
-			if MF.WeaponDamageMult then
-				local m = MF.WeaponDamageMult(pl, pl.Items[pl.ItemBow])
-				minD, maxD = round(minD * m), round(maxD * m)
+			if MF.WeaponDamageApply then
+				-- (02.12.26) + the grades' flat stat bonus (MMMWE_WeaponReinforce.lua)
+				local it = pl.Items[pl.ItemBow]
+				local share = MF.WeaponFlatShare and MF.WeaponFlatShare.Bow or 0.5
+				minD, maxD = MF.WeaponDamageApply(pl, it, minD, share), MF.WeaponDamageApply(pl, it, maxD, share)
 				DamageBonusStat[1], DamageBonusStat[2] = 0, 0
 			end
 			minD = isCrossbow and minD + DamageBonusStat[2] + (BowM >= 4 and BowS or 0) or minD + DamageBonusStat[1] + (BowM >= 4 and BowS or 0)

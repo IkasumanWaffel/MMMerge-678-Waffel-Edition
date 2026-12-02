@@ -80,6 +80,10 @@ local R = {
 	StatBase    = 10,   StatSpan  = 60,    -- (01.12.26) was 140: base stats grow only from rare items, barrels and potions
 	SkillBase   = 1,    SkillSpan = 14,
 	UnmetDamage = 0.5,
+	-- (02.12.26) the grades add flat damage: grade x the stat's effect (the old flat Might bonus is
+	-- C x 1.25); the off hand and the bow get a share of it (one bonus per blow, as before; ranged
+	-- had no Might bonus at all)
+	FlatShare = {Main = 1, Extra = 0.5, Bow = 0.5},
 	UnmetParry       = 0.5,     -- (01.12.26) x parry chance with a missed requirement
 	UnmetRecoveryPct = 25,      --             + % recovery
 	UnmetCrit        = 0.5,     --             x crit chance and x crit damage bonus
@@ -275,7 +279,7 @@ local INFUSIONS = {
 	{Key = "Heavy",   Name = Tx"Heavy",   Spec = 1, M = 2,  A = false, X = false, Req = "Might"},
 	{Key = "Sharp",   Name = Tx"Sharp",   Spec = 2, M = -1, A = 2,     X = false, Req = "Accuracy"},
 	{Key = "Arcane",  Name = Tx"Arcane",  Spec = 3, M = -1, A = -1,    X = "C",   Req = "Any"},
-	{Key = "Raw",     Name = Tx"Raw",     Spec = 4, M = -2, A = -2,    X = -2,    Base = 1.25, ReqMul = 2 / 3},
+	{Key = "Raw",     Name = Tx"Raw",     Spec = 4, M = -2, A = -2,    X = -2,    Base = 1.5,  ReqMul = 2 / 3},  -- (02.12.26) 1.25 with the multiplier
 	{Key = "Refined", Name = Tx"Refined", Spec = 0, M = 1,  A = 1,     Base = 0.85},
 }
 MF.WeaponInfusions = INFUSIONS
@@ -344,29 +348,39 @@ MF.WeaponMeetsReq = meets
 
 local function effect(v) return max(0, Game.GetStatisticEffect(v)) end
 
--- multiplier of a weapon's own damage roll for pl
-local function damageMult(pl, it)
-	if not it or it.Number <= 0 then return 1 end
+-- (02.12.26) a weapon's damage for pl: (roll x the infusion's base + the grades' flat stat bonus
+-- x share) x (1 + 10% a level), halved below the requirements. Returns mult, flat: the damage
+-- is roll x mult + flat. share: R.FlatShare of the hand (Main, Extra, Bow)
+local function damageParts(pl, it, share)
+	if not it or it.Number <= 0 then return 1, 0 end
 	local i = info(it.Number)
-	if not i then return 1 end
+	if not i then return 1, 0 end
 	local L, inf = levelOf(it), infusionOf(it)
 	local gm, ga, gx = grades(i, L, inf)
-	local s = 1
-	if gm then s = s + R.Grade[gm] * effect(pl:GetMight()) / 40 end
-	if ga then s = s + R.Grade[ga] * effect(pl:GetAccuracy()) / 40 end
-	if gx then s = s + R.Grade[gx] * max(effect(pl:GetIntellect()), effect(pl:GetPersonality())) / 40 end
-	local m = (1 + R.PerLevel * L) * s * (INFUSIONS[inf] and INFUSIONS[inf].Base or 1)
-	if not meets(pl, it.Number, inf) then m = m * R.UnmetDamage end
-	return m
+	local flat = 0
+	if gm then flat = flat + R.Grade[gm] * effect(pl:GetMight()) end
+	if ga then flat = flat + R.Grade[ga] * effect(pl:GetAccuracy()) end
+	if gx then flat = flat + R.Grade[gx] * max(effect(pl:GetIntellect()), effect(pl:GetPersonality())) end
+	local lv = 1 + R.PerLevel * L
+	if not meets(pl, it.Number, inf) then lv = lv * R.UnmetDamage end
+	return lv * (INFUSIONS[inf] and INFUSIONS[inf].Base or 1), lv * flat * (share or 1)
 end
-MF.WeaponDamageMult = damageMult
+MF.WeaponDamageParts = damageParts
+MF.WeaponFlatShare = R.FlatShare
+
+-- what a roll of v comes to (display)
+local function applyParts(pl, it, v, share)
+	local m, f = damageParts(pl, it, share)
+	return max(0, floor(v * m + f + 0.5))
+end
+MF.WeaponDamageApply = applyParts
 
 -- the weapon roll of each hand and of the bow (Core/events.lua: slot 0 main, 1 extra, 2 bow)
+local SLOT_SHARE = {[0] = "Main", [1] = "Extra", [2] = "Bow"}
 function events.ModifyItemDamage(t)
 	local it = t.Item
 	if not it or not t.Player then return end
-	local m = damageMult(t.Player, it)
-	if m ~= 1 then t.Result = max(0, floor(t.Result * m + 0.5)) end
+	t.Result = applyParts(t.Player, it, t.Result, R.FlatShare[SLOT_SHARE[t.Slot] or "Main"])
 end
 
 -- a weapon (not a blaster, shield or cestus) in a hand
@@ -508,14 +522,14 @@ function MF.WeaponCritPenalty(pl, melee) return anyUnmet(pl, not melee) and R.Un
 
 -- display: the game's melee range with each hand's weapon part scaled (MMMWE_Main.lua)
 function MF.WeaponScaleRange(pl, minD, maxD)
-	for _, slot in ipairs({pl.ItemMainHand, pl.ItemExtraHand}) do
+	for k, slot in ipairs({pl.ItemMainHand, pl.ItemExtraHand}) do
 		local it = handWeapon(pl, slot)
 		if it then
 			local txt = Game.ItemsTxt[it.Number]
-			local m = damageMult(pl, it)
+			local share = R.FlatShare[k == 1 and "Main" or "Extra"]
 			local lo, hi = txt.Mod1DiceCount + txt.Mod2, txt.Mod1DiceCount * txt.Mod1DiceSides + txt.Mod2
-			minD = minD + floor(lo * m + 0.5) - lo
-			maxD = maxD + floor(hi * m + 0.5) - hi
+			minD = minD + applyParts(pl, it, lo, share) - lo
+			maxD = maxD + applyParts(pl, it, hi, share) - hi
 		end
 	end
 	return max(0, minD), max(0, maxD)
@@ -950,7 +964,7 @@ function MF.WeaponReinforceInfo(pl)
 			if i then
 				out[#out + 1] = string.format("%s +%d: req %s %d, skill %s %d, meets %s, x%.2f",
 					Game.ItemsTxt[it.Number].Name, levelOf(it), i.ReqStat, i.Req, tostring(i.ReqSkill),
-					i.ReqPoints, tostring(meets(pl, it.Number, infusionOf(it))), damageMult(pl, it))
+					i.ReqPoints, tostring(meets(pl, it.Number, infusionOf(it))), (damageParts(pl, it)))
 			end
 		end
 	end
