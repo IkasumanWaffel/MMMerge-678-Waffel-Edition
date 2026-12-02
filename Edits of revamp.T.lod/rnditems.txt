@@ -88,56 +88,56 @@ Item #	Pic File	1	2	3	4	5	6
 84	item084	20	32	0	0	0	0	Leather Jerkin
 85	item085	0	25	35	25	0	0	Hardened Leather Vest
 86	item086	0	0	28	25	20	0	Caravaner's Leather
-87	item087	0	0	0	20	32	30	Regnan Leather
+87	item087	0	0	0	3	5	30	Regnan Leather
 88	item088	0	0	0	0	0	5	Alvarian Leather
 89	item089	8	10	15	0	0	0	Rusty Mail Vest
 90	item090	0	10	25	10	0	0	Steel Chainmail
 91	item091	0	0	15	20	5	0	Minotaur Chainmail
-92	item092	0	0	0	5	20	15	Siertal Chainmail
-93	item093	0	0	0	0	10	35	Erudine Chainmail
+92	item092	0	0	0	1	3	15	Siertal Chainmail
+93	item093	0	0	0	0	2	35	Erudine Chainmail
 94	item094	2	8	12	20	5	0	Rusty Breastplate
 95	item095	0	0	5	10	15	5	Banded Plate
 96	item096	0	0	0	10	25	10	Minotaur Plate
-97	item097	0	0	0	5	35	20	Dark Knight Plate
+97	item097	0	0	0	1	5	20	Dark Knight Plate
 98	item098	0	0	0	0	0	5	Dragoning Plate
 99	item099	10	10	5	0	0	0	Trollish Shield
 100	item100	5	10	5	0	0	0	Thornbark Shield
 101	item101	0	0	8	7	0	0	Regnan Tournament Shield
-102	item102	0	0	5	10	10	5	Veteran Shield
+102	item102	0	0	1	2	2	5	Veteran Shield
 103	item103	0	0	0	0	0	5	Dragon Hunter's Shield
 104	item104	10	13	7	0	0	0	Wooden Buckler
 105	item105	2	7	7	2	0	0	Caravaner's Small Shield
 106	item106	0	0	8	7	0	0	Calvary Shield
-107	item107	0	0	2	8	13	12	Death Head Shield
-108	item108	0	0	0	0	10	20	Eldritch Shield
+107	item107	0	0	1	1	2	12	Death Head Shield
+108	item108	0	0	0	0	2	20	Eldritch Shield
 109	item109	8	13	7	0	0	0	Helm
 110	item110	2	8	13	8	0	0	Lizardman Helm
 111	item111	0	5	10	15	5	0	Full Helm
-112	item112	0	0	2	8	13	10	Battle Helm
-113	item113	0	0	0	5	10	20	Dragon Helm
+112	item112	0	0	1	1	2	10	Battle Helm
+113	item113	0	0	0	1	2	20	Dragon Helm
 114	item114	2	5	12	7	3	0	Cloth Hat
 115	item257	0	0	10	10	5	0	Festival Hat
-116	item116	0	0	0	5	7	10	Merchantman's Hat
+116	item116	0	0	0	1	1	10	Merchantman's Hat
 117	item117	0	8	7	5	3	0	Leather Belt
 118	item118	0	7	8	5	4	0	Sturdy Belt
 119	item119	0	0	5	8	7	0	Wyvern Leather Belt
-120	item120	0	0	4	5	10	12	Steel Belt
-121	item121	0	0	2	5	10	20	Artificer's Belt
+120	item120	0	0	1	1	2	12	Steel Belt
+121	item121	0	0	1	1	2	20	Artificer's Belt
 122	item122	7	12	17	12	7	0	Traveler's Cloak
 123	item123	5	10	15	10	5	0	Moon Temple Cloak
 124	item124	0	2	8	13	12	0	Alvar Cloak
-125	item125	0	0	7	12	13	7	Necromancer Cloak
-126	item126	0	0	2	5	10	20	Vampire Cloak
+125	item125	0	0	1	2	2	7	Necromancer Cloak
+126	item126	0	0	1	1	2	20	Vampire Cloak
 127	item127	7	17	2	2	1	0	Leather Gloves
 128	item128	5	12	13	8	4	0	Troll Gauntlets
 129	item131	0	5	10	15	10	0	Steel Gauntlets
-130	item129	0	0	5	10	15	10	Minotaur Gauntlets
-131	item130	0	0	2	5	10	20	Crusader's Gauntlets
+130	item129	0	0	1	2	2	10	Minotaur Gauntlets
+131	item130	0	0	1	1	2	20	Crusader's Gauntlets
 132	item132	7	13	12	7	3	0	Walking Boots
 133	item133	2	12	13	8	4	0	Hardened Leather Boots
 134	item134	0	0	5	10	15	0	Regnan Boots
-135	item135	0	0	0	7	12	10	Alvarian Boots
-136	item136	0	0	0	2	15	25	Dragonning Boots
+135	item135	0	0	0	1	2	10	Alvarian Boots
+136	item136	0	0	0	1	2	25	Dragonning Boots
 137	item137	14	20	10	8	0	0	Bronze Ring
 138	item138	11	15	20	10	0	0	Gold Ring
 139	item139	0	0	15	20	10	0	Pearl Ring
@@ -872,56 +872,56 @@ Item #	Pic File	1	2	3	4	5	6
 868	7item066	28	25	0	0	0	0	Crude Leather Armor
 869	7item067	0	28	25	20	0	0	Studded Leather
 870	7item068	0	0	25	35	25	0	Officer's Leather
-871	7item069	0	0	0	28	25	20	Regnan Leather
-872	7item070	0	0	0	0	25	35	Royal Leather
+871	7item069	0	0	0	4	4	20	Regnan Leather
+872	7item070	0	0	0	0	4	35	Royal Leather
 873	7item071	5	15	20	0	0	0	Disheveled Chain Mail
 874	7item072	0	5	20	15	0	0	Quality Steel Chain Mail
 875	7item073	0	0	5	20	15	0	Fine Chain Mail
-876	7item074	0	0	0	10	25	10	Resplendent Chain Mail
+876	7item074	0	0	0	2	4	10	Resplendent Chain Mail
 877	7item235	0	0	0	0	0	5	Golden Chain Mail
 878	7item076	0	5	10	25	10	0	Plate Armor
 879	7item077	0	0	0	7	30	15	Splendid Plate Armor
-880	7item078	0	0	0	0	10	35	Noble Plate Armor
+880	7item078	0	0	0	0	2	35	Noble Plate Armor
 881	7item079	10	10	5	0	0	0	Goblin Shield
 882	7item080	2	8	7	0	0	0	Wooden Shield
 883	7item081	0	0	10	5	0	0	Horseman's Shield
-884	7item082	0	0	2	8	8	10	Sterling Shield
-885	7item083	0	0	0	0	10	20	Phynaxian Shield
+884	7item082	0	0	1	1	1	10	Sterling Shield
+885	7item083	0	0	0	0	2	20	Phynaxian Shield
 886	7item084	15	15	5	0	0	0	Wooden Buckler
 887	7item085	5	10	5	0	0	0	Bronze Shield
 888	7item086	0	0	10	5	0	0	Metal Shield
-889	7item087	0	0	5	10	15	10	Alloyed Shield
+889	7item087	0	0	1	2	2	10	Alloyed Shield
 890	7item088	0	0	0	0	0	5	Majestic Shield
 891	7item089	17	7	0	0	0	0	Horned Helm
 892	7item090	7	12	11	2	0	0	Conscript's Helm
 893	7item091	0	7	12	12	2	0	Full Helm
-894	7item092	0	0	7	12	12	2	Phynaxian Helm
-895	7item093	0	0	0	7	12	15	Mogred Helm
+894	7item092	0	0	1	2	2	2	Phynaxian Helm
+895	7item093	0	0	0	1	2	15	Mogred Helm
 896	7item094	5	12	8	2	0	0	Peasant Hat
 897	7item095	0	2	12	8	4	0	Traveller's Hat
 898	7item096	0	0	7	12	8	3	Fancy Hat
 899	7item097	0	2	7	7	3	0	Crown
-900	7item098	0	0	3	12	10	0	Noble Crown
+900	7item098	0	0	1	2	2	0	Noble Crown
 901	7item099	0	0	0	0	0	5	Regal Crown
 902	7item100	0	10	5	5	2	0	Leather Belt
 903	7item101	0	2	8	7	5	0	Fine Belt
 904	7item102	0	0	7	8	5	0	Strong Belt
-905	7item103	0	0	5	5	10	10	Silver Belt
+905	7item103	0	0	1	1	2	10	Silver Belt
 906	7item104	0	0	0	0	0	5	Gilded Belt
 907	7item105	5	10	15	10	5	0	Leather Cloak
 908	7item106	2	8	13	12	7	0	Huntsman's Cloak
 909	7item107	0	0	10	15	10	0	Ranger's Cloak
-910	7item108	0	0	2	8	13	13	Elegant Cloak
+910	7item108	0	0	1	1	2	13	Elegant Cloak
 911	7item109	0	0	0	0	0	5	Glorious Cloak
 912	7item110	5	15	5	5	2	0	Gauntlets
 913	7item111	5	10	15	10	5	0	Steel Gauntlets
 914	7item112	0	7	12	13	8	0	Silver Mesh Gauntlets
-915	7item113	0	0	7	12	13	8	Dragon Hide Gauntlets
-916	7item114	0	0	3	7	12	16	Mogred Gauntlets
+915	7item113	0	0	1	2	2	8	Dragon Hide Gauntlets
+916	7item114	0	0	1	1	2	16	Mogred Gauntlets
 917	7item115	10	15	10	5	2	0	Leather Boots
 918	7item116	0	10	15	10	5	0	Steel Plated Boots
 919	7item117	0	0	8	10	12	0	Ranger Boots
-920	7item118	0	0	0	4	12	18	Knight's Boots
+920	7item118	0	0	0	1	2	18	Knight's Boots
 921	7item119	0	0	0	0	0	5	Paladin Boots
 922	7item120	15	22	7	5	0	0	Brass Ring
 923	7item121	12	17	17	8	0	0	Pearl Ring
@@ -1672,57 +1672,57 @@ Item #	Pic File	1	2	3	4	5	6
 1668	6leather1	25	35	0	0	0	0	Leather Armor
 1669	6leather2	0	20	32	28	0	0	Studded Leather
 1670	6leather3	0	0	20	32	28	0	Enchanted Leather
-1671	6leather4	0	0	0	25	35	25	Dragon Leather
-1672	6leather5	0	0	0	0	28	35	Imperial Leather
+1671	6leather4	0	0	0	4	5	25	Dragon Leather
+1672	6leather5	0	0	0	0	4	35	Imperial Leather
 1673	6chain1	2	20	25	0	0	0	Chain Mail
 1674	6chain2	0	15	20	5	0	0	Steel Chain Mail
 1675	6chain3	0	0	10	25	10	0	Noble Chain Mail
-1676	6chain4	0	0	0	15	20	5	Royal Chain Mail
-1677	chn5icon	0	0	0	0	15	30	Majestic Chain Mail
+1676	6chain4	0	0	0	2	3	5	Royal Chain Mail
+1677	chn5icon	0	0	0	0	2	30	Majestic Chain Mail
 1678	6plate1	0	2	7	18	12	0	Plate Armor
 1679	6plate2	0	0	0	10	20	8	Steel Plate Armor
-1680	6plate3	0	0	0	0	22	28	Golden Plate Armor
+1680	6plate3	0	0	0	0	3	28	Golden Plate Armor
 1681	lshield1	9	12	7	0	0	0	Kite Shield
 1682	lshield2	7	12	7	0	0	0	Tower Shield
 1683	lshield3	0	0	8	2	0	0	Castle Shield
-1684	lshield4	0	0	7	8	8	2	Celestial Shield
-1685	lshield5	0	0	0	0	8	16	Olympian Shield
+1684	lshield4	0	0	1	1	1	2	Celestial Shield
+1685	lshield5	0	0	0	0	1	16	Olympian Shield
 1686	sshield1	18	12	2	0	0	0	Wooden Shield
 1687	sshield2	7	12	7	0	0	0	Bronze Shield
 1688	sshield3	0	0	8	2	0	0	Steel Shield
-1689	sshield4	0	0	7	8	10	7	Spirit Shield
-1690	sshield5	0	0	0	0	12	16	Astral Shield
+1689	sshield4	0	0	1	1	2	7	Spirit Shield
+1690	sshield5	0	0	0	0	2	16	Astral Shield
 1691	6helm1	10	15	2	0	0	0	Wooden Helm
 1692	6helm2	5	10	15	5	0	0	Steel Helm
 1693	6helm3	0	0	8	13	8	0	Guardian Helm
-1694	6helm4	0	0	5	10	15	5	Defender Helm
+1694	6helm4	0	0	1	2	2	5	Defender Helm
 1695	6helm5	0	0	0	0	0	5	Angelic Helm
 1696	6hat1	3	10	10	5	2	0	Cloth Hat
 1697	6hat2	0	0	8	12	7	0	Dandy Hat
 1698	6hat3	0	5	5	10	10	5	Wizard Cap
 1699	6crown1	0	5	10	5	2	0	Wreath Crown
-1700	6crown2	0	0	5	10	5	0	Regal Crown
-1701	6crown3	0	0	0	5	10	15	Almighty Crown
+1700	6crown2	0	0	1	2	1	0	Regal Crown
+1701	6crown3	0	0	0	1	2	15	Almighty Crown
 1702	belt1a	2	8	3	2	0	0	Leather Belt
 1703	belt2a	0	5	10	5	5	0	Mercenary Belt
 1704	belt3a	0	0	5	10	5	0	Vanguard Belt
-1705	belt4a	0	0	5	7	8	7	Warlord Belt
-1706	belt5a	0	0	3	5	10	15	Sovereign Belt
+1705	belt4a	0	0	1	1	1	7	Warlord Belt
+1706	belt5a	0	0	1	1	2	15	Sovereign Belt
 1707	6cape1	5	10	15	10	5	0	Leather Cloak
 1708	6cape2	5	10	15	10	5	0	Phantom Cloak
 1709	6cape3	0	7	12	31	8	0	Elven Cloak
-1710	6cape4	0	0	5	10	15	10	Cardinal Cloak
-1711	6cape5	0	0	2	7	12	17	Doom's Day Cloak
+1710	6cape4	0	0	1	2	2	10	Cardinal Cloak
+1711	6cape5	0	0	1	1	2	17	Doom's Day Cloak
 1712	gontlet1	5	13	9	7	3	0	Gauntlets
 1713	gontlet2	2	8	13	12	7	0	Knight Gauntlets
 1714	gontlet3	0	4	8	13	12	0	Paladin Gauntlets
-1715	gontlet4	0	0	4	8	13	12	Cavalier Gauntlets
+1715	gontlet4	0	0	1	1	2	12	Cavalier Gauntlets
 1716	gontlet5	0	0	0	0	0	5	Ultimate Gauntlets
 1717	6boots1	12	10	5	2	0	0	Leather Boots
 1718	6boots2	0	8	12	10	8	0	Steel Boots
 1719	6boots3	0	0	2	8	13	0	Armored Boots
-1720	6boots4	0	0	0	5	10	15	Sterling Boots
-1721	6boots5	0	0	0	3	13	22	Ultimate Boots
+1720	6boots4	0	0	0	1	2	15	Sterling Boots
+1721	6boots5	0	0	0	1	2	22	Ultimate Boots
 1722	ring1	13	18	13	10	0	0	Fine Ring
 1723	ring2	10	12	18	13	0	0	Sparkling Ring
 1724	ring9	0	0	13	20	12	0	Lunar Ring
@@ -2208,8 +2208,8 @@ Item #	Pic File	1	2	3	4	5	6
 2204	cestus04	0	2	6	8	6	3	Storm Cestus
 2205	cestus05	0	2	6	8	6	3	Frost Cestus
 2206	cestus06	0	2	6	8	6	3	Stone Cestus
-2207	cestus07	0	0	2	6	10	10	Mithril Cestus
-2208	cestus08	0	0	0	2	6	10	Dragonbone Cestus
+2207	cestus07	0	0	1	1	2	10	Mithril Cestus
+2208	cestus08	0	0	0	1	1	10	Dragonbone Cestus
 2209	cestus09	0	0	0	0	0	1	Fists of the Four Winds
 2210	cestus10	0	0	0	0	0	1	Palms of Serenity
 2211	cestus11	0	0	0	0	0	1	Shadowgrip
@@ -2254,8 +2254,8 @@ Item #	Pic File	1	2	3	4	5	6
 2250	robe1	20	15	0	0	0	0	Apprentice's Robe
 2251	robe2	0	10	15	10	0	0	Acolyte's Robe
 2252	robe3	0	0	10	15	10	0	Scholar's Robe
-2253	robe4	0	0	0	10	15	10	Magister's Robe
-2254	robe5	0	0	0	0	10	15	Archmage's Robe
+2253	robe4	0	0	0	2	2	10	Magister's Robe
+2254	robe5	0	0	0	0	2	15	Archmage's Robe
 2255	robe6	0	0	0	0	0	1	Vestments of the Archmagus
 2256	robe7	0	0	0	0	0	1	Lichweave Shroud
 2257	nwyrm	0	0	0	0	0	1	Nightwyrm Staff
