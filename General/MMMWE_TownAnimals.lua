@@ -2,6 +2,8 @@
 	MMMWE_TownAnimals.lua - domestic animals in the towns of all three continents (26.11.26)
 
 	(28.11.26) Horses (658-660, rendered from a 3D model: Tools/horse_model.py, horse_sprites.py)
+	(02.12.26) Six coats (658-663: chestnut, Shire, leopard Appaloosa, palomino, blanket Appaloosa,
+	buckskin), rendered in Blender from the CC0 "Horse Rigged All Gaits" model: Tools/horse_sprites_blender.py
 	stand tied at the town's stables: STABLE_HORSES next to each stable door (a model facet whose
 	event opens a house of the Stables type, evt.house), in a row along the wall, facing out from it, and wander a little
 	around that post (MoveType short; past STABLE_LEASH they turn and walk back), on the townsfolk's side like the other animals.
@@ -33,11 +35,12 @@ local MF = Merge.Functions
 local random, floor, min, max = math.random, math.floor, math.min, math.max
 
 local CAT, CHICKEN, DOG, RAT = 463, 466, 469, 472
-local HORSE = 658                           -- 658-660 (28.11.26): chestnut, draught, appaloosa
+local HORSE = 658                           -- 658-663 (02.12.26): chestnut, Shire, leopard, palomino, blanket, buckskin
+local HORSES = 6
 local COUATL, BAT, DRAGONFLY = 7, 205, 226
 local DOMESTIC = {}                         -- 463..474
 for i = 463, 474 do DOMESTIC[i] = true end
-for i = HORSE, HORSE + 2 do DOMESTIC[i] = true end
+for i = HORSE, HORSE + HORSES - 1 do DOMESTIC[i] = true end
 
 local STABLE_HORSES = {2, 3}                -- horses at each stable door: at least, at most
 local STABLE_GAP, STABLE_SPACING = 330, 220 -- out from the door, and between the horses
@@ -242,7 +245,7 @@ local function placeHorses(folk)
 			local x, y = floor(x0 + nx * STABLE_GAP + tx * off), floor(y0 + ny * STABLE_GAP + ty * off)
 			local ok, z = pcall(Map.GetGroundLevel, x, y)
 			z = ok and z or z0
-			local id = HORSE + random(0, 2)
+			local id = HORSE + random(0, HORSES - 1)
 			local ok2, m = pcall(SummonMonster, id, x, y, z, true)
 			if ok2 and m then
 				pcall(m.LoadFramesAndSounds, m)
@@ -359,15 +362,15 @@ local function horses()
 	if mapvars.MMMWE_StableHorses2 then                         -- tied still by an earlier version: let them wander
 		for i = 0, Map.Monsters.count - 1 do
 			local m = Map.Monsters[i]
-			if m.Id >= HORSE and m.Id <= HORSE + 2 and m.MoveType == 5 then m.MoveType = 0 end
+			if m.Id >= HORSE and m.Id < HORSE + HORSES and m.MoveType == 5 then m.MoveType = 0 end
 		end
 		return
 	end
-	if Game.MonstersTxt.count <= HORSE + 2 then return end
+	if Game.MonstersTxt.count < HORSE + HORSES then return end
 	local folk = {}
 	for i = 0, Map.Monsters.count - 1 do
 		local m = Map.Monsters[i]
-		if m.Id >= HORSE and m.Id <= HORSE + 2 then          -- horses an earlier version let loose among the folk
+		if m.Id >= HORSE and m.Id < HORSE + HORSES then      -- horses an earlier version let loose among the folk
 			m.AIState = const.AIState.Removed
 			m.HP = 0
 		end
@@ -396,7 +399,7 @@ function events.Tick()
 	nextLeash = Game.Time + const.RTSecond / 2
 	for i = 0, Map.Monsters.count - 1 do
 		local m = Map.Monsters[i]
-		if m.Id >= HORSE and m.Id <= HORSE + 2 and m.HP > 0 and not m.Hostile and LEASH_STATES[m.AIState] then
+		if m.Id >= HORSE and m.Id < HORSE + HORSES and m.HP > 0 and not m.Hostile and LEASH_STATES[m.AIState] then
 			local dx, dy = m.GuardX - m.X, m.GuardY - m.Y
 			if dx * dx + dy * dy > STABLE_LEASH * STABLE_LEASH then
 				m.Direction = floor(math.atan2(dy, dx) / (2 * math.pi) * 2048) % 2048
@@ -417,7 +420,9 @@ function events.SpeakWithMonster(t)
 	local m = t.Monster
 	if not m or m.Hostile then return end
 	local kind
-	if DOMESTIC[m.Id] then
+	if m.Id >= HORSE and m.Id < HORSE + HORSES then
+		kind = HORSE
+	elseif DOMESTIC[m.Id] then
 		kind = m.Id - (m.Id - CAT) % 3
 	elseif SINGLE[m.Id] and m.Ally ~= 0 and TOWNS[(Map.Name or ""):lower()] then
 		kind = m.Id

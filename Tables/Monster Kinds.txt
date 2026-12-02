@@ -660,3 +660,6 @@ Monster	Undead	Dragon	Swimmer	Immobile	Peasant	NoArena	Ogre	Elemental
 658 zhorse a	-	-	-	-	x	x	-	-
 659 zhorse b	-	-	-	-	x	x	-	-
 660 zhorse c	-	-	-	-	x	x	-	-
+661 zhorse d	-	-	-	-	x	x	-	-
+662 zhorse e	-	-	-	-	x	x	-	-
+663 zhorse f	-	-	-	-	x	x	-	-

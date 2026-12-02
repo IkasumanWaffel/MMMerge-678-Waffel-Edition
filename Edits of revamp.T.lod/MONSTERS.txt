@@ -662,4 +662,7 @@ Default Monster Data					Stats								Movement and Combat					Attack 1			Attack 
 658	Horse	zhorse a	3	30	5	40	0	1	N	Long	Wimp	4	220	100	0	0	Phys	2D6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 659	Horse	zhorse b	3	30	5	40	0	1	N	Long	Wimp	4	220	100	0	0	Phys	2D6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 660	Horse	zhorse c	3	30	5	40	0	1	N	Long	Wimp	4	220	100	0	0	Phys	2D6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-661	Reactor	zReactor	100	1300	40	11000	0	0	N	Short	Suicidal	4	0	60	0	0	Ener	20D5+20	Ener	0	0	0	0	0	0	0	0	Imm	Imm	Imm	Imm	Imm	Imm	Imm	Imm	Imm	Imm	0
+661	Horse	zhorse d	3	30	5	40	0	1	N	Long	Wimp	4	220	100	0	0	Phys	2D6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+662	Horse	zhorse e	3	30	5	40	0	1	N	Long	Wimp	4	220	100	0	0	Phys	2D6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+663	Horse	zhorse f	3	30	5	40	0	1	N	Long	Wimp	4	220	100	0	0	Phys	2D6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+664	Reactor	zReactor	100	1300	40	11000	0	0	N	Short	Suicidal	4	0	60	0	0	Ener	20D5+20	Ener	0	0	0	0	0	0	0	0	Imm	Imm	Imm	Imm	Imm	Imm	Imm	Imm	Imm	Imm	0

@@ -659,3 +659,6 @@
 658	Horse A	zhorse	0	0	0	0	-	Blunt
 659	Horse B	zhorse	0	0	0	0	-	Blunt
 660	Horse C	zhorse	0	0	0	0	-	Blunt
+661	Horse D	zhorse	0	0	0	0	-	Blunt
+662	Horse E	zhorse	0	0	0	0	-	Blunt
+663	Horse F	zhorse	0	0	0	0	-	Blunt

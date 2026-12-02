@@ -659,4 +659,7 @@
 658	Horse	Creature		Neutral		Wimpy	0	x	-	-	x	-	-			75
 659	Horse	Creature		Neutral		Wimpy	0	x	-	-	x	-	-			75
 660	Horse	Creature		Neutral		Wimpy	0	x	-	-	x	-	-			75
+661	Horse	Creature		Neutral		Wimpy	0	x	-	-	x	-	-			75
+662	Horse	Creature		Neutral		Wimpy	0	x	-	-	x	-	-			75
+663	Horse	Creature		Neutral		Wimpy	0	x	-	-	x	-	-			75
 																

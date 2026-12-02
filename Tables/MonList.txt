@@ -659,3 +659,6 @@
 657	205	80	220	0	0	0	0	0	325	325	325	0	zhorse a	zhrsas	zhrsaw	zhrsaa	zhrsaa	zhrsan	zhrsad	zhrsax	zhrsaf
 658	205	80	220	0	0	0	0	0	325	325	325	0	zhorse b	zhrsbs	zhrsbw	zhrsba	zhrsba	zhrsbn	zhrsbd	zhrsbx	zhrsbf
 659	205	80	220	0	0	0	0	0	325	325	325	0	zhorse c	zhrscs	zhrscw	zhrsca	zhrsca	zhrscn	zhrscd	zhrscx	zhrscf
+660	205	80	220	0	0	0	0	0	325	325	325	0	zhorse d	zhrsds	zhrsdw	zhrsda	zhrsda	zhrsdn	zhrsdd	zhrsdx	zhrsdf
+661	205	80	220	0	0	0	0	0	325	325	325	0	zhorse e	zhrses	zhrsew	zhrsea	zhrsea	zhrsen	zhrsed	zhrsex	zhrsef
+662	205	80	220	0	0	0	0	0	325	325	325	0	zhorse f	zhrsfs	zhrsfw	zhrsfa	zhrsfa	zhrsfn	zhrsfd	zhrsfx	zhrsff
