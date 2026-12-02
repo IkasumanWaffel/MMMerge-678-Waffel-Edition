@@ -600,6 +600,17 @@ function MF.WeaponCardLines(n, charges)
 			line2 = line2 .. string.format(Tx"\nArcane focus: +%d to %s", v, table.concat(names, ", "))
 		end
 	end
+	-- (03.12.26) what the weapon's dice come to for the current character (level, infusion, stat
+	-- grades, requirements): the game's own Damage line shows the bare dice
+	if pl then
+		local t = Game.ItemsTxt[n]
+		local it = {Number = n, Charges = charges or 0}
+		local lo, hi = t.Mod1DiceCount + t.Mod2, t.Mod1DiceCount * t.Mod1DiceSides + t.Mod2
+		local m = damageParts(pl, it)
+		local s = string.format(Tx"\nDamage for %s: %d-%d (x%.2f)", pl.Name, applyParts(pl, it, lo), applyParts(pl, it, hi), m)
+		if not meets(pl, n, inf) then s = RED .. s .. WHITE end
+		line2 = line2 .. s
+	end
 	return string.format(Tx"\nRequires: %s\n%s", req, line2)
 end
 

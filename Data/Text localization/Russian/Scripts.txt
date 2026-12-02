@@ -538,22 +538,22 @@ Temp. %s:	Врем. %s:
 # General/MMMWE_Conditions.lua:273
 %s feels better after the rest	%s: после отдыха полегчало
 
-# General/MMMWE_Conditions.lua:379, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047, General/MMMWE_WeaponReinforce.lua:528
+# General/MMMWE_Conditions.lua:379, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3049, General/MMMWE_WeaponReinforce.lua:562
 Might	Сила
 
-# General/MMMWE_Conditions.lua:379, General/MMMWE_CustomClassEditor.lua:774, General/MMMWE_CustomClasses.lua:583, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047
+# General/MMMWE_Conditions.lua:379, General/MMMWE_CustomClassEditor.lua:774, General/MMMWE_CustomClasses.lua:583, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3049
 Intellect	Интеллект
 
-# General/MMMWE_Conditions.lua:379, General/MMMWE_CustomClassEditor.lua:774, General/MMMWE_CustomClasses.lua:583, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047
+# General/MMMWE_Conditions.lua:379, General/MMMWE_CustomClassEditor.lua:774, General/MMMWE_CustomClasses.lua:583, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3049
 Personality	Сила духа
 
-# General/MMMWE_Conditions.lua:380, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047
+# General/MMMWE_Conditions.lua:380, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3049
 Endurance	Выносливость
 
-# General/MMMWE_Conditions.lua:380, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047, General/MMMWE_WeaponReinforce.lua:528
+# General/MMMWE_Conditions.lua:380, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3049, General/MMMWE_WeaponReinforce.lua:562
 Accuracy	Меткость
 
-# General/MMMWE_Conditions.lua:380, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047
+# General/MMMWE_Conditions.lua:380, General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3049
 Speed	Скорость
 
 # General/MMMWE_Conditions.lua:397
@@ -1009,28 +1009,28 @@ Fusing needs all %d parts worn (%d of %d)	Для слияния нужны все %d частей (%d из
 # General/MMMWE_DragonFather.lua:194
 %s bears the Power of the Dragon Father!	%s несёт Силу Отца драконов!
 
-# General/MMMWE_DragonFather.lua:218
+# General/MMMWE_DragonFather.lua:219
 The Dragon Father's set falls apart on %s	Набор Отца драконов распадается у %s
 
-# General/MMMWE_DragonFather.lua:242
+# General/MMMWE_DragonFather.lua:243
 Power of the Dragon Father: fused	Сила Отца драконов: части слиты воедино
 
-# General/MMMWE_DragonFather.lua:243
+# General/MMMWE_DragonFather.lua:244
 +%d to all seven stats, Fire, Air, Water and Earth Resistance +%d. Dragon's Ward: monster spells of the first %d of each school don't touch the party. Ctrl + right-click a part to unfuse.	+%d ко всем семи характеристикам, сопротивление огню, воздуху, воде и земле +%d. Драконья защита: заклинания монстров первых %d кругов каждой школы не действуют на отряд. Ctrl + правый щелчок по части разделяет набор.
 
-# General/MMMWE_DragonFather.lua:246
+# General/MMMWE_DragonFather.lua:247
 Power of the Dragon Father: %d of %d parts worn	Сила Отца драконов: надето %d из %d частей
 
-# General/MMMWE_DragonFather.lua:247
+# General/MMMWE_DragonFather.lua:248
 %d parts: +%d to all seven stats	%d части: +%d ко всем семи характеристикам
 
-# General/MMMWE_DragonFather.lua:248
+# General/MMMWE_DragonFather.lua:249
 %d parts: immune to Afraid, Asleep and Paralyzed	%d частей: невосприимчивость к страху, сну и параличу
 
-# General/MMMWE_DragonFather.lua:249
+# General/MMMWE_DragonFather.lua:250
 %d parts: +%d to all resistances; Ctrl + right-click a part to fuse them	%d частей: +%d ко всем сопротивлениям; Ctrl + правый щелчок по части сливает их воедино
 
-# General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3047
+# General/MMMWE_Drains.lua:49, General/MMMWE_Main.lua:3049
 Luck	Удача
 
 # General/MMMWE_Drains.lua:182
@@ -1849,61 +1849,61 @@ Enr: %d Ant: %d Jad: %d	Энр: %d Ант: %d Джад: %d
 # General/MMMWE_Main.lua:2583
 Shoot: +%d    Damage: %d-%d	Стрельба: +%d    Урон: %d-%d
 
-# General/MMMWE_Main.lua:2807
+# General/MMMWE_Main.lua:2809
 Armor Class	Класс брони
 
-# General/MMMWE_Main.lua:2808
+# General/MMMWE_Main.lua:2810
 Condition (replaced by HR and Phys Res)	Состояние (заменено на HR и физ. сопр.)
 
-# General/MMMWE_Main.lua:2809
+# General/MMMWE_Main.lua:2811
 Quick spell (replaced by resistances and chances; 4 px higher for the Sla/Pie/Blu line)	Быстрое заклинание (заменено сопротивлениями и шансами; на 4 пикс. выше для строки Руб/Кол/Дроб)
 
-# General/MMMWE_Main.lua:2811
+# General/MMMWE_Main.lua:2813
 Melee damage	Урон в ближнем бою
 
-# General/MMMWE_Main.lua:2813
+# General/MMMWE_Main.lua:2815
 Ranged damage	Урон в дальнем бою
 
-# General/MMMWE_Main.lua:2816
+# General/MMMWE_Main.lua:2818
 Fire res	Сопр. огню
 
-# General/MMMWE_Main.lua:2817
+# General/MMMWE_Main.lua:2819
 Air res	Сопр. воздуху
 
-# General/MMMWE_Main.lua:2818
+# General/MMMWE_Main.lua:2820
 Water res	Сопр. воде
 
-# General/MMMWE_Main.lua:2819
+# General/MMMWE_Main.lua:2821
 Earth res	Сопр. земле
 
-# General/MMMWE_Main.lua:2820
+# General/MMMWE_Main.lua:2822
 Mind res	Сопр. разуму
 
-# General/MMMWE_Main.lua:2821
+# General/MMMWE_Main.lua:2823
 Body res	Сопр. телу
 
-# General/MMMWE_Main.lua:3570
+# General/MMMWE_Main.lua:3572
 Flight mode active. Remaining charge: %3.1f%%	Режим полёта включён. Остаток заряда: %3.1f%%
 
-# General/MMMWE_Main.lua:3574
+# General/MMMWE_Main.lua:3576
 WARNING! Low charge: %3.1f%%	ВНИМАНИЕ! Низкий заряд: %3.1f%%
 
-# General/MMMWE_Main.lua:3577
+# General/MMMWE_Main.lua:3579
 WARNING! Flight mode terminates in 5 minutes!	ВНИМАНИЕ! Режим полёта отключится через 5 минут!
 
-# General/MMMWE_Main.lua:3595
+# General/MMMWE_Main.lua:3597
 Tech mastery (%d/2) is insufficient to use this function	Владение техникой (%d/2) недостаточно для этой функции
 
-# General/MMMWE_Main.lua:3605
+# General/MMMWE_Main.lua:3607
 Remaining charge: %3.1f%%.	Остаток заряда: %3.1f%%.
 
-# General/MMMWE_Main.lua:3607, General/MMMWE_Main.lua:3631
+# General/MMMWE_Main.lua:3609, General/MMMWE_Main.lua:3633
 Device charge CRITICAL! Operation aborted	Заряд устройства КРИТИЧЕСКИЙ! Операция прервана
 
-# General/MMMWE_Main.lua:3625
+# General/MMMWE_Main.lua:3627
 Tech mastery (%d/3) is insufficient to use this function	Владение техникой (%d/3) недостаточно для этой функции
 
-# General/MMMWE_Main.lua:3643
+# General/MMMWE_Main.lua:3645
 Flight mode activated	Режим полёта включён
 
 # General/MMMWE_MonkBranches.lua:151
@@ -2941,7 +2941,7 @@ Harmondale is lost, and the Forge with it soon enough, if they press on. Final s
 # General/MMMWE_StatWells.lua:42
 +%d Luck (Permanent)	+%d к Удаче (навсегда)
 
-# General/MMMWE_StatWells.lua:51
+# General/MMMWE_StatWells.lua:70
 Refreshing!	Освежает!
 
 # General/MMMWE_StatsTooltips.lua:66
@@ -3043,244 +3043,247 @@ Threat %d%%	Угроза %d%%
 # General/MMMWE_UnarmedGM.lua:127
 %s strikes again!	%s бьёт ещё раз!
 
-# General/MMMWE_WeaponReinforce.lua:275
+# General/MMMWE_WeaponReinforce.lua:280
 Heavy	
 
-# General/MMMWE_WeaponReinforce.lua:276
+# General/MMMWE_WeaponReinforce.lua:281
 Sharp	
 
-# General/MMMWE_WeaponReinforce.lua:277
+# General/MMMWE_WeaponReinforce.lua:282
 Arcane	
 
-# General/MMMWE_WeaponReinforce.lua:278
+# General/MMMWE_WeaponReinforce.lua:283
 Raw	
 
-# General/MMMWE_WeaponReinforce.lua:279
+# General/MMMWE_WeaponReinforce.lua:284
 Refined	
 
-# General/MMMWE_WeaponReinforce.lua:418
+# General/MMMWE_WeaponReinforce.lua:453
 Fire	Огонь
 
-# General/MMMWE_WeaponReinforce.lua:418
+# General/MMMWE_WeaponReinforce.lua:453
 Air	Воздух
 
-# General/MMMWE_WeaponReinforce.lua:418
+# General/MMMWE_WeaponReinforce.lua:453
 Water	Вода
 
-# General/MMMWE_WeaponReinforce.lua:418
+# General/MMMWE_WeaponReinforce.lua:453
 Earth	Земля
 
-# General/MMMWE_WeaponReinforce.lua:419
+# General/MMMWE_WeaponReinforce.lua:454
 Spirit	Дух
 
-# General/MMMWE_WeaponReinforce.lua:419
+# General/MMMWE_WeaponReinforce.lua:454
 Mind	Разум
 
-# General/MMMWE_WeaponReinforce.lua:419
+# General/MMMWE_WeaponReinforce.lua:454
 Body	Тело
 
-# General/MMMWE_WeaponReinforce.lua:419
+# General/MMMWE_WeaponReinforce.lua:454
 Light	Свет
 
-# General/MMMWE_WeaponReinforce.lua:419
+# General/MMMWE_WeaponReinforce.lua:454
 Dark	Тьма
 
-# General/MMMWE_WeaponReinforce.lua:528
+# General/MMMWE_WeaponReinforce.lua:562
 Might, Intellect or Personality	
 
-# General/MMMWE_WeaponReinforce.lua:529
+# General/MMMWE_WeaponReinforce.lua:563
 Staff	
 
-# General/MMMWE_WeaponReinforce.lua:529
+# General/MMMWE_WeaponReinforce.lua:563
 Sword	
 
-# General/MMMWE_WeaponReinforce.lua:529
+# General/MMMWE_WeaponReinforce.lua:563
 Dagger	
 
-# General/MMMWE_WeaponReinforce.lua:530
+# General/MMMWE_WeaponReinforce.lua:564
 Axe	
 
-# General/MMMWE_WeaponReinforce.lua:530
+# General/MMMWE_WeaponReinforce.lua:564
 Spear	
 
-# General/MMMWE_WeaponReinforce.lua:530
+# General/MMMWE_WeaponReinforce.lua:564
 Bow	
 
-# General/MMMWE_WeaponReinforce.lua:530
+# General/MMMWE_WeaponReinforce.lua:564
 Mace	
 
-# General/MMMWE_WeaponReinforce.lua:552
+# General/MMMWE_WeaponReinforce.lua:586
 Intellect/Personality	
 
-# General/MMMWE_WeaponReinforce.lua:553
+# General/MMMWE_WeaponReinforce.lua:587
 Scaling: %s	
 
-# General/MMMWE_WeaponReinforce.lua:553
+# General/MMMWE_WeaponReinforce.lua:587
 Scaling: none	
 
-# General/MMMWE_WeaponReinforce.lua:555
+# General/MMMWE_WeaponReinforce.lua:589
 \nReinforced: +%d/%d	
 
-# General/MMMWE_WeaponReinforce.lua:557
+# General/MMMWE_WeaponReinforce.lua:591
  (attack +%d)	
 
-# General/MMMWE_WeaponReinforce.lua:559
+# General/MMMWE_WeaponReinforce.lua:593
 \nInfusion: %s	
 
-# General/MMMWE_WeaponReinforce.lua:566
+# General/MMMWE_WeaponReinforce.lua:600
 \nArcane focus: +%d to %s	\nМагический фокус: +%d к школам: %s
 
-# General/MMMWE_WeaponReinforce.lua:569
+# General/MMMWE_WeaponReinforce.lua:610
+\nDamage for %s: %d-%d (x%.2f)	\nУрон для %s: %d-%d (x%.2f)
+
+# General/MMMWE_WeaponReinforce.lua:614
 \nRequires: %s\n%s	
 
-# General/MMMWE_WeaponReinforce.lua:652
+# General/MMMWE_WeaponReinforce.lua:697
 Iron	
 
-# General/MMMWE_WeaponReinforce.lua:652
+# General/MMMWE_WeaponReinforce.lua:697
 Siertal	
 
-# General/MMMWE_WeaponReinforce.lua:652
+# General/MMMWE_WeaponReinforce.lua:697
 Phylt	
 
-# General/MMMWE_WeaponReinforce.lua:652
+# General/MMMWE_WeaponReinforce.lua:697
 Kergar	
 
-# General/MMMWE_WeaponReinforce.lua:652
+# General/MMMWE_WeaponReinforce.lua:697
 Erudine	
 
-# General/MMMWE_WeaponReinforce.lua:652
+# General/MMMWE_WeaponReinforce.lua:697
 Stalt	
 
-# General/MMMWE_WeaponReinforce.lua:664
+# General/MMMWE_WeaponReinforce.lua:709
 Hold the weapon to reinforce (Shift: the bow).	
 
-# General/MMMWE_WeaponReinforce.lua:664
+# General/MMMWE_WeaponReinforce.lua:709
 No weapon in hand	
 
-# General/MMMWE_WeaponReinforce.lua:667, General/MMMWE_WeaponReinforce.lua:767
+# General/MMMWE_WeaponReinforce.lua:712, General/MMMWE_WeaponReinforce.lua:813
 The weapon must be identified first.	
 
-# General/MMMWE_WeaponReinforce.lua:667
+# General/MMMWE_WeaponReinforce.lua:712
 Not identified	
 
-# General/MMMWE_WeaponReinforce.lua:668, General/MMMWE_WeaponReinforce.lua:768
+# General/MMMWE_WeaponReinforce.lua:713, General/MMMWE_WeaponReinforce.lua:814
 The weapon is broken.	
 
-# General/MMMWE_WeaponReinforce.lua:668
+# General/MMMWE_WeaponReinforce.lua:713
 Broken	
 
-# General/MMMWE_WeaponReinforce.lua:670
+# General/MMMWE_WeaponReinforce.lua:715
 This weapon can't be reinforced.	
 
-# General/MMMWE_WeaponReinforce.lua:670
+# General/MMMWE_WeaponReinforce.lua:715
 Can't be reinforced	
 
-# General/MMMWE_WeaponReinforce.lua:672
+# General/MMMWE_WeaponReinforce.lua:717
 %s is fully reinforced.	
 
-# General/MMMWE_WeaponReinforce.lua:672
+# General/MMMWE_WeaponReinforce.lua:717
 Fully reinforced	
 
-# General/MMMWE_WeaponReinforce.lua:679, General/MMMWE_WeaponReinforce.lua:686
+# General/MMMWE_WeaponReinforce.lua:724, General/MMMWE_WeaponReinforce.lua:731
 Only a master smith can reinforce this weapon.	
 
-# General/MMMWE_WeaponReinforce.lua:679, General/MMMWE_WeaponReinforce.lua:686
+# General/MMMWE_WeaponReinforce.lua:724, General/MMMWE_WeaponReinforce.lua:731
 Master smiths only	
 
-# General/MMMWE_WeaponReinforce.lua:681
+# General/MMMWE_WeaponReinforce.lua:726
 This smith can reinforce up to +%d; a master smith goes further.	
 
-# General/MMMWE_WeaponReinforce.lua:682
+# General/MMMWE_WeaponReinforce.lua:727
 Up to +%d here	
 
-# General/MMMWE_WeaponReinforce.lua:700
+# General/MMMWE_WeaponReinforce.lua:746
 The smith reinforces %s to +%d for %d gold.	
 
-# General/MMMWE_WeaponReinforce.lua:702
+# General/MMMWE_WeaponReinforce.lua:748
 %s reinforces %s to +%d.	
 
-# General/MMMWE_WeaponReinforce.lua:715
+# General/MMMWE_WeaponReinforce.lua:761
 +%d needs %d piece(s) of %s ore.	
 
-# General/MMMWE_WeaponReinforce.lua:717, General/MMMWE_WeaponReinforce.lua:903
+# General/MMMWE_WeaponReinforce.lua:763, General/MMMWE_WeaponReinforce.lua:951
 The smith asks %d gold for +%d.	
 
-# General/MMMWE_WeaponReinforce.lua:721
+# General/MMMWE_WeaponReinforce.lua:767
 +%d needs %d pieces of %s ore (%d more in %s's backpack).	
 
-# General/MMMWE_WeaponReinforce.lua:757
+# General/MMMWE_WeaponReinforce.lua:803
 warm	
 
-# General/MMMWE_WeaponReinforce.lua:757
+# General/MMMWE_WeaponReinforce.lua:803
 blue	
 
-# General/MMMWE_WeaponReinforce.lua:757
+# General/MMMWE_WeaponReinforce.lua:803
 purple	
 
-# General/MMMWE_WeaponReinforce.lua:757
+# General/MMMWE_WeaponReinforce.lua:803
 green	
 
-# General/MMMWE_WeaponReinforce.lua:757
+# General/MMMWE_WeaponReinforce.lua:803
 diamond	
 
-# General/MMMWE_WeaponReinforce.lua:764
+# General/MMMWE_WeaponReinforce.lua:810
 Hold the weapon to infuse.	
 
-# General/MMMWE_WeaponReinforce.lua:769
+# General/MMMWE_WeaponReinforce.lua:815
 Famous weapons keep their own nature: they can't be infused.	
 
-# General/MMMWE_WeaponReinforce.lua:770
+# General/MMMWE_WeaponReinforce.lua:816
 A crossbow takes only a Raw infusion.	
 
-# General/MMMWE_WeaponReinforce.lua:771
+# General/MMMWE_WeaponReinforce.lua:817
 This weapon can't be infused.	
 
-# General/MMMWE_WeaponReinforce.lua:772
+# General/MMMWE_WeaponReinforce.lua:818
 %s is %s already.	
 
-# General/MMMWE_WeaponReinforce.lua:775
+# General/MMMWE_WeaponReinforce.lua:821
 That gem doesn't fit this infusion.	
 
-# General/MMMWE_WeaponReinforce.lua:777
+# General/MMMWE_WeaponReinforce.lua:823
 This weapon wants a gem worth at least %d gold.	
 
-# General/MMMWE_WeaponReinforce.lua:782
+# General/MMMWE_WeaponReinforce.lua:828
 %s needs a %s gem worth at least %d gold in %s's backpack.	
 
-# General/MMMWE_WeaponReinforce.lua:795
+# General/MMMWE_WeaponReinforce.lua:841
 The infusion costs %d gold.	
 
-# General/MMMWE_WeaponReinforce.lua:796
+# General/MMMWE_WeaponReinforce.lua:842
 The gem is gone.	
 
-# General/MMMWE_WeaponReinforce.lua:800
+# General/MMMWE_WeaponReinforce.lua:847
 %s is infused: %s (%s, %d gold).	
 
-# General/MMMWE_WeaponReinforce.lua:814
+# General/MMMWE_WeaponReinforce.lua:861
 The weapon in hand has no infusion.	
 
-# General/MMMWE_WeaponReinforce.lua:815
+# General/MMMWE_WeaponReinforce.lua:862
 Taking the infusion out costs %d gold.	
 
-# General/MMMWE_WeaponReinforce.lua:819
+# General/MMMWE_WeaponReinforce.lua:866
 %s is a standard weapon again.	
 
-# General/MMMWE_WeaponReinforce.lua:833
+# General/MMMWE_WeaponReinforce.lua:880
 Infusing a weapon in the field needs Repair at Master; a weapon shop's apprentice does it for gold.	
 
-# General/MMMWE_WeaponReinforce.lua:839
+# General/MMMWE_WeaponReinforce.lua:887
 %s infuses %s: %s.	
 
-# General/MMMWE_WeaponReinforce.lua:874, General/MMMWE_WeaponReinforce.lua:895
+# General/MMMWE_WeaponReinforce.lua:922, General/MMMWE_WeaponReinforce.lua:943
 Reinforce	
 
-# General/MMMWE_WeaponReinforce.lua:891
+# General/MMMWE_WeaponReinforce.lua:939
 Reinforce to +%d\n%s, %d gold	
 
-# General/MMMWE_WeaponReinforce.lua:902
+# General/MMMWE_WeaponReinforce.lua:950
 Nothing to reinforce.	
 
-# General/MMMWE_WeaponReinforce.lua:906
+# General/MMMWE_WeaponReinforce.lua:954
 +%d needs %d pieces of %s ore in %s's backpack.	
 
 # General/MMMWE_Werewolves.lua:204
@@ -3385,97 +3388,97 @@ afraid	страх
 # General/MMMWE_WildMagic.lua:429
 %s's spell fizzles	%s: заклинание срывается
 
-# Global/MMMWE_BankLoans.lua:136
+# Global/MMMWE_BankLoans.lua:137
 [The clerk counts out %d gold] Sign here. You owe the bank %d gold, due by %s. Repay at any of our banks. A word of advice: the bank always collects.	[Служащий отсчитывает %d золотых] Подпишите здесь. Вы должны банку %d золотых, срок - до %s. Вернуть можно в любом нашем банке. И совет: банк всегда своё получает.
 
-# Global/MMMWE_BankLoans.lua:146
+# Global/MMMWE_BankLoans.lua:147
 You owe %d gold, and you have only %d with you and %d in your account.	Вы должны %d золотых, а у вас с собой только %d и на счету %d.
 
-# Global/MMMWE_BankLoans.lua:154, Global/MMMWE_BankLoans.lua:166
+# Global/MMMWE_BankLoans.lua:156, Global/MMMWE_BankLoans.lua:169
 The loan is repaid in full: %d gold. It is a pleasure to do business with you.	Ссуда погашена полностью: %d золотых. Приятно иметь с вами дело.
 
-# Global/MMMWE_BankLoans.lua:168
+# Global/MMMWE_BankLoans.lua:171
 %d gold paid. You still owe %d gold.	Уплачено %d золотых. Вы ещё должны %d золотых.
 
-# Global/MMMWE_BankLoans.lua:182
+# Global/MMMWE_BankLoans.lua:185
 You already have %d deposits with us. Wait until one of them ends.	У вас уже %d вкладов у нас. Подождите, пока какой-нибудь из них закончится.
 
-# Global/MMMWE_BankLoans.lua:190
+# Global/MMMWE_BankLoans.lua:194
 %d gold deposited for %d month(s). On %s, %d gold will go into your account.	%d золотых положено на %d мес. %s на ваш счёт поступит %d золотых.
 
-# Global/MMMWE_BankLoans.lua:207
+# Global/MMMWE_BankLoans.lua:212
 %d deposit(s) closed before their term: %d gold back, without interest.	Закрыто досрочно вкладов: %d. Возвращено %d золотых, без процентов.
 
-# Global/MMMWE_BankLoans.lua:219
+# Global/MMMWE_BankLoans.lua:224
 Our terms for you here: loans up to %d gold for %d months at %s%% a year; term deposits at %s%% (1 month), %s%% (3), %s%% (6), %s%% (12) a year.	Наши условия для вас здесь: ссуды до %d золотых на %d мес. под %s%% годовых; срочные вклады под %s%% (1 месяц), %s%% (3), %s%% (6), %s%% (12) годовых.
 
-# Global/MMMWE_BankLoans.lua:222
+# Global/MMMWE_BankLoans.lua:227
 With your reputation hereabouts, the bank lends you nothing.	С вашей репутацией в этих краях банк ничего вам не одолжит.
 
-# Global/MMMWE_BankLoans.lua:227
+# Global/MMMWE_BankLoans.lua:232
 Your loan is OVERDUE: %d gold, and it grows every week.	Ваша ссуда ПРОСРОЧЕНА: %d золотых, и долг растёт каждую неделю.
 
-# Global/MMMWE_BankLoans.lua:228
+# Global/MMMWE_BankLoans.lua:233
 Your loan: %d gold, due by %s.	Ваша ссуда: %d золотых, срок - до %s.
 
-# Global/MMMWE_BankLoans.lua:232
+# Global/MMMWE_BankLoans.lua:237
 Deposit: %d gold for %d month(s), %d gold on %s.	Вклад: %d золотых на %d мес., %d золотых к %s.
 
-# Global/MMMWE_BankLoans.lua:242
+# Global/MMMWE_BankLoans.lua:247
 Loans and term deposits, at your service. Every bank of ours keeps the same books.	Ссуды и срочные вклады к вашим услугам. Во всех наших банках одни и те же книги.
 
-# Global/MMMWE_BankLoans.lua:256
+# Global/MMMWE_BankLoans.lua:261
 Loans	Ссуды
 
-# Global/MMMWE_BankLoans.lua:257
+# Global/MMMWE_BankLoans.lua:262
 Term deposits	Срочные вклады
 
-# Global/MMMWE_BankLoans.lua:258
+# Global/MMMWE_BankLoans.lua:263
 Our terms and your accounts	Наши условия и ваши счета
 
-# Global/MMMWE_BankLoans.lua:265
+# Global/MMMWE_BankLoans.lua:270
 Borrow %d gold	Занять %d золотых
 
-# Global/MMMWE_BankLoans.lua:271
+# Global/MMMWE_BankLoans.lua:276
 Ask for a loan	Попросить ссуду
 
-# Global/MMMWE_BankLoans.lua:272
+# Global/MMMWE_BankLoans.lua:277
 I am sorry. With your reputation hereabouts, the bank cannot lend you anything.	Сожалею. С вашей репутацией в этих краях банк ничего не может вам одолжить.
 
-# Global/MMMWE_BankLoans.lua:276
+# Global/MMMWE_BankLoans.lua:281
 Repay everything (%d gold)	Вернуть всё (%d золотых)
 
-# Global/MMMWE_BankLoans.lua:281
+# Global/MMMWE_BankLoans.lua:286
 Pay what I carry (%d gold)	Отдать, что есть с собой (%d золотых)
 
-# Global/MMMWE_BankLoans.lua:284, Global/MMMWE_BankLoans.lua:298, Global/MMMWE_BankLoans.lua:313, Global/MMMWE_SmithApprentice.lua:174
+# Global/MMMWE_BankLoans.lua:289, Global/MMMWE_BankLoans.lua:303, Global/MMMWE_BankLoans.lua:318, Global/MMMWE_SmithApprentice.lua:174
 Back	Назад
 
-# Global/MMMWE_BankLoans.lua:289
+# Global/MMMWE_BankLoans.lua:294
 %d month(s) at %s%% a year	%d мес. под %s%% годовых
 
-# Global/MMMWE_BankLoans.lua:295
+# Global/MMMWE_BankLoans.lua:300
 Close my deposits early	Закрыть вклады досрочно
 
-# Global/MMMWE_BankLoans.lua:304
+# Global/MMMWE_BankLoans.lua:309
 Deposit %d gold	Положить %d золотых
 
-# Global/MMMWE_BankLoans.lua:310
+# Global/MMMWE_BankLoans.lua:315
 Deposit all my gold (%d)	Положить всё золото (%d)
 
-# Global/MMMWE_BankLoans.lua:320
+# Global/MMMWE_BankLoans.lua:325
 Bank Clerk	Банковский служащий
 
-# Global/MMMWE_BankLoans.lua:401
+# Global/MMMWE_BankLoans.lua:406
 A term deposit has ended: %d gold went into your bank account.	Срочный вклад закончился: %d золотых поступило на ваш банковский счёт.
 
-# Global/MMMWE_BankLoans.lua:410
+# Global/MMMWE_BankLoans.lua:415
 Your loan fell due: the bank took %d gold from your savings.	Срок ссуды истёк: банк забрал %d золотых из ваших сбережений.
 
-# Global/MMMWE_BankLoans.lua:415
+# Global/MMMWE_BankLoans.lua:420
 Your loan is overdue! The bank took %d gold from your savings; %d gold is still owed.	Ваша ссуда просрочена! Банк забрал %d золотых из ваших сбережений; долг - ещё %d золотых.
 
-# Global/MMMWE_BankLoans.lua:497
+# Global/MMMWE_BankLoans.lua:502
 Debt collectors from the bank are after you: you owe %d gold!	За вами идут сборщики долгов банка: вы должны %d золотых!
 
 # Global/MMMWE_BlackMarket.lua:118 plural, English plural: No questions asked: %d gold for %d items, %s.
@@ -4105,22 +4108,22 @@ Your calling takes %s no further than %s, %s.	Ваше призвание не ведёт в навыке %
 # Global/MMMWE_ExtraSkillTeachers.lua:140
 You need %s at %d to become %s %s, %s.	Нужен навык %s на уровне %d, чтобы получить звание «%s %s», %s.
 
-# Global/MMMWE_ExtraSkillTeachers.lua:141, Global/MMMWE_ExtraSkillTeachers.lua:152
+# Global/MMMWE_ExtraSkillTeachers.lua:141, Global/MMMWE_ExtraSkillTeachers.lua:153
 a Grand Master of	Грандмастер навыка
 
-# Global/MMMWE_ExtraSkillTeachers.lua:141, Global/MMMWE_ExtraSkillTeachers.lua:152
+# Global/MMMWE_ExtraSkillTeachers.lua:141, Global/MMMWE_ExtraSkillTeachers.lua:153
 a Master of	Мастер навыка
 
-# Global/MMMWE_ExtraSkillTeachers.lua:141, Global/MMMWE_ExtraSkillTeachers.lua:152
+# Global/MMMWE_ExtraSkillTeachers.lua:141, Global/MMMWE_ExtraSkillTeachers.lua:153
 an Expert in	Эксперт навыка
 
 # Global/MMMWE_ExtraSkillTeachers.lua:146
 %s %s costs %d gold, %s.	Обучение «%s %s» стоит %d золота, %s.
 
-# Global/MMMWE_ExtraSkillTeachers.lua:151
+# Global/MMMWE_ExtraSkillTeachers.lua:152
 %s is now %s %s.	%s теперь — %s %s.
 
-# Global/MMMWE_ExtraSkillTeachers.lua:164
+# Global/MMMWE_ExtraSkillTeachers.lua:165
 %s %s is taught by %s.	%s %s: учит %s.
 
 # Global/MMMWE_HPSPDisplay.lua:130
@@ -4318,22 +4321,22 @@ Make amends (%d gold)
 # Global/MMMWE_RepHerald.lua:189
 "Amends cost %d gold, friend, and you don't have it."	
 
-# Global/MMMWE_RepHerald.lua:197
+# Global/MMMWE_RepHerald.lua:198
 [%s pays the injured, says the right words in the right ears.] "Consider it forgotten. This town, at least, will."	
 
-# Global/MMMWE_RepHerald.lua:197
+# Global/MMMWE_RepHerald.lua:198
 Your diplomat	
 
-# Global/MMMWE_RepHerald.lua:211
+# Global/MMMWE_RepHerald.lua:212
 A public apology (%d gold)	
 
-# Global/MMMWE_RepHerald.lua:216
+# Global/MMMWE_RepHerald.lua:217
 "Proclamations cost %d gold to cry in every square, and you don't have it."	
 
-# Global/MMMWE_RepHerald.lua:223
+# Global/MMMWE_RepHerald.lua:225
 [The herald cries %s's apology and the party's gifts in every town of the land.] "They'll be talking of your good grace for a month, mark me."	
 
-# Global/MMMWE_RepHerald.lua:223
+# Global/MMMWE_RepHerald.lua:225
 your diplomat	
 
 # Global/MMMWE_SmithApprentice.lua:38
@@ -4420,67 +4423,67 @@ The warlocks have named their price? Then pay it, one way or another. I want tho
 # Global/MMMWE_WarlockPeace.lua:136
 Peace with the Warlocks	Мир с чернокнижниками
 
-# Global/MMMWE_WarlockPeace.lua:160
+# Global/MMMWE_WarlockPeace.lua:161
 [The envoy hands you a heavy case] The jars, as agreed. Tell Maximus the price will not be this low again. And tell him the warlocks keep their word as long as others keep theirs. You may walk in Thunderfist Mountain in peace.	[Посланник протягивает вам тяжёлый ларец] Сосуды, как договаривались. Передайте Максимусу, что так дёшево они ему больше не достанутся. И передайте, что чернокнижники держат слово, пока его держат другие. Можете ходить по Горе Громового Кулака с миром.
 
-# Global/MMMWE_WarlockPeace.lua:169
+# Global/MMMWE_WarlockPeace.lua:170
 A figure in dark robes steps out of the cave mouth, eyes glowing red under the hood. "You carry the seal of the Pit. Speak your business, and be quick."	Из пещеры выходит фигура в тёмной мантии, под капюшоном красным светятся глаза. "На вас печать Ямы. Говорите, с чем пришли, и побыстрее."
 
-# Global/MMMWE_WarlockPeace.lua:171
+# Global/MMMWE_WarlockPeace.lua:172
 "Back again. Have you brought the price?"	"Снова вы. Принесли плату?"
 
-# Global/MMMWE_WarlockPeace.lua:173
+# Global/MMMWE_WarlockPeace.lua:174
 "The Eyes no longer stir in the deep halls. We felt it. The masters are pleased."	"Очи в глубоких залах больше не шевелятся. Мы это почувствовали. Мастера довольны."
 
-# Global/MMMWE_WarlockPeace.lua:175
+# Global/MMMWE_WarlockPeace.lua:176
 "You again. The masters gave their answer." The envoy turns to go, but waits a moment, as if curious what you might say.	
 
-# Global/MMMWE_WarlockPeace.lua:177
+# Global/MMMWE_WarlockPeace.lua:178
 "The masters have nothing more to say to you."	"Мастерам больше нечего вам сказать."
 
-# Global/MMMWE_WarlockPeace.lua:192
+# Global/MMMWE_WarlockPeace.lua:193
 [The envoy reads the letter and tears it in two] The Pit sends strangers to beg for our jars, and offers nothing but gold. The masters don't know you, and you have done nothing for them. There will be no deal. Go home, or come and take the jars, if you dare.	[Посланник читает письмо и рвёт его надвое] Яма присылает чужаков выпрашивать наши сосуды и не предлагает ничего, кроме золота. Мастера вас не знают, и вы ничего для них не сделали. Сделки не будет. Ступайте домой - или придите и возьмите сосуды сами, если осмелитесь.
 
-# Global/MMMWE_WarlockPeace.lua:196
+# Global/MMMWE_WarlockPeace.lua:197
 [The envoy breaks the seal and reads in silence] Maximus. Last year he called us thieves, and now he wants our jars again. Still, the masters know your names. %s\n\nFor that alone they are willing to deal. A case of soul jars for %d gold. Or for a favour: the Eyes have crept into the deep halls of Thunderfist and spoil our work there. Clear them out, and the jars are yours. While you do it, no warlock will raise a hand against you.	[Посланник ломает печать и молча читает] Максимус. В прошлом году он называл нас ворами, а теперь ему снова нужны наши сосуды. И всё же мастера знают ваши имена. %s\n\nЛишь поэтому они готовы на сделку. Ларец сосудов для душ за %d золотых. Или за услугу: Очи заползли в глубокие залы Горы Громового Кулака и мешают нашей работе. Очистите их, и сосуды ваши. Пока вы этим заняты, ни один чернокнижник не поднимет на вас руку.
 
-# Global/MMMWE_WarlockPeace.lua:199
+# Global/MMMWE_WarlockPeace.lua:200
 The sealed offer	Запечатанное предложение
 
-# Global/MMMWE_WarlockPeace.lua:211
+# Global/MMMWE_WarlockPeace.lua:212
 [Your diplomat speaks at length: of the Pit's need, of the warlocks' pride, of what a fight in Thunderfist would cost both sides. The envoy listens, and at last nods] You speak better than Maximus writes. Very well, the masters will hear the offer again. A case of soul jars for %d gold. Or for a favour: the Eyes have crept into the deep halls of Thunderfist and spoil our work there. Clear them out, and the jars are yours. While you do it, no warlock will raise a hand against you.	
 
-# Global/MMMWE_WarlockPeace.lua:213
+# Global/MMMWE_WarlockPeace.lua:214
 Speak for peace	
 
-# Global/MMMWE_WarlockPeace.lua:222
+# Global/MMMWE_WarlockPeace.lua:223
 Pay %d gold	Заплатить %d золотых
 
-# Global/MMMWE_WarlockPeace.lua:225
+# Global/MMMWE_WarlockPeace.lua:226
 "That is not %d gold. Come back when you have it."	"Это не %d золотых. Возвращайтесь, когда они у вас будут."
 
-# Global/MMMWE_WarlockPeace.lua:229
+# Global/MMMWE_WarlockPeace.lua:230
 [The envoy counts the gold slowly, coin by coin] It is all here.	[Посланник медленно, монету за монетой, пересчитывает золото] Всё здесь.
 
-# Global/MMMWE_WarlockPeace.lua:242
+# Global/MMMWE_WarlockPeace.lua:243
 "Good. The Eyes nest in the deep halls under the mountain. Kill every one you find in Thunderfist and come back to me. Until then the masters' word protects you, as long as you don't raise a hand against us."	"Хорошо. Очи гнездятся в глубоких залах под горой. Убейте всех, кого найдёте на Горе Громового Кулака, и возвращайтесь ко мне. До тех пор вас защищает слово мастеров - пока вы не поднимете руку на нас."
 
-# Global/MMMWE_WarlockPeace.lua:244
+# Global/MMMWE_WarlockPeace.lua:245
 "Not one Eye left. The masters did not think you could do it."	"Ни одного Ока не осталось. Мастера не думали, что вам это удастся."
 
-# Global/MMMWE_WarlockPeace.lua:246
+# Global/MMMWE_WarlockPeace.lua:247
 "The Eyes still float in the deep halls. Kill them all, then come back."	"Очи всё ещё парят в глубоких залах. Убейте их всех, тогда возвращайтесь."
 
-# Global/MMMWE_WarlockPeace.lua:249
+# Global/MMMWE_WarlockPeace.lua:250
 A favour	Услуга
 
-# Global/MMMWE_WarlockPeace.lua:260
+# Global/MMMWE_WarlockPeace.lua:261
 Warlock Envoy	Посланник чернокнижников
 
-# Global/MMMWE_WarlockPeace.lua:298
+# Global/MMMWE_WarlockPeace.lua:299
 The deep halls are clear of the Eyes. Return to the warlock envoy.	Глубокие залы очищены от Очей. Вернитесь к посланнику чернокнижников.
 
-# Global/MMMWE_WarlockPeace.lua:321
+# Global/MMMWE_WarlockPeace.lua:322
 You attacked the warlocks: the peace with Thunderfist Mountain is broken!	Вы напали на чернокнижников: мир с Горой Громового Кулака нарушен!
 
 # no longer used
