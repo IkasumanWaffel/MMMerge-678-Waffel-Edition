@@ -375,8 +375,10 @@ local function applyParts(pl, it, v, share)
 end
 MF.WeaponDamageApply = applyParts
 
--- the weapon roll of each hand and of the bow (Core/events.lua: slot 0 main, 1 extra, 2 bow)
-local SLOT_SHARE = {[0] = "Main", [1] = "Extra", [2] = "Bow"}
+-- the weapon roll of each hand and of the bow (Core/events.lua: GetActiveItem(slot), slot 0 the
+-- extra hand, 1 the main hand, 2 the bow). (02.12.26) Was main/extra swapped: a main-hand weapon
+-- dealt the off hand's half of its flat bonus while the character screen showed all of it
+local SLOT_SHARE = {[0] = "Extra", [1] = "Main", [2] = "Bow"}
 function events.ModifyItemDamage(t)
 	local it = t.Item
 	if not it or not t.Player then return end
