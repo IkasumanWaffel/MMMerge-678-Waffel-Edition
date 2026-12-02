@@ -375,15 +375,31 @@ local function applyParts(pl, it, v, share)
 end
 MF.WeaponDamageApply = applyParts
 
--- the weapon roll of each hand and of the bow (Core/events.lua: GetActiveItem(slot), slot 0 the
--- extra hand, 1 the main hand, 2 the bow). (02.12.26) Was main/extra swapped: a main-hand weapon
--- dealt the off hand's half of its flat bonus while the character screen showed all of it
-local SLOT_SHARE = {[0] = "Extra", [1] = "Main", [2] = "Bow"}
-function events.ModifyItemDamage(t)
-	local it = t.Item
-	if not it or not t.Player then return end
-	t.Result = applyParts(t.Player, it, t.Result, R.FlatShare[SLOT_SHARE[t.Slot] or "Main"])
+-- the weapon roll of each hand and of the bow. (03.12.26) Core's ModifyItemDamage hooks (0x48C810,
+-- 0x48C92A, 0x48CB80) never run in Merge: ItemsModifiers.lua rewrites those very instructions (the
+-- creature-slaying bonuses) after Core has hooked them, so the scaling only ever reached the
+-- character screen. Hooked here instead, a few instructions earlier, where the roll is the dice
+-- (one register) + the item's bonus (eax), added by the next instruction:
+--   0x48C806  main hand  (dice in esi, player edi, monster [esp+28h])
+--   0x48C920  extra hand (dice in ebx, player edi)
+--   0x48CB77  bow        (dice in esi, player ebx)
+MF.WeaponRollHooks = {Main = 0, Extra = 0, Bow = 0}
+local function rollHook(addr, reg, plReg, hand)
+	mem.autohook(addr, function(d)
+		local base = Party.PlayersArray["?ptr"]
+		local i = (d[plReg] - base):div(Party.PlayersArray[0]["?size"])
+		local pl = Party.PlayersArray[i]
+		if not pl then return end
+		local slot = hand == "Main" and pl.ItemMainHand or hand == "Extra" and pl.ItemExtraHand or pl.ItemBow
+		if slot <= 0 then return end
+		local total = d[reg] + d.eax
+		d[reg] = applyParts(pl, pl.Items[slot], total, R.FlatShare[hand]) - d.eax
+		MF.WeaponRollHooks[hand] = MF.WeaponRollHooks[hand] + 1
+	end)
 end
+rollHook(0x48C806, "esi", "edi", "Main")
+rollHook(0x48C920, "ebx", "edi", "Extra")
+rollHook(0x48CB77, "esi", "ebx", "Bow")
 
 -- a weapon (not a blaster, shield or cestus) in a hand
 local function handWeapon(pl, slot)
