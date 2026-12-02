@@ -2920,6 +2920,30 @@ Harmondale is lost, and the Forge with it soon enough, if they press on. Final s
 # General/MMMWE_SpellBookInfo.lua:45
 %s: needs %s	%s: нужно %s
 
+# General/MMMWE_StatWells.lua:36
++%d Might (Permanent)	+%d к Силе (навсегда)
+
+# General/MMMWE_StatWells.lua:37
++%d Intellect (Permanent)	+%d к Интеллекту (навсегда)
+
+# General/MMMWE_StatWells.lua:38
++%d Personality (Permanent)	+%d к Личности (навсегда)
+
+# General/MMMWE_StatWells.lua:39
++%d Endurance (Permanent)	+%d к Выносливости (навсегда)
+
+# General/MMMWE_StatWells.lua:40
++%d Accuracy (Permanent)	+%d к Меткости (навсегда)
+
+# General/MMMWE_StatWells.lua:41
++%d Speed (Permanent)	+%d к Скорости (навсегда)
+
+# General/MMMWE_StatWells.lua:42
++%d Luck (Permanent)	+%d к Удаче (навсегда)
+
+# General/MMMWE_StatWells.lua:51
+Refreshing!	Освежает!
+
 # General/MMMWE_StatsTooltips.lua:66
 Light and Dark Resistances	Сопротивление Свету и Тьме
 
