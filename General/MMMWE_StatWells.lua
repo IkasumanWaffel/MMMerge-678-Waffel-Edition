@@ -75,6 +75,7 @@ local function rewriteWell(w)
 			evt.Add("AutonotesBits", w.Autonote)
 		end
 		Game.ShowStatusText(string.format(TEXT[w.Stat], W.Amount))
+		evt.Add{"Exp",0}
 	end
 end
 
