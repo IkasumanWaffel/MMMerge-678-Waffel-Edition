@@ -536,11 +536,27 @@ local function SetItemsExtraHooks()
 	]], 0x4674C7 - 0x4674B8)
 
 	--   Two-hand item in right hand
+	-- (03.12.26) A one-handed item on the cursor that fits the left hand, with a two-handed weapon in
+	-- the right one: if the character may hold that weapon in one hand, the item goes to the left hand
+	-- (0x4674E6); if not, the game's own path takes over (0x4674EC), which swaps the two-handed weapon
+	-- out, as in the original game. It used to refuse ("can't use that") through 0x467493, the check
+	-- meant for a two-handed item on the cursor (reported by toadking, Celestial Heavens). The cursor
+	-- item goes back into ecx for 0x4674EC: the old patch left the right hand's item there.
 	asmpatch(0x4674D5, [[
 	mov ecx, eax
 	call absolute ]] .. MO.IsItemTwoHand .. [[;
 	cmp eax, 1
-	]], 0x4674E2 - 0x4674D5)
+	jnz @general
+	mov edx, ecx
+	mov ecx, ebx
+	push 2
+	call absolute ]] .. MO.PlayerFulfillItemSkillReq .. [[;
+	test eax, eax
+	jnz absolute 0x4674E6
+	@general:
+	mov ecx, dword ptr [0xB7CA64]
+	jmp absolute 0x4674EC
+	]], 0x4674E6 - 0x4674D5)
 
 	--   Missile, armor, etc
 	asmpatch(0x467512, [[
