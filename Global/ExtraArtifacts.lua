@@ -1049,6 +1049,10 @@ StoreEffects = function(player_index, postpone_gc)
 					-- (MMMWE_WeaponReinforce.lua)
 					-- (02.12.26) everything the weapon gives is kept back, only its drawbacks stay
 					local reqMissed = WeaponReqMissed(Player, Item.Number)
+					-- (03.12.26) what was actually counted, for the requirement stats (they leave out
+					-- exactly the additions the game holds now, so they don't flip back and forth)
+					MF.StatsCounted = MF.StatsCounted or {}
+					MF.StatsCounted[Player["?ptr"] .. ":" .. Item.Number] = not reqMissed
 					if Mod.Stats then
 						T = PLT.Stats
 						for k,v in pairs(Mod.Stats) do

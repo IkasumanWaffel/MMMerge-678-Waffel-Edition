@@ -1047,7 +1047,11 @@ local function refreshReqStats()
 			if slot > 0 then
 				local it = pl.Items[slot]
 				local own = MF.ArtifactStats and info(it.Number) and MF.ArtifactStats(it.Number)
-				if own and not it.Broken and meets(pl, it.Number, infusionOf(it))
+				-- (03.12.26) only what the game counted in its last sum (not whether the requirement is
+				-- met this moment: the two differ until the bonuses are counted again, and the
+				-- difference made the requirement flicker)
+				local counted = MF.StatsCounted and MF.StatsCounted[pl["?ptr"] .. ":" .. it.Number]
+				if own and not it.Broken and counted
 						and not (MF.ItemBonusSuppressed and MF.ItemBonusSuppressed(roster, it.Number)) then
 					for k, f in pairs(REQ_FIELDS) do
 						local v = own[f[3]]
@@ -1072,7 +1076,7 @@ end
 
 local ReqState, ReqClock = {}, 0
 function events.Tick()
-	if os.clock() - ReqClock < 1 then return end
+	if os.clock() - ReqClock < 0.25 then return end
 	ReqClock = os.clock()
 	if not Game.CountItemBonuses then return end
 	for i, pl in Party do
