@@ -327,9 +327,21 @@ end
 ---------------------------------------------------------------------------
 
 -- "Any" (staves): the best of base Might, Intellect and Personality (01.12.26)
-local function baseStat(pl, stat)
+-- (03.12.26) the stats a requirement is checked against: the base stats with the items' additions
+-- (other parts of a set, rings, a fused set's bonus), without temporary buffs and without the
+-- weapon's own additions (a sword's Might can't lift itself over its own requirement). Taken
+-- from the game's GetBase* four times a second (ReqTick below) and kept here: the requirement is
+-- asked from inside the game's stat sums, where asking them again would go round in circles.
+local ReqStats = {}
+local function rawStat(pl, stat)
 	if stat == "Any" then return max(pl.MightBase, pl.IntellectBase, pl.PersonalityBase) end
 	return stat == "Accuracy" and pl.AccuracyBase or pl.MightBase
+end
+local function baseStat(pl, stat)
+	local c = ReqStats[pl["?ptr"]]
+	if not c then return rawStat(pl, stat) end
+	if stat == "Any" then return max(c.Might, c.Intellect, c.Personality) end
+	return stat == "Accuracy" and c.Accuracy or c.Might
 end
 
 -- true if pl meets the weapon's requirements (base stat, the skill's own points); inf: the
@@ -1012,6 +1024,52 @@ end
 -- the artifacts' stat additions follow the requirements: when a wielded unique weapon's
 -- requirements become met or missed (a skill trained, a stat potion), its wielder's item
 -- bonuses are counted again (Game.CountItemBonuses = ExtraArtifacts.lua's StoreEffects)
+-- (03.12.26) ReqStats: the requirement stats, four times a second
+local REQ_FIELDS = {
+	Might = {"GetBaseMight", "MightBase", const.Stats.Might},
+	Intellect = {"GetBaseIntellect", "IntellectBase", const.Stats.Intellect},
+	Personality = {"GetBasePersonality", "PersonalityBase", const.Stats.Personality},
+	Accuracy = {"GetBaseAccuracy", "AccuracyBase", const.Stats.Accuracy},
+}
+local function refreshReqStats()
+	local new = {}
+	for i = 0, Party.count - 1 do
+		local pl = Party[i]
+		local c = {}
+		for k, f in pairs(REQ_FIELDS) do
+			local ok, v = pcall(pl[f[1]], pl)
+			c[k] = max(pl[f[2]], ok and tonumber(v) or pl[f[2]])
+		end
+		-- the wielded weapons' own additions are left out (counted only while the weapon gives them:
+		-- its requirements met, the set not fused)
+		local roster = Party.PlayersIndexes[i]
+		for _, slot in ipairs{pl.ItemMainHand, pl.ItemExtraHand, pl.ItemBow} do
+			if slot > 0 then
+				local it = pl.Items[slot]
+				local own = MF.ArtifactStats and info(it.Number) and MF.ArtifactStats(it.Number)
+				if own and not it.Broken and meets(pl, it.Number, infusionOf(it))
+						and not (MF.ItemBonusSuppressed and MF.ItemBonusSuppressed(roster, it.Number)) then
+					for k, f in pairs(REQ_FIELDS) do
+						local v = own[f[3]]
+						if v and v > 0 then c[k] = max(pl[f[2]], c[k] - v) end
+					end
+				end
+			end
+		end
+		new[pl["?ptr"]] = c
+	end
+	ReqStats = new
+end
+MF.WeaponReqStats = function(pl) return ReqStats[pl["?ptr"]] end
+
+local ReqStatsClock = 0
+function events.Tick()
+	if os.clock() - ReqStatsClock < 0.25 then return end
+	ReqStatsClock = os.clock()
+	local ok, err = pcall(refreshReqStats)
+	if not ok and MF.LogWarning then MF.LogWarning("MMMWE weapon requirements: " .. tostring(err)) end
+end
+
 local ReqState, ReqClock = {}, 0
 function events.Tick()
 	if os.clock() - ReqClock < 1 then return end

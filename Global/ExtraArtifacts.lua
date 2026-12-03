@@ -1207,6 +1207,13 @@ local function GetBonusList(ItemId)
 	return t
 end
 
+-- (03.12.26) an item's own stat additions (MMMWE_WeaponReinforce.lua: a weapon's requirements count
+-- the wielder's other items, not the weapon itself)
+function MF.ArtifactStats(ItemId)
+	local t = ArtifactBonuses[ItemId]
+	return t and t.Stats
+end
+
 local function GetSpcBonusList(BonusId)
 	local t = SpecialBonuses[BonusId]
 	if not t then
