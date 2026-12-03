@@ -1585,3 +1585,4 @@ Id	Note	Subtype	MatGroup	EquipReq	Equip2Req	Equip3Req	ContF	QCont	LostQBit	Start
 2267	Dragonbone Greaves	38		1			2,2,2
 2268	Still Eye of the Dragon	40		1			2,2,2
 2269	Dragon Ruby Gauntlet	36		1			2,2,2
+2270	Dragon Belt	34		1			2,2,2

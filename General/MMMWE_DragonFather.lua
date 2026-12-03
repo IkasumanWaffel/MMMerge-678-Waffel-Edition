@@ -1,14 +1,15 @@
 --[[
 	MMMWE_DragonFather.lua (02.12.26) - the Power of the Dragon Father, after Heroes III's combination
-	artifact: ten parts (the nine of HoMM 3 and the Dragon Ruby Gauntlet), each an item of its own
-	(ITEMS.txt 2260-2269; their own bonuses are in Global\ExtraArtifacts.lua).
+	artifact: eleven parts (the nine of HoMM 3, the Dragon Ruby Gauntlet and, 03.12.26, the Dragon
+	Belt), each an item of its own (ITEMS.txt 2260-2270; their own bonuses are in
+	Global\ExtraArtifacts.lua).
 
 	Worn by one character, the parts add set bonuses:
 	  3 parts    Dragon's Kin: +5 to all seven stats
 	  5 parts    Dragon's Will: immune to Afraid, Asleep and Paralyzed
-	  all ten    Dragon's Hide: +10 to all resistances
+	  all eleven Dragon's Hide: +10 to all resistances
 
-	With all ten worn, Ctrl + right-click on a worn part fuses them into the Power of the Dragon
+	With all eleven worn, Ctrl + right-click on a worn part fuses them into the Power of the Dragon
 	Father (again: unfuses). Fused, the parts give way to the set's own bonuses: +30 to all seven
 	stats, Fire, Air, Water and Earth resistance +15, the Flame Tongue's fire (kept) and the Dragon's
 	Ward: monster spells of the first seven of each school can't touch the party. The armor's and
@@ -23,7 +24,7 @@ local Tx = MF.Text
 local S = const.Stats
 
 local D = {
-	Parts = {2260, 2261, 2262, 2263, 2264, 2265, 2266, 2267, 2268, 2269},
+	Parts = {2260, 2261, 2262, 2263, 2264, 2265, 2266, 2267, 2268, 2269, 2270},
 	Kin = 3, KinStats = 5,                 -- 3 parts: +5 to the seven stats
 	Will = 5,                              -- 5 parts: the immunities below
 	WillImmune = {const.MonsterBonus.Afraid, const.MonsterBonus.Asleep, const.MonsterBonus.Paralyze},

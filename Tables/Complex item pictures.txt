@@ -132,6 +132,7 @@ Id	Item id	Notes		X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y
 18	1705	Warlord Belt	x	64	144	68	152	57	187	58	173	62	186		
 19	1706	Sovereign Belt	x	63	144	68	151	57	188	56	174	61	183		
 20	2218	Officer's Shield Module	x	63	148	69	151	57	192	56	187	61	185
+21	2270	Dragon Belt	x	65	148	60	154	57	194	58	178	56	186
 
 		Boots	n/u
 1	132	Walking Boots		46	261	75	260	75	260	46	290	52	276		

@@ -2271,6 +2271,7 @@ Item #	Pic File	1	2	3	4	5	6
 2267	dfboots	0	0	0	0	0	0	Dragonbone Greaves
 2268	dfeyes	0	0	0	0	0	0	Still Eye of the Dragon
 2269	dfglove	0	0	0	0	0	0	Dragon Ruby Gauntlet
+2270	dfbelt	0	0	0	0	0	0	Dragon Belt
 								
 								
 								

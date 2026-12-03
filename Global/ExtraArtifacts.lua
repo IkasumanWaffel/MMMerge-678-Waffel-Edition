@@ -91,9 +91,9 @@ local NativeQuestControlledItems = {
 	-- the Ancients' gear (MMMWE_AncientArtifacts.lua), not in the loot yet
 	[2214] = true, [2215] = true, [2216] = true, [2217] = true, [2218] = true, [2219] = true,
 	[2221] = true, [2222] = true, [2223] = true, [2224] = true,
-	-- the Power of the Dragon Father's ten parts (MMMWE_DragonFather.lua), each placed once
+	-- the Power of the Dragon Father's eleven parts (MMMWE_DragonFather.lua), each placed once
 	[2260] = true, [2261] = true, [2262] = true, [2263] = true, [2264] = true,
-	[2265] = true, [2266] = true, [2267] = true, [2268] = true, [2269] = true,
+	[2265] = true, [2266] = true, [2267] = true, [2268] = true, [2269] = true, [2270] = true,
 }
 
 -- quest items: available until the quest is done (award numbers of the Waffel Edition's
@@ -1690,6 +1690,7 @@ do
 	GetBonusList(2268).Stats = {[S.Luck] = 10}                                         -- Still Eye of the Dragon
 	GetBonusList(2268).EffectImmunities = {[const.MonsterBonus.Afraid] = true}
 	GetBonusList(2269).Stats = {[S.Might] = 5, [S.Endurance] = 5, [S.FireResistance] = 10}  -- Dragon Ruby Gauntlet
+	GetBonusList(2270).Stats = {[S.Might] = 5, [S.Endurance] = 5, [S.BodyResistance] = 10}  -- Dragon Belt (03.12.26)
 end
 -- Warhammers and the Warscythe of 07.11.26 (their on-hit effects are at the end)
 -- Rimefall
