@@ -63,7 +63,7 @@ Id	Item id	Notes		X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y
 61	2255	Vestments of the Archmagus		27	78	31	90	40	110	35	94	31	109		
 62	2256	Lichweave Shroud		26	78	52	90	39	110	35	94	42	109		
 63	2259	Leathers of the Road Warrior		29	78	58	90	39	110	36	94	49	109	
-64	2262	Dragon Scale Armor		44	75	59	97	40	105	38	94	47	110		
+64	2262	Dragon Scale Armor		27	78	58	86	45	106	-3	0	45	106		
 
 		Helms	Complex												
 1	109	Helm	x	87	28	73	41	74	44	77	42	72	67		
@@ -84,7 +84,7 @@ Id	Item id	Notes		X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y
 16	895	Mogred Helm	x	77	6	67	29	74	44	62	22	62	44
 17	896	Peasant Hat	x	79	9	70	33	74	44	62	22	62	44
 18	897	Traveller's Hat	x	77	9	67	29	74	44	62	22	61	47
-19	898	Fancy Hat	x	77	10	67	29	74	44	62	22	63	47
+19	898	Fancy Hat	x	77	10	69	32	74	44	62	22	63	47
 20	899	Crown	x	78	10	69	28	74	44	62	22	62	47
 21	900	Noble Crown	x	78	12	70	31	74	44	62	22	62	47
 22	901	Regal Crown	x	78	9	69	29	74	44	62	22	61	47
@@ -94,13 +94,13 @@ Id	Item id	Notes		X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y
 26	1334	Mind's Eye	x	77	6	67	29	74	44	62	22	62	44
 27	1346	Shadow's Mask	x	92	46	78	62	0	0	80	68	73	88		
 28	1691	Wooden Helm	x	87	27	72	41	68	44	71	39	74	67		
-29	1692	Steel Helm	x	81	26	70	41	57	50	63	39	66	67		
+29	1692	Steel Helm	x	79	26	70	41	57	50	63	39	66	67		
 30	1693	Guardian Helm	x	72	21	54	30	48	39	47	34	51	58		
 31	1694	Defender Helm	x	71	14	56	30	49	32	58	26	58	57		
 32	1695	Angelic Helm	x	75	22	59	34	51	41	62	31	62	61		
 33	1696	Cloth Hat	x	89	23	73	33	67	36	77	38	71	62		
 34	1697	Dandy Hat	x	61	16	47	31	45	49	45	40	48	60		
-35	1698	Wizard Cap	x	80	-2	67	9	65	05	66	10	67	38		
+35	1698	Wizard Cap	x	78	-1	67	9	65	05	66	10	67	38		
 36	1699	Wreath Crown	x	88	35	70	47	63	64	75	53	74	75		
 37	1700	Regal Crown	x	87	33	73	43	65	53	73	48	75	71		
 38	1701	Almighty Crown	x	88	29	75	45	64	61	75	52	74	70		
@@ -109,7 +109,7 @@ Id	Item id	Notes		X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y
 41	2214	VARN Officer's Visor	x	75	22	59	34	51	41	62	31	62	61		
 42	2224	Neural Crown	x	81	0	67	-5	0	0	77	12	65	40		
 43	2258	Hat of the Archmagus	x	67	3	56	25	42	25	50	24	55	53	
-44	2264	Crown of Dragontooth	x	78	12	71	28	74	44	62	22	62	47
+44	2264	Crown of Dragontooth	x	78	3	71	28	74	44	62	20	62	47
 
 		Belts	Complex												
 1	117	Leather Belt	x	64	147	68	151	55	194	58	182	61	190		
@@ -156,7 +156,7 @@ Id	Item id	Notes		X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y
 20	2031	Lucius		30	250	68	265	21	276	45	268	43	256
 21	2046	Hermes		30	250	68	265	21	276	45	268	43	256
 22	2217	Gravity Treads		30	250	68	265	21	276	45	268	43	256
-23	2267	Dragonbone Greaves		27	246	65	256	21	276	43	268	43	256
+23	2267	Dragonbone Greaves		35	246	65	256	21	276	43	269	43	256
 
 		Cloaks	Complex													Collars											
 1	122	Traveler's Cloak		51	79	47	90	40	120	41	94	43	117			84	80	75	90	68	120	61	99	68	120		
@@ -185,4 +185,4 @@ Id	Item id	Notes		X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y
 24	2045	Atlas		38	68	35	76	28	102	29	83	29	98			0	0	0	0	0	0	0	0	0	0
 25	2105	Cloak of Baa		38	68	35	76	28	102	29	83	29	98			0	0	0	0	0	0	0	0	0	0
 26	2216	Phase Cloak		38	68	35	76	28	102	29	83	29	98			0	0	0	0	0	0	0	0	0	0
-27	2266	Dragon Wing Tabard		51	78	53	94	40	120	41	94	41	108			81	64	72	76	68	105	61	84	67	102		
+27	2266	Dragon Wing Tabard		40	81	36	90	30	115	19	103	37	117			66	76	57	91	45	109	39	95	47	116		
