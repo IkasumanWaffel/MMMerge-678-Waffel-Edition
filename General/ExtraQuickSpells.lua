@@ -1,11 +1,55 @@
 local LogId = "ExtraQuickSpells"
 local MF = Merge.Functions
+local Tx = MF.Text or function(s) return s end
 MF.LogInit1(LogId)
 local MO, MT = Merge.Offsets, Merge.Tables
 MT.ExtraKeyBinds = MT.ExtraKeyBinds or {}
 
 ExtraQuickSpells = {}
 ExtraQuickSpells.SlotsAmount = 4
+local Quick = ExtraQuickSpells
+local function validSlot(slot)
+	if slot==0 then return Quick.NativeSummoningReady end
+	return type(slot)=="number" and slot>=1 and slot<=Quick.SlotsAmount and slot%1==0
+end
+
+function Quick.GetSummoningSlot(player,slot)
+	local attrs=validSlot(slot) and player and player.Attrs
+	local slots=attrs and attrs.MMMWE_SummoningQuickSlots
+	if type(slots)=="table" then return slots[slot] end
+end
+
+local function clearSummoningSlot(player,slot)
+	local slots=player.Attrs and player.Attrs.MMMWE_SummoningQuickSlots
+	if type(slots)=="table" then slots[slot]=nil end
+end
+Quick.ClearSummoningSlot = clearSummoningSlot
+
+function Quick.SetSummoningSlot(player,slot,key)
+	local attrs=validSlot(slot) and player and player.Attrs
+	if not attrs then return false,Tx"Summoning unavailable" end
+	local previous=Quick.GetSummoningSlot(player,slot)
+	if key~=nil and key~=previous then
+		if not MF.CanAssignSummoningAbility then return false,Tx"Summoning unavailable" end
+		local ok,why=MF.CanAssignSummoningAbility(player,key)
+		if not ok then return false,why end
+	end
+	if slot==0 then
+		player.QuickSpell=0
+	else
+		if type(attrs.ExtraQuickSpells)~="table" then attrs.ExtraQuickSpells={} end
+		attrs.ExtraQuickSpells[slot]=0
+	end
+	if key==nil or key==previous then
+		clearSummoningSlot(player,slot)
+		Game.PlaySound(142)
+	else
+		if type(attrs.MMMWE_SummoningQuickSlots)~="table" then attrs.MMMWE_SummoningQuickSlots={} end
+		attrs.MMMWE_SummoningQuickSlots[slot]=key
+		player:ShowFaceAnimation(const.FaceAnimation.SetQuickSpell)
+	end
+	return true
+end
 
 local function CurrentPlayer()
 	return math.min(math.max(Game.CurrentPlayer, 0), Party.count - 1)
@@ -43,6 +87,18 @@ local function CastSlotSpell(SlotNumber)
 		return
 	end
 
+	-- A virtual slot owns its keypress, including refusals. Never enter
+	-- the native attack fallback or feed a virtual key to the spell engine.
+	local selected=Game.CurrentPlayer
+	local caster=selected>=0 and selected<Party.count and Party[selected]
+	local ability=Quick.GetSummoningSlot(caster,SlotNumber)
+	if ability~=nil then
+		local ok,why
+		if MF.ActivateSummoningAbility then ok,why=MF.ActivateSummoningAbility(caster,ability) end
+		if not ok then Game.ShowStatusText(why or Tx"Summoning unavailable") end
+		return
+	end
+
 	if Game.TurnBasedPhase == 3 then
 		-- perform standart attack
 		DoGameAction(23,0,0)
@@ -50,17 +106,23 @@ local function CastSlotSpell(SlotNumber)
 	end
 
 	local party_slot = MF.GetCurrentPlayer()
-	if not party_slot then
+	if not party_slot or party_slot<0 or party_slot>=Party.count then
 		return
 	end
 
 	--local SpellSlots = ExtraQuickSpells.SpellSlots
 	Party[party_slot].Attrs.ExtraQuickSpells = Party[party_slot].Attrs.ExtraQuickSpells or {}
 	local SpellSlots = Party[party_slot].Attrs.ExtraQuickSpells
-	local Player = Party[Game.CurrentPlayer]
+	local Player = Party[party_slot]
 	local PlayerId = Party.PlayersIndexes[Game.CurrentPlayer]
 	--local SpellId = SpellSlots[PlayerId][SlotNumber] or 0
 	local SpellId = SpellSlots[SlotNumber] or 0
+	-- The ordinary fallback also resolves a roster slot when there is no
+	-- selected character. Never use it to dispatch that character's virtual slot.
+	if not caster and Quick.GetSummoningSlot(Party[party_slot],SlotNumber)~=nil then
+		Game.ShowStatusText(Tx"Select a character to use a Summoning ability")
+		return
+	end
 	
 	if vars.ManaCost == nil then vars.ManaCost = 0 end
 	-- class abilities (MMMWE_Resources.lua) check and spend their own resource
@@ -71,7 +133,7 @@ local function CastSlotSpell(SlotNumber)
 			-- no resource or no monster in reach: the standard attack, as for a spell
 			DoGameAction(23, 0, 0)
 		else
-			CastQuickSpell(Game.CurrentPlayer, SpellId)
+			CastQuickSpell(party_slot, SpellId)
 		end
 		return
 	end
@@ -87,7 +149,7 @@ local function CastSlotSpell(SlotNumber)
 			Game.CurrentPlayer = Game.CurrentPlayer + 1
 		end
 	else
-		CastQuickSpell(Game.CurrentPlayer, SpellId)	-- from HardcodedTopicFunctions.lua
+		CastQuickSpell(party_slot, SpellId)	-- from HardcodedTopicFunctions.lua
 		NWS = {1, 2, 5, 6, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 29, 32, 34, 35, 37, 38, 39, 41, 43, 45, 48, 50, 51, 52, 54, 59, 60, 63, 65, 70,73, 75, 76, 77, 78, 79, 80, 82, 83, 84, 85, 86, 87, 88, 90, 92, 93, 95, 96, 97, 98, 103, 111, 112, 113, 114, 122, 123, 125} 
 		if table.find(NWS, SpellId) and SlotNumber > 0 then
 		Player.SP = Player.SP - vars.ManaCost
@@ -100,8 +162,10 @@ local function SetSlotSpell(PartySlot, SlotNumber, SpellId)
 	--local SpellSlots = ExtraQuickSpells.SpellSlots
 	Party[PartySlot].Attrs.ExtraQuickSpells = Party[PartySlot].Attrs.ExtraQuickSpells or {}
 	local SpellSlots = Party[PartySlot].Attrs.ExtraQuickSpells
+	local replacedVirtual=Quick.GetSummoningSlot(Party[PartySlot],SlotNumber)~=nil
+	clearSummoningSlot(Party[PartySlot],SlotNumber)
 	--if SpellSlots[PlayerId][SlotNumber] == SpellId then
-	if SpellSlots[SlotNumber] == SpellId then
+	if (replacedVirtual and SpellId==0) or (not replacedVirtual and SpellSlots[SlotNumber]==SpellId) then
 		SpellSlots[SlotNumber] = 0
 		Game.PlaySound(142)
 	else
@@ -129,12 +193,18 @@ end
 function ShowSlotSpellName(SlotNumber)
 	local SpellId
 	local CurPl = CurrentPlayer()
+	local player=Party[CurPl]
+	local key=Quick.GetSummoningSlot(player,SlotNumber)
+	if key~=nil then
+		local name=MF.GetSummoningAbilityName and MF.GetSummoningAbilityName(key)
+		Game.ShowStatusText(name or Tx"Unknown Summoning ability")
+		return
+	end
 	if SlotNumber == 0 then -- original quick spell
-		SpellId = Party[CurPl].QuickSpell
+		SpellId = player.QuickSpell
 	else
-		--local PlayerId = Party.PlayersIndexes[CurPl]
-		--SpellId = ExtraQuickSpells.SpellSlots[PlayerId][SlotNumber] or 0
-		SpellId = Party[CurPl].Attrs.ExtraQuickSpells[SlotNumber] or 0
+		local slots=player.Attrs and player.Attrs.ExtraQuickSpells
+		SpellId = slots and slots[SlotNumber] or 0
 	end
 
 	if SpellId == 0 then
@@ -145,6 +215,122 @@ function ShowSlotSpellName(SlotNumber)
 end
 
 local KeyTexts = {}
+local Buttons = {}
+local function slotFrame(button)
+	local ptr=button.IUpPtr
+	if ptr and ptr~=0 and mem.string(ptr):lower()==button.IUpSrc then return ptr end
+	ptr=CustomUI.LoadIcon(button.IUpSrc,button.Masked)
+	if ptr and ptr~=0 and mem.string(ptr):lower()==button.IUpSrc then
+		button.IUpPtr=ptr
+		button.Wt,button.Ht=mem.u2[ptr+0x18],mem.u2[ptr+0x1A]
+		return ptr
+	end
+end
+function Quick.SlotRect(slot)
+	local button=validSlot(slot) and Buttons[slot]
+	if not button or not button.Active then return end
+	if button.Wt<=1 or button.Ht<=1 then slotFrame(button) end
+	local w,h=button.Wt,button.Ht
+	if w>1 and h>1 then return button.X,button.Y,w,h end
+end
+
+function Quick.SlotAt(x,y)
+	for slot=0,Quick.SlotsAmount do
+		local l,t,w,h=Quick.SlotRect(slot)
+		if l and x>=l and x<l+w and y>=t and y<t+h then return slot end
+	end
+end
+
+local thumbnails = {}
+local THUMB_EDGE = 24
+local function thumbnail(name, edge)
+	local screen=Game.Screen
+	local red,green,blue=screen.RedMask,screen.GreenMask,screen.BlueMask
+	local cached=thumbnails[name]
+	if cached and cached.Edge==edge and cached.Red==red and cached.Green==green and cached.Blue==blue then return cached end
+	local ptr=CustomUI.LoadIcon(name)
+	if not ptr or ptr==0 or mem.string(ptr):lower()~=name then return end
+	local w,h=mem.u2[ptr+0x18],mem.u2[ptr+0x1A]
+	local pixels,palette=mem.u4[ptr+0x30],mem.u4[ptr+0x40]
+	if w<1 or h<1 or w>640 or h>480 or not pixels or pixels==0 or not palette or palette==0 then return end
+
+	local scale=edge/math.max(w,h)
+	local tw,th=math.max(1,math.floor(w*scale+.5)),math.max(1,math.floor(h*scale+.5))
+	if not cached then
+		local header=mem.StaticAlloc(0x28+2*THUMB_EDGE*THUMB_EDGE)
+		mem.fill(header,0x28)
+		cached={PCX={["?ptr"]=header},Data=header+0x28}
+		thumbnails[name]=cached
+	end
+	-- The LodBitmap has indexed pixels and a screen-format palette. DrawPcx
+	-- takes a small tightly packed 16-bit image, with no LOD or texture IDs.
+	local header,data=cached.PCX["?ptr"],cached.Data
+	mem.u4[header+0x10],mem.u4[header+0x24]=tw*th*2,data
+	mem.u2[header+0x14],mem.u2[header+0x16]=tw,th
+	for y=0,th-1 do
+		local row=pixels+math.floor((y+.5)*h/th)*w
+		for x=0,tw-1 do
+			local index=mem.u1[row+math.floor((x+.5)*w/tw)]
+			mem.u2[data+2*(y*tw+x)]=mem.u2[palette+2*index]
+		end
+	end
+	cached.Width,cached.Height,cached.Edge=tw,th,edge
+	cached.Red,cached.Green,cached.Blue=red,green,blue
+	return cached
+end
+
+local function drawSummoningSlots(player,virtualPage)
+	if not player or not MF.GetSummoningIconResource then return end
+	local readiness={}
+	for slot=0,Quick.SlotsAmount do
+		local x,y,w,h=Quick.SlotRect(slot)
+		if x then
+			local label=KeyTexts[slot] and KeyTexts[slot].Label
+			if virtualPage then
+				local button=Buttons[slot]
+				local frame=slotFrame(button)
+				if frame then CustomUI.ShowIcon(frame,x,y) end
+				if label then
+					CustomUI.ShowText(label.Text,label.Font,label.X,label.Y,label.Shift,label.Wt,label.Ht,
+						label.Xof,label.Yof,label.CStd,label.CSh,label.AlignLeft)
+				end
+			end
+			local key=Quick.GetSummoningSlot(player,slot)
+			if key~=nil and MF.IsSummoningAbilityKey and MF.IsSummoningAbilityKey(key) then
+				local ready=readiness[key]
+				if ready==nil then
+					ready=MF.GetSummoningAbilityAvailability and MF.GetSummoningAbilityAvailability(player,key)
+					readiness[key]=not not ready
+				end
+				local labelSpace=label and label.Y-y+label.Ht or 0
+				local edge=math.min(THUMB_EDGE,w-4,h-labelSpace-3)
+				local name=MF.GetSummoningIconResource(key,ready)
+				local pic=name and edge>=8 and thumbnail(name,edge)
+				if pic then
+					Game.Screen:DrawPcx(x+math.floor((w-pic.Width)/2),y+h-pic.Height-2,pic.PCX)
+				end
+			end
+		end
+	end
+end
+
+local reportedDrawError
+function Quick.DrawSummoningSlots(player,virtualPage)
+	local ok,why=pcall(drawSummoningSlots,player,virtualPage)
+	if not ok and not reportedDrawError and MF.LogWarning then
+		reportedDrawError=true
+		MF.LogWarning("ExtraQuickSpells: Summoning presentation: %s",tostring(why))
+	end
+end
+
+function events.FGInterfaceUpd()
+	if Game.CurrentScreen==const.Screens.SpellBook and not Game.LoadingScreen
+		and (not MF.IsSummoningPageOpen or not MF.IsSummoningPageOpen()) then
+		local slot=Game.CurrentPlayer
+		if slot>=0 and slot<Party.count then Quick.DrawSummoningSlots(Party[slot],false) end
+	end
+end
+
 local function UpdateKeyTexts()
 	for i,v in pairs(KeyTexts) do
 		local key_name = table.find(const.Keys, MT.ExtraKeyBinds[v.RegKey].Key)
@@ -169,7 +355,7 @@ function events.GameInitialized2()
 	local baseY = 330
 
 	for i = 1, ExtraQuickSpells.SlotsAmount do
-		CustomUI.CreateButton{
+		Buttons[i] = CustomUI.CreateButton{
 			IconUp = "stssu",
 			IconDown = "stssd",
 			Screen = 8,
@@ -178,7 +364,11 @@ function events.GameInitialized2()
 			X =	0,
 			Y =	baseY - i*50,
 			Masked = true,
-			Action = function() SetSlotSpell(CurrentPlayer(), i, GetSelectedSpellId()) end,
+			Action = function()
+				if not MF.IsSummoningPageOpen or not MF.IsSummoningPageOpen() then
+					SetSlotSpell(CurrentPlayer(), i, GetSelectedSpellId())
+				end
+			end,
 			MouseOverAction = function() ShowSlotSpellName(i) end
 		}
 
@@ -199,7 +389,7 @@ function events.GameInitialized2()
 	end
 
 	-- overlay for original button
-	CustomUI.CreateButton{
+	Buttons[0] = CustomUI.CreateButton{
 			IconUp = "stssu",
 			Screen = 8,
 			Layer = 3,

@@ -1,0 +1,14 @@
+Tests/Phase54B_Summoning.lua
+Tests/Phase54C_Sacrifice.lua
+Tests/Phase54D_LegendarySummoning.lua
+Tests/Phase54E4_ServantCombatLog.lua
+Tests/Phase54E5_SummonPassives.lua
+Tests/Phase54E6_SummonSpells.lua
+Tests/Phase54E_SummoningRanged.lua
+Tests/Phase55_SummoningDetails.lua
+Tests/Phase56_SummoningQuickSlots.lua
+Tests/Phase6C1_SummoningTurnBased.lua
+Tests/Phase6D2_ProductionSummoning.lua
+Tests/Phase6D3E_ProductionInitialization.lua
+Tests/Phase6E1_TurnBasedSacrifice.lua
+Tests/Phase6E2_BurningSplash.lua

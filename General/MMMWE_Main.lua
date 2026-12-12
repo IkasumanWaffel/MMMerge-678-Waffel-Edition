@@ -697,7 +697,7 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 
 	local ArrowProjectiles = {[545] = true, [550] = true, [565] = true}
 
-	local function modifyProjectile(d, checkArrows)
+	local function modifyProjectile(d, checkArrows, servantLaunch)
 		if not vars.StoreC then
 			vars.StoreC = {0, 0, 0, 0, 0, 0, -1, 0, 0}
 		end
@@ -714,21 +714,31 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 		speed = speed + acceleration
 
 		-- Angle spread (dependent on Party z-speed)
-		local angleSpread = math.random(-32, 32) * math.max(0.25, vars.StoreC[9] / 100)
-		angle = angle + angleSpread
+		local yawRoll = math.random(-32, 32)
+		local angleSpread = yawRoll * math.max(0.25, vars.StoreC[9] / 100)
+		local pitchRoll = math.random(-64, 64)
+		local vectorSpread = pitchRoll * math.max(0.25, vars.StoreC[8] / 100)
+		local trace
+		if servantLaunch and MF.SummonProjectileSpread then
+			-- At 0x404CBB ECX is the ObjList base. The launch object in
+			-- this frame carries the actual object type and owner reference.
+			angleSpread, vectorSpread, trace = MF.SummonProjectileSpread(d.ebp - 0x74,
+				yawRoll, pitchRoll, angleSpread, vectorSpread)
+		end
+		local yaw = angle + angleSpread
 
 		-- Arrow trajectory correction
 		if checkArrows and ArrowProjectiles[proj] then
-			angle = angle + 16
+			yaw = yaw + 16
 		end
 
-		-- Vector spread (dependent on total Party speed)
-		local vectorSpread = math.random(-64, 64) * math.max(0.25, vars.StoreC[8] / 100)
-		vector = vector + vectorSpread
-
 		d.eax = speed
-		mem.i4[d.edi + 0x18] = angle
-		d.edx = vector
+		mem.i4[d.edi + 0x18] = yaw
+		d.edx = vector + vectorSpread
+		if trace then
+			trace.Yaw = mem.i4[d.edi + 0x18] - angle
+			trace.Pitch = (d.edx - vector + 0x80000000) % 0x100000000 - 0x80000000
+		end
 	end
 
 	function Speedometer()
@@ -762,7 +772,7 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 	end)
 
 	mem.autohook(0x404cbb, function(d)  -- launch object (spell-like projectiles and arrows)
-		modifyProjectile(d, true)
+		modifyProjectile(d, true, true)
 	end)
 
 	mem.autohook(0x404cf7, function(d)  -- launch object (?)
@@ -1056,6 +1066,7 @@ local Tx, Tn = Merge.Functions.Text, Merge.Functions.TextKey
 		resPercentCache[Res] = ResPercent
 		return ResPercent
 	end
+	MF.MonsterResistanceMultiplier = CalcMonResPercent
 
 	-- autohook at 0x4259CF (lea esi, [edx+eax+1Eh]), BEFORE the instruction.
 	-- Executed only for non-immune monsters (standard code if immune).

@@ -142,8 +142,11 @@ local toBaseY = CONFIG.baseH / CONFIG.gameH
 local originalShowStatusText = Game.ShowStatusText
 
 local function pushMessage(text, damageKind)
-    if not text or text == "" then return end
-    if not overlayActive then return end
+    if not overlayActive or not text then return end
+    -- Win32 DrawText does not interpret MM8's inline StrColor tokens.
+    -- Keep native text intact for the caller and use the log's line color.
+    text = text:gsub("\f%d%d%d%d%d", "")
+    if text == "" then return end
     local n = CONFIG.maxMessages
     for i = n - 1, 1, -1 do
         messages[i] = messages[i - 1]
@@ -175,25 +178,55 @@ local damageTypes = {
 local PHYS_KIND_KEY = {Slashing = 101, Piercing = 102, Blunt = 103}
 
 -- Color per damage type (BGR format for Win32 SetTextColor)
--- (26.11.26) the nine schools after the scroll colours (6.3), lightened to read over any ground; BGR
 local damageTypeColors = {
-    [0]  = 0x365AFF,   -- Fire: red-orange (#FF5A36)
-    [1]  = 0x66E0FF,   -- Air: warm yellow (#FFE066)
-    [2]  = 0xFFB64F,   -- Water: sky blue (#4FB6FF)
-    [3]  = 0x4AC38B,   -- Earth: leaf green (#8BC34A)
+    [0]  = 0x365AFF,   -- Fire: orange-red
+    [1]  = 0x66E0FF,   -- Air: warm yellow
+    [2]  = 0xFFB64F,   -- Water: sky blue
+    [3]  = 0x4AC38B,   -- Earth: leaf green
     [4]  = 0xC8C8C8,   -- Phys: light gray
     [5]  = 0xFF00CC,   -- Magic: magenta
-    [6]  = 0x3AA4FF,   -- Spirit: amber (#FFA43A)
-    [7]  = 0xFF8C8A,   -- Mind: periwinkle (#8A8CFF)
-    [8]  = 0xC67FFF,   -- Body: pink (#FF7FC6)
-    [9]  = 0xD2F4FF,   -- Light: warm ivory (#FFF4D2)
-    [10] = 0xB890A0,   -- Dark: dusky lilac (#A090B8)
+    [6]  = 0x3AA4FF,   -- Spirit: amber
+    [7]  = 0xFF8C8A,   -- Mind: periwinkle
+    [8]  = 0xC67FFF,   -- Body: pink
+    [9]  = 0xD2F4FF,   -- Light: warm ivory
+    [10] = 0xB890A0,   -- Dark: dusky lilac
     [12] = 0xD0C220,   -- Energy: teal
     [50] = 0x0033AA,   -- Dragon: dark red
     [101] = 0xE0E0E0,  -- Slashing: near white
     [102] = 0xA8C8D8,  -- Piercing: light tan
     [103] = 0xA0A0A0,  -- Blunt: mid gray
 }
+
+local function postServantDamage(sourceName, monsterName, damageKind, damage, immune, passive)
+    if not overlayActive then return end
+    local kind = Tx(damageTypes[damageKind] or "?")
+    if immune then
+        pushMessage(string.format(Tx"%s is immune to %s damage", monsterName, kind), damageKind)
+    elseif damage > 0 then
+        local amount = string.format("%d %s", damage, kind)
+        local message = string.format(Tx"%s hits %s for %s damage", sourceName, monsterName, amount)
+        if passive then message = string.format(Tx"%s (%s)", message, passive) end
+        pushMessage(message, damageKind)
+    end
+end
+
+-- Sacrifice resolves outside native attack dispatch.
+function MF.ReportSacrificeOutcome(monsterName, damageKind, damage, immune)
+    postServantDamage(Tx"Sacrifice", monsterName, damageKind, damage, immune)
+end
+
+function MF.ReportSummonPassive(school, source, target, amount)
+    if not overlayActive then return end
+    if school == "Dark" then
+        pushMessage(string.format(Tx"%s restores %d HP with Life Drain on %s", source, amount, target), const.Damage.Dark)
+    elseif school == "Water" then
+        pushMessage(string.format(Tx"%s slows %s with Chilling Touch", source, target), const.Damage.Water)
+    elseif school == "Fire" then
+        local label = string.format(Tx"%s (%s)", source, Tx"Burning Splash")
+        postServantDamage(label, target, const.Damage.Fire, amount, false)
+    end
+end
+
 local function getMonsterName(monsterIndex)
     local name = "?"
     pcall(function()
@@ -216,6 +249,55 @@ local function getPlayerName(playerIndex)
         if p then name = p.Name or "?" end
     end)
     return name
+end
+
+-- MM8's ordinary monster-vs-monster attack reaches this return address for
+-- both melee and bolts after the hit roll passes. The event's Player field
+-- uses the party-attack frame layout, so use MMExtension's attacker context.
+local MVM_ATTACK_RETURN = 0x438F1B
+local servantHits = setmetatable({}, {__mode="k"})
+
+local function observeServantDamage(t)
+    if t.Caller ~= MVM_ATTACK_RETURN or not MF.GetSummonRangedSource or not WhoHitMonster then return end
+    local attacker, index = WhoHitMonster()
+    if not attacker or not attacker.Monster or attacker.Player or type(index) ~= "number"
+        or index ~= t.MonsterIndex or type(attacker.MonsterIndex) ~= "number" then return end
+    local action = attacker.MonsterAction
+    local spell
+    if (action == 2 or action == 3) and MF.GetSummonSpellImpact then
+        spell = MF.GetSummonSpellImpact(attacker.ObjectIndex, attacker.MonsterIndex, index)
+    end
+    if action ~= 0 and action ~= 1 and not spell then return end
+    local source, record = MF.GetSummonRangedSource(attacker.MonsterIndex)
+    if not source or source["?ptr"] ~= attacker.Monster["?ptr"] then return end
+    local target = t.Monster
+    if not target or target.HP <= 0 or target.Ally == 9999 then return end
+    if not servantHits[attacker] then
+        local kind = t.DamageKind
+        local school = record.School
+        local resistance = school and const.Damage[school] == kind and target[school .. "Resistance"]
+        servantHits[attacker] = {
+            Map=Map.Name, Index=index, Ptr=target["?ptr"], Id=target.Id, NameId=target.NameId,
+            HP=target.HP, Source=getMonsterName(attacker.MonsterIndex),
+            Target=getMonsterName(index), Kind=kind,
+            Spell=spell,
+            Immune=resistance and resistance >= const.MonsterImmune,
+        }
+    end
+    return true
+end
+
+function events.AfterMonsterAttacked(t, attacker)
+    local hit = servantHits[attacker]
+    if not hit then return end
+    servantHits[attacker] = nil
+    if not overlayActive or t.Handled or Map.Name ~= hit.Map or t.MonsterIndex ~= hit.Index
+        or hit.Index >= Map.Monsters.count then return end
+    local target = Map.Monsters[hit.Index]
+    if target["?ptr"] ~= hit.Ptr or target.Id ~= hit.Id or target.NameId ~= hit.NameId then return end
+    local loss = hit.HP - math.max(0, target.HP)
+    postServantDamage(hit.Source, hit.Target, hit.Kind, loss, hit.Immune and loss == 0,
+        hit.Spell or (attacker.SummonUndeadBane and Tx"Undead Bane"))
 end
 
 -- Damage is collected per ATTACK: every CalcDamageToMonster call of one player against one
@@ -303,6 +385,7 @@ end
 
 function events.CalcDamageToMonster(t)
     if not overlayActive then return end
+    if observeServantDamage(t) then return end
     local pl = nil
     pcall(function() pl = t.Player end)
     if not pl then return end

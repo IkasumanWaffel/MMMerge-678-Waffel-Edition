@@ -100,6 +100,9 @@ local KITS = {
 	{Key = "Minotaur",   Name = "Minotaur",   Kind = 7,  Price = 15, Page = "Fire",  Race = 10},   -- BaseRace Minotaur
 	{Key = "Technician", Name = "Technician", Kind = 15, Price = 15, Page = "Earth", Resource = Tn"Construction",
 		Needs = {"Blaster", "Repair"}, Branches = {[4] = "AncientResearcher", [5] = "Scientist"}},
+	{Key = "Summoner", Name = "Summoner", Kind = 5, Price = 25, Page = "Summoning",
+		VirtualPage = true, NeedsSP = true,
+		NeedsAny = {"Fire", "Air", "Water", "Earth", "Light", "Dark"}},
 }
 -- spells (picked one by one; a spell needs its school's skill): cost by the spell's rank in
 -- its school (spots 1-4 Novice, 5-7 Expert, 8-10 Master, 11 Grand Master) times its impact
@@ -728,8 +731,20 @@ local function problems(fam, step)
 	if spec.SP > MAX_TIER[step] then out[#out + 1] = Tx"SP tier above " .. MAX_TIER[step] end
 	local kit = fam.Kit and KIT_BY_KEY[fam.Kit]
 	if kit then
-		if (spec.Skills[const.Skills[kit.Page]] or 0) > 0 then
+		if not kit.VirtualPage and (spec.Skills[const.Skills[kit.Page]] or 0) > 0 then
 			out[#out + 1] = string.format(Tx"the %s kit uses the %s page: no %s Magic", Tx(kit.Name), kit.Page, kit.Page)
+		end
+		if kit.NeedsSP and spec.SP <= 0 then
+			out[#out + 1] = string.format(Tx"the %s kit needs a positive SP tier", Tx(kit.Name))
+		end
+		if kit.NeedsAny then
+			local found = false
+			for _, need in ipairs(kit.NeedsAny) do
+				if (spec.Skills[const.Skills[need]] or 0) > 0 then found = true; break end
+			end
+			if not found then
+				out[#out + 1] = string.format(Tx"the %s kit needs Fire, Air, Water, Earth, Light or Dark Magic", Tx(kit.Name))
+			end
 		end
 		if kit.Resource and spec.SP > 0 then
 			out[#out + 1] = string.format(Tx"%s replaces spell points: SP tier 0", Tx(kit.Resource))
@@ -1256,7 +1271,8 @@ function MF.CustomClassKit(class)
 	local kit = fam and fam.Kit and KIT_BY_KEY[fam.Kit]
 	if not kit then return false end
 	return {Kind = kit.Kind, Race = kit.Race, Branch = kit.Branches and kit.Branches[step],
-		Resource = kit.Resource, Key = kit.Key, Name = kit.Name}
+		Resource = kit.Resource, Key = kit.Key, Name = kit.Name,
+		Page = kit.Page, VirtualPage = kit.VirtualPage}
 end
 
 -- can this character take a class with this kit (the Minotaur kit is for Minotaurs only)?

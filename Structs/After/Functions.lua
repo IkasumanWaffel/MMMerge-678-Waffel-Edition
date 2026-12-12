@@ -7,7 +7,7 @@ local function mmv(...)
 	return ret
 end
 
-local _KNOWNGLOBALS_F = SimpleMessage, HouseMessageVisible
+local _KNOWNGLOBALS_F = SimpleMessage, HouseMessageVisible, SummonMonsterLifecycleVersion
 
 
 function SplitSkill(val)
@@ -474,11 +474,19 @@ local MonTxtProps = {
 
 -- Unless 'treasure' is 'true', the monster doesn't have any items or gold.
 -- 'place' defines monster index in #Map.Monsters:# array if specified.
-function SummonMonster(id, x, y, z, treasure, place)
+SummonMonsterLifecycleVersion = 2
+function SummonMonster(id, x, y, z, treasure, place, lifecycleToken)
+	local lifecycle = mmver == 8 and Merge and Merge.Functions and Merge.Functions.SummonLifecycle
+	local plan
+	if lifecycle and lifecycle.Enabled() then
+		plan = lifecycle.Begin(place, lifecycleToken)
+		if not plan then return end
+	end
 	local n = Map.Monsters.Count
 	mem.call(offsets.SummonMonster, 2, id, x or Party.X, y or Party.Y, z or Party.Z)
 	if Map.Monsters.Count == n + 1 then
 		local mon = Map.Monsters[n]
+		if plan and not lifecycle.OnAppend(plan, mon) then return end
 		mon.Hostile = false
 		if treasure then
 			local a = Game.MonstersTxt[id]
@@ -486,7 +494,14 @@ function SummonMonster(id, x, y, z, treasure, place)
 				mon[k] = a[k]
 			end
 		end
-		if not place then
+		if plan then
+			local ok, destination = lifecycle.CopyDestination(plan)
+			if not ok then
+				lifecycle.Rollback(plan)
+				return
+			end
+			place = destination
+		elseif not place then
 			for i = 0, n - 1 do
 				if Map.Monsters[i].AIState == 11 then  -- const.AIState.Removed
 					place = i
@@ -498,6 +513,7 @@ function SummonMonster(id, x, y, z, treasure, place)
 			local a = Map.Monsters[place]
 			mem.copy(a["?ptr"], mon["?ptr"], mon["?size"])
 			Map.Monsters.Count = n
+			if plan then lifecycle.OnCopy(plan, a, place) end
 			return a, place
 		end
 		return mon, n
